@@ -12,6 +12,7 @@
     ./dischi.nix
     ./screenshot.nix
     ./luce-notturna.nix
+    ./ricerca.nix
     ./tema.nix
     ./sfondo.nix
     ./notifiche.nix

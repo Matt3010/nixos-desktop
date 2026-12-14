@@ -9,7 +9,8 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Desktop | Hyprland 0.57 (configurazione in Lua) |
 | Barra in alto | Waybar: app, workspace, finestre ridotte, icone, volume, orologio, spegnimento |
 | Dock in alto | nwg-dock-hyprland, con app fissate e aperte |
-| Griglia delle app | nwg-drawer |
+| Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
+| Griglia delle app | nwg-drawer (pulsante App nella barra) |
 | Barre del titolo | hyprbars: riduci, ingrandisci, chiudi; trascina per spostare |
 | Login | ReGreet (grafico, con sfondo) |
 | Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
@@ -63,6 +64,7 @@ home/                           utente (Home Manager)
   dischi.nix                    montaggio automatico di dischi e chiavette
   screenshot.nix                editor degli screenshot (Satty)
   luce-notturna.nix             luce notturna sempre accesa
+  ricerca.nix                   ricerca stile Spotlight (Vicinae)
   terminale.nix  tema.nix  sfondo.nix  notifiche.nix
   salvaschermo.nix  blocco.nix
 ```
@@ -132,7 +134,7 @@ I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.
 
 | Tasti | Azione |
 | --- | --- |
-| SUPER + Spazio | Griglia delle app |
+| SUPER + Spazio | Ricerca stile Spotlight (app, calcoli, file) |
 | SUPER + Invio | Terminale |
 | CTRL + R (nel terminale) | Cerca tra i comandi già usati |
 | SUPER + E | File manager |
