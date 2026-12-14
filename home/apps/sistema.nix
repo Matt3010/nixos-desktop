@@ -6,7 +6,6 @@
     nautilus # file manager
     nwg-drawer # griglia delle app
     nwg-displays # disposizione dei monitor
-    nwg-look # temi, icone e cursore
     pavucontrol # volume
     btop # monitor di sistema
     wl-clipboard # appunti

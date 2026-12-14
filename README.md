@@ -52,7 +52,7 @@ home/                           utente (Home Manager)
   barra/                        barra in alto
     waybar.nix  stile.css       pillole laterali
     dock.nix  dock.css          dock al centro e app fissate
-    icone.nix                   rete e Bluetooth
+    icone.nix                   Bluetooth
     spegnimento.nix             menu ⏻
   apps/                         browser, sviluppo, comunicazione, multimedia, sistema, file
   node.nix                      nvm per Node e npm
@@ -95,7 +95,7 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 
 - **Monitor**: apri `nwg-displays` (dalla griglia delle app), trascina i monitor nella posizione reale e salva.
 - **Dock**: tasto destro su un'icona per fissarla o toglierla.
-- **Tema**: `nwg-look` per cambiare tema, icone e cursore.
+- **Tema**: tema, icone, cursore e font si cambiano in `home/tema.nix`.
 
 ## App installate a mano
 
