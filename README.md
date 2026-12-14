@@ -17,7 +17,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Tema | Catppuccin Mocha, adw-gtk3 scuro, icone Papirus, cursore Bibata, font Inter |
 | Avvio | GRUB con NixOS e Windows |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
-| Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker, direnv |
+| Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker |
 | Terminale | Kitty con prompt Starship, fzf e zoxide |
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
@@ -40,7 +40,7 @@ modules/                        sistema
   memoria.nix                   swap compresso in RAM (zram)
   nvidia.nix                    driver GTX 1060
   giochi.nix                    Steam e GameMode
-  sviluppo.nix                  Docker e direnv
+  sviluppo.nix                  Docker e nix-ld
   appimage.nix                  esecuzione delle AppImage
   flatpak.nix                   Flathub e GNOME Software
   windows.nix                   lettura e scrittura del disco di Windows
@@ -59,7 +59,6 @@ home/                           utente (Home Manager)
   screenshot.nix                editor degli screenshot (Satty)
   terminale.nix  tema.nix  sfondo.nix  notifiche.nix
   salvaschermo.nix  blocco.nix
-dev/laravel/flake.nix           ambiente di sviluppo da copiare nei progetti
 ```
 
 ## Installazione
