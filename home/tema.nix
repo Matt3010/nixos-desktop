@@ -1,7 +1,38 @@
 { pkgs, ... }:
 
+let
+  # Passa da scuro a chiaro e viceversa (pulsante ☾/☀ nella barra).
+  # Cambia tema delle finestre, icone e preferenza chiaro/scuro che
+  # Chrome, VS Code ("segui il sistema") e le app GTK leggono da sole.
+  # Ad ogni rebuild torna scuro, il predefinito.
+  temaChiaroScuro = pkgs.writeShellScriptBin "tema-chiaro-scuro" ''
+    dconf=${pkgs.dconf}/bin/dconf
+    chiave=/org/gnome/desktop/interface
+    attuale=$($dconf read $chiave/color-scheme)
+
+    if [ "$1" = "stato" ]; then
+      if [ "$attuale" = "'prefer-light'" ]; then echo "☀"; else echo "☾"; fi
+      exit 0
+    fi
+
+    if [ "$attuale" = "'prefer-light'" ]; then
+      $dconf write $chiave/color-scheme "'prefer-dark'"
+      $dconf write $chiave/gtk-theme "'adw-gtk3-dark'"
+      $dconf write $chiave/icon-theme "'Papirus-Dark'"
+    else
+      $dconf write $chiave/color-scheme "'prefer-light'"
+      $dconf write $chiave/gtk-theme "'adw-gtk3'"
+      $dconf write $chiave/icon-theme "'Papirus'"
+    fi
+
+    # aggiorna l'icona nella barra
+    pkill -RTMIN+8 waybar || true
+  '';
+in
 {
-  # Tema scuro per tutte le app, icone Papirus, cursore Bibata
+  home.packages = [ temaChiaroScuro ];
+
+  # Predefinito: tema scuro, icone Papirus, cursore Bibata
   gtk = {
     enable = true;
     theme = {
