@@ -8,6 +8,7 @@
     ./apps
     ./terminale.nix
     ./node.nix
+    ./dischi.nix
     ./tema.nix
     ./sfondo.nix
     ./notifiche.nix

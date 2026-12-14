@@ -12,5 +12,6 @@
     ./giochi.nix
     ./sviluppo.nix
     ./appimage.nix
+    ./windows.nix
   ];
 }

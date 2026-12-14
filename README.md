@@ -20,6 +20,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker, direnv |
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
+| Disco di Windows | Montato in automatico all'accesso (udiskie) |
 | Programmi esterni | Supporto AppImage (per la Craft App Suite) |
 
 ## Struttura
@@ -37,6 +38,7 @@ modules/                        sistema
   giochi.nix                    Steam e GameMode
   sviluppo.nix                  Docker e direnv
   appimage.nix                  esecuzione delle AppImage
+  windows.nix                   lettura e scrittura del disco di Windows
 home/                           utente (Home Manager)
   hyprland/                     Hyprland in Lua, un file per sezione
     10-monitor.lua  20-nvidia.lua  30-avvio.lua  40-aspetto.lua
@@ -48,6 +50,7 @@ home/                           utente (Home Manager)
     spegnimento.nix             menu ⏻
   apps/                         browser, sviluppo, comunicazione, multimedia, sistema
   node.nix                      nvm per Node e npm
+  dischi.nix                    montaggio automatico di dischi e chiavette
   terminale.nix  tema.nix  sfondo.nix  notifiche.nix
   salvaschermo.nix  blocco.nix
 dev/laravel/flake.nix           ambiente di sviluppo da copiare nei progetti
@@ -76,6 +79,8 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 6. Riavvia: dal menu scegli NixOS, accedi dalla schermata di login.
 
 ## Dopo il primo avvio
+
+- **Disco di Windows**: se compare in sola lettura, su Windows disattiva "Avvio rapido" nelle opzioni di risparmio energia.
 
 - **Node**: apri il terminale e lancia `nvm install --lts` e poi `nvm alias default lts/*`.
 
