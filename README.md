@@ -23,6 +23,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
 | Disco di Windows | Montato in automatico all'accesso (udiskie) |
+| Aprire i file | Loupe (immagini), Papers (PDF), File Roller (archivi) |
 | Programmi esterni | AppImage (per la Craft App Suite) e Flatpak con GNOME Software |
 
 ## Struttura
@@ -53,7 +54,7 @@ home/                           utente (Home Manager)
     dock.nix  dock.css          dock al centro e app fissate
     icone.nix                   rete e Bluetooth
     spegnimento.nix             menu ⏻
-  apps/                         browser, sviluppo, comunicazione, multimedia, sistema
+  apps/                         browser, sviluppo, comunicazione, multimedia, sistema, file
   node.nix                      nvm per Node e npm
   dischi.nix                    montaggio automatico di dischi e chiavette
   screenshot.nix                editor degli screenshot (Satty)

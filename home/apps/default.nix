@@ -7,5 +7,6 @@
     ./comunicazione.nix
     ./multimedia.nix
     ./sistema.nix
+    ./file.nix
   ];
 }
