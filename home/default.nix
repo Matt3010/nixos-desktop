@@ -3,7 +3,7 @@
 # Configurazione utente: ogni file è un componente del desktop
 {
   imports = [
-    ./hyprland.nix
+    ./hyprland
     ./barra
     ./apps
     ./terminale.nix

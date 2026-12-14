@@ -1,0 +1,41 @@
+---------------------------------------------------------------
+-- Scorciatoie (facoltative: tutto si fa anche col mouse)
+---------------------------------------------------------------
+hl.config({
+  input = {
+    kb_layout = "us",
+    follow_mouse = 1,
+  },
+})
+
+local mod = "SUPER"
+hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("kitty"))
+hl.bind(mod .. " + SPACE",  hl.dsp.exec_cmd("nwg-drawer"))
+hl.bind(mod .. " + E",      hl.dsp.exec_cmd("nautilus"))
+hl.bind(mod .. " + Q",      hl.dsp.window.close())
+hl.bind(mod .. " + F",      hl.dsp.window.fullscreen())
+hl.bind(mod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(mod .. " + M",      hl.dsp.workspace.toggle_special("ridotte"))
+hl.bind("Print",            hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))
+
+hl.bind(mod .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mod .. " + up",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+for i = 1, 9 do
+  hl.bind(mod .. " + " .. i,         hl.dsp.focus({ workspace = i }))
+  hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+end
+
+-- SUPER + trascina: sposta / ridimensiona da qualsiasi punto della finestra
+hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+-- SUPER + rotella: cambia workspace
+hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })

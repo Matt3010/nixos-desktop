@@ -23,12 +23,31 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 
 ## Struttura
 
+Un file per componente: per cambiare qualcosa apri il file con il suo nome.
+
 ```
-flake.nix                      ingressi (nixpkgs, Home Manager) e host
-hosts/pc-fisso-matteo/         avvio, rete, lingua, utente
-modules/                       desktop e login, NVIDIA, giochi, sviluppo
-home/                          Hyprland, barra e dock, tema, salvaschermo, app
-dev/laravel/flake.nix          ambiente di sviluppo da copiare nei progetti
+flake.nix                       ingressi (nixpkgs, Home Manager) e host
+hosts/pc-fisso-matteo/          avvio dual boot, rete, lingua, utente
+modules/                        sistema
+  hyprland.nix                  Hyprland e servizi del desktop
+  login.nix                     login grafico ReGreet
+  audio.nix  bluetooth.nix  font.nix
+  nvidia.nix                    driver GTX 1060
+  giochi.nix                    Steam e GameMode
+  sviluppo.nix                  Docker e direnv
+home/                           utente (Home Manager)
+  hyprland/                     Hyprland in Lua, un file per sezione
+    10-monitor.lua  20-nvidia.lua  30-avvio.lua  40-aspetto.lua
+    50-barre-titolo.lua  60-regole.lua  70-scorciatoie.lua
+  barra/                        barra in alto
+    waybar.nix  stile.css       pillole laterali
+    dock.nix  dock.css          dock al centro e app fissate
+    icone.nix                   rete e Bluetooth
+    spegnimento.nix             menu ⏻
+  apps/                         browser, sviluppo, comunicazione, giochi, sistema
+  terminale.nix  tema.nix  sfondo.nix  notifiche.nix
+  salvaschermo.nix  blocco.nix
+dev/laravel/flake.nix           ambiente di sviluppo da copiare nei progetti
 ```
 
 ## Installazione
