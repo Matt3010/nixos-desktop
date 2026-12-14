@@ -12,6 +12,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Griglia delle app | nwg-drawer |
 | Barre del titolo | hyprbars: riduci, ingrandisci, chiudi; trascina per spostare |
 | Login | ReGreet (grafico, con sfondo) |
+| Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
 | Salvaschermo | hypridle: blocco dopo 10 minuti, monitor spenti dopo 15 |
 | Blocco schermo | hyprlock con orologio |
 | Tema | Catppuccin Mocha, adw-gtk3 scuro, icone Papirus, cursore Bibata, font Inter |
@@ -39,6 +40,7 @@ modules/                        sistema
   audio.nix  bluetooth.nix  font.nix
   mouse.nix                     Piper per il G502
   memoria.nix                   swap compresso in RAM (zram)
+  portachiavi.nix               gnome-keyring per password e accessi
   nvidia.nix                    driver GTX 1060
   giochi.nix                    Steam e GameMode
   sviluppo.nix                  Docker e nix-ld
