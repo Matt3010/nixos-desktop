@@ -9,6 +9,21 @@
   ];
 
   home.packages = with pkgs; [
+    # Browser
+    google-chrome
+
+    # Sviluppo
+    vscode
+    phpstorm
+    webstorm
+    gitkraken # al posto di Fork, che non esiste per Linux
+
+    # Comunicazione e musica
+    discord
+    telegram-desktop
+    zapzap # WhatsApp
+    spotify
+
     # Desktop gestibile col mouse
     nwg-dock-hyprland # dock in alto
     nwg-drawer # griglia delle app
