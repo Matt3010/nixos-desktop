@@ -24,6 +24,9 @@
     zapzap # WhatsApp
     spotify
 
+    # Giochi
+    heroic # libreria Epic Games (e GOG)
+
     # Desktop gestibile col mouse
     nwg-dock-hyprland # dock in alto
     nwg-drawer # griglia delle app

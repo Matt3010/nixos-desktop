@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ../../modules/desktop.nix
     ../../modules/nvidia.nix
+    ../../modules/gaming.nix
   ];
 
   # --- Boot: GRUB con menu per scegliere tra NixOS e Windows ---
