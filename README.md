@@ -17,7 +17,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Tema | Catppuccin Mocha, adw-gtk3 scuro, icone Papirus, cursore Bibata, font Inter |
 | Avvio | GRUB con NixOS e Windows |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
-| Sviluppo | VS Code, PhpStorm, WebStorm, GitKraken, Docker, direnv |
+| Sviluppo | VS Code, PhpStorm, WebStorm, Sublime Merge, Docker, direnv |
 | Giochi | Steam, Heroic (Epic Games), GameMode |
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify |
 
