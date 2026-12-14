@@ -11,6 +11,7 @@
     ./git.nix
     ./dischi.nix
     ./screenshot.nix
+    ./luce-notturna.nix
     ./tema.nix
     ./sfondo.nix
     ./notifiche.nix

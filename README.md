@@ -13,6 +13,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Barre del titolo | hyprbars: riduci, ingrandisci, chiudi; trascina per spostare |
 | Login | ReGreet (grafico, con sfondo) |
 | Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
+| Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
 | Salvaschermo | hypridle: blocco dopo 10 minuti, monitor spenti dopo 15 |
 | Blocco schermo | hyprlock con orologio |
 | Tema | Catppuccin Mocha, adw-gtk3 scuro, icone Papirus, cursore Bibata, font Inter |
@@ -61,6 +62,7 @@ home/                           utente (Home Manager)
   git.nix                       identità Git e agente SSH
   dischi.nix                    montaggio automatico di dischi e chiavette
   screenshot.nix                editor degli screenshot (Satty)
+  luce-notturna.nix             luce notturna sempre accesa
   terminale.nix  tema.nix  sfondo.nix  notifiche.nix
   salvaschermo.nix  blocco.nix
 ```
