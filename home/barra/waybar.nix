@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  # Barra in alto, trasparente: due "pillole" ai lati, il dock al centro
+  # Barra unica in alto; il dock si appoggia al centro
   programs.waybar = {
     enable = true;
     systemd.enable = true; # si avvia da sola con Hyprland

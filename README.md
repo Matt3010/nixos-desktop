@@ -54,7 +54,7 @@ home/                           utente (Home Manager)
     10-monitor.lua  20-nvidia.lua  30-avvio.lua  40-aspetto.lua
     50-barre-titolo.lua  60-regole.lua  70-scorciatoie.lua
   barra/                        barra in alto
-    waybar.nix  stile.css       pillole laterali
+    waybar.nix  stile.css       barra unica (lati)
     dock.nix  dock.css          dock al centro e app fissate
     icone.nix                   Bluetooth
     spegnimento.nix             menu ⏻

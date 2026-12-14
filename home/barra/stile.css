@@ -6,16 +6,16 @@
   min-height: 0;
 }
 
+/* Un'unica barra arrotondata; il dock si appoggia al centro, senza fondo */
 window#waybar {
-  background: transparent;
+  background: rgba(30, 30, 46, 0.85);
+  border: 1px solid rgba(137, 180, 250, 0.15);
+  border-radius: 16px;
   color: #cdd6f4;
 }
 
 .modules-left,
 .modules-right {
-  background: rgba(30, 30, 46, 0.85);
-  border: 1px solid rgba(137, 180, 250, 0.15);
-  border-radius: 16px;
   padding: 0 8px;
 }
 

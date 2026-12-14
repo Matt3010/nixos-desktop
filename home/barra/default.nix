@@ -1,6 +1,6 @@
 { ... }:
 
-# Barra in alto: due pillole ai lati (waybar) e il dock al centro
+# Barra unica in alto: waybar ai lati, il dock al centro
 {
   imports = [
     ./waybar.nix
