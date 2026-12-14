@@ -14,6 +14,7 @@
     ./giochi.nix
     ./sviluppo.nix
     ./appimage.nix
+    ./flatpak.nix
     ./windows.nix
   ];
 }

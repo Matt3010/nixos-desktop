@@ -23,7 +23,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
 | Disco di Windows | Montato in automatico all'accesso (udiskie) |
-| Programmi esterni | Supporto AppImage (per la Craft App Suite) |
+| Programmi esterni | AppImage (per la Craft App Suite) e Flatpak con GNOME Software |
 
 ## Struttura
 
@@ -42,6 +42,7 @@ modules/                        sistema
   giochi.nix                    Steam e GameMode
   sviluppo.nix                  Docker e direnv
   appimage.nix                  esecuzione delle AppImage
+  flatpak.nix                   Flathub e GNOME Software
   windows.nix                   lettura e scrittura del disco di Windows
 home/                           utente (Home Manager)
   hyprland/                     Hyprland in Lua, un file per sezione
@@ -92,6 +93,15 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 - **Monitor**: apri `nwg-displays` (dalla griglia delle app), trascina i monitor nella posizione reale e salva.
 - **Dock**: tasto destro su un'icona per fissarla o toglierla.
 - **Tema**: `nwg-look` per cambiare tema, icone e cursore.
+
+## App installate a mano
+
+Le app di nixpkgs si aggiungono nei file di `home/apps/`. Per quelle che non ci sono:
+
+- **AppImage**: scarica il file dal sito del programma, `chmod +x` e aprilo.
+- **Flatpak**: apri "Software" dalla griglia delle app e installa da Flathub, oppure `flatpak install flathub <nome>`.
+
+Restano installate a ogni rebuild, ma non sono salvate nel repository: dopo una reinstallazione da zero vanno rimesse a mano.
 
 ## Craft App Suite
 
