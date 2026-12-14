@@ -1,11 +1,10 @@
 { pkgs, ... }:
 
-# Comunicazione e musica
+# Comunicazione
 {
   home.packages = with pkgs; [
     discord
     telegram-desktop
     zapzap # WhatsApp
-    spotify
   ];
 }
