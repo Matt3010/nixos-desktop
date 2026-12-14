@@ -18,6 +18,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Avvio | GRUB con NixOS e Windows |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
 | Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker, direnv |
+| Terminale | Kitty con prompt Starship, fzf e zoxide |
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
@@ -115,6 +116,7 @@ I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.
 | --- | --- |
 | SUPER + Spazio | Griglia delle app |
 | SUPER + Invio | Terminale |
+| CTRL + R (nel terminale) | Cerca tra i comandi già usati |
 | SUPER + E | File manager |
 | SUPER + Q | Chiudi finestra |
 | SUPER + F | Schermo intero |
