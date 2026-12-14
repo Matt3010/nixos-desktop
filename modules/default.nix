@@ -11,5 +11,6 @@
     ./nvidia.nix
     ./giochi.nix
     ./sviluppo.nix
+    ./appimage.nix
   ];
 }

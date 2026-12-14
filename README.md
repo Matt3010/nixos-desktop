@@ -20,6 +20,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Sviluppo | VS Code, Sublime Merge, Bruno, Docker, direnv |
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
+| Programmi esterni | Supporto AppImage (per la Craft App Suite) |
 
 ## Struttura
 
@@ -35,6 +36,7 @@ modules/                        sistema
   nvidia.nix                    driver GTX 1060
   giochi.nix                    Steam e GameMode
   sviluppo.nix                  Docker e direnv
+  appimage.nix                  esecuzione delle AppImage
 home/                           utente (Home Manager)
   hyprland/                     Hyprland in Lua, un file per sezione
     10-monitor.lua  20-nvidia.lua  30-avvio.lua  40-aspetto.lua
@@ -77,6 +79,16 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 - **Monitor**: apri `nwg-displays` (dalla griglia delle app), trascina i monitor nella posizione reale e salva.
 - **Dock**: tasto destro su un'icona per fissarla o toglierla.
 - **Tema**: `nwg-look` per cambiare tema, icone e cursore.
+
+## Craft App Suite
+
+Non è in nixpkgs, si installa con il suo launcher:
+
+1. Scarica `craft-launcher` in formato **AppImage** dalle release di [github.com/storytold](https://github.com/storytold).
+2. Rendilo eseguibile: `chmod +x ~/Downloads/craft-launcher*.AppImage`
+3. Aprilo e installa le app che ti servono: finiscono in `~/Applications`.
+
+I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.
 
 ## Uso quotidiano
 
