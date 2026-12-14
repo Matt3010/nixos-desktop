@@ -2,7 +2,7 @@
 
 # Flatpak: app installate a mano da Flathub, per i programmi che non sono
 # in nixpkgs e non esistono come AppImage.
-# Si installano da GNOME Software (griglia delle app → "Software") oppure
+# Si installano da GNOME Software (SUPER + Spazio → "Software") oppure
 # da terminale:  flatpak install flathub <nome>
 # Restano installate a ogni rebuild; non sono salvate nel repository.
 {

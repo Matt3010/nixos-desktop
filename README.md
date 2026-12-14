@@ -89,17 +89,20 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
    ```
    sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo
    ```
-6. Riavvia: dal menu scegli NixOS, accedi dalla schermata di login.
+6. Salva le versioni esatte dei pacchetti: il primo rebuild crea `flake.lock`, che va nel repository così ogni reinstallazione usa le stesse versioni:
+   ```
+   git add flake.lock
+   git commit -m "flake.lock e configurazione hardware"
+   git push
+   ```
+7. Riavvia: dal menu scegli NixOS, accedi dalla schermata di login.
 
 ## Dopo il primo avvio
 
 - **Chiave SSH per GitHub**: `ssh-keygen -t ed25519 -C "73390839+Matt3010@users.noreply.github.com"`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys.
-
 - **Disco di Windows**: se compare in sola lettura, su Windows disattiva "Avvio rapido" nelle opzioni di risparmio energia.
-
 - **Node**: apri il terminale e lancia `nvm install --lts` e poi `nvm alias default lts/*`.
-
-- **Monitor**: apri `nwg-displays` (dalla griglia delle app), trascina i monitor nella posizione reale e salva.
+- **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva.
 - **Dock**: le app si aggiungono o tolgono nella lista in `home/barra/dock.nix`.
 - **Tema**: tema, icone, cursore e font si cambiano in `home/tema.nix`.
 - **Sfondo**: apri Waypaper e scegli un'immagine; nuovi sfondi vanno in `~/Immagini/Sfondi`.
@@ -109,7 +112,7 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 Le app di nixpkgs si aggiungono nei file di `home/apps/`. Per quelle che non ci sono:
 
 - **AppImage**: scarica il file dal sito del programma, `chmod +x` e aprilo.
-- **Flatpak**: apri "Software" dalla griglia delle app e installa da Flathub, oppure `flatpak install flathub <nome>`.
+- **Flatpak**: apri "Software" (SUPER + Spazio) e installa da Flathub, oppure `flatpak install flathub <nome>`.
 
 Restano installate a ogni rebuild, ma non sono salvate nel repository: dopo una reinstallazione da zero vanno rimesse a mano.
 
@@ -128,7 +131,7 @@ I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.
 | Operazione | Comando |
 | --- | --- |
 | Applicare una modifica | `sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo` |
-| Aggiornare tutto | `nix flake update` poi il rebuild |
+| Aggiornare tutto | `nix flake update`, il rebuild, poi commit di `flake.lock` |
 | Tornare alla versione precedente | scegli la generazione precedente nel menu di avvio |
 
 ## Scorciatoie (facoltative)

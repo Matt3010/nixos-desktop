@@ -25,17 +25,18 @@ let
       # dock apri  <classe> <comando>   → apre o passa all'app
       azione="$1"; classe="$2"
       if [ "$azione" = "stato" ]; then
-        attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // ""')
+        # confronto senza distinguere maiuscole (es. Spotify si chiama "Spotify")
+        attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // "" | ascii_downcase')
         stato=""
-        if [ "$attiva" = "$classe" ]; then
+        if [ "$attiva" = "''${classe,,}" ]; then
           stato="attiva"
-        elif hyprctl clients -j 2>/dev/null | jq -e --arg c "$classe" 'any(.[]; .class == $c)' >/dev/null; then
+        elif hyprctl clients -j 2>/dev/null | jq -e --arg c "''${classe,,}" 'any(.[]; (.class | ascii_downcase) == $c)' >/dev/null; then
           stato="aperta"
         fi
         jq -cn --arg t "$3" --arg c "$stato" --arg tip "$classe" '{text: $t, class: ["dock", $c], tooltip: $tip}'
       else
-        if hyprctl clients -j | jq -e --arg c "$classe" 'any(.[]; .class == $c)' >/dev/null; then
-          hyprctl dispatch "hl.dsp.focus({ window = \"class:^($classe)\$\" })"
+        if hyprctl clients -j | jq -e --arg c "''${classe,,}" 'any(.[]; (.class | ascii_downcase) == $c)' >/dev/null; then
+          hyprctl dispatch "hl.dsp.focus({ window = \"class:(?i)^($classe)\$\" })"
         else
           setsid -f sh -c "$3" >/dev/null 2>&1
         fi
