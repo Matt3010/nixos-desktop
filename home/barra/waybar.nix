@@ -1,7 +1,8 @@
 { ... }:
 
 {
-  # Barra unica in alto; il dock si appoggia al centro
+  # Barra unica in alto: app e workspace a sinistra, dock al centro,
+  # icone e orologio a destra
   programs.waybar = {
     enable = true;
     systemd.enable = true; # si avvia da sola con Hyprland
@@ -16,13 +17,13 @@
       spacing = 4;
 
       modules-left = [ "custom/launcher" "hyprland/workspaces" "custom/ridotte" ];
-      modules-center = [ ]; # qui sopra si appoggia il dock
+      # modules-center: il dock, in dock.nix
       modules-right = [ "tray" "custom/notturna" "pulseaudio" "clock" "custom/power" ];
 
       "custom/launcher" = {
         format = "";
-        on-click = "nwg-drawer";
-        tooltip-format = "Applicazioni";
+        on-click = "vicinae toggle";
+        tooltip-format = "Cerca app (SUPER + Spazio)";
       };
 
       "hyprland/workspaces" = {

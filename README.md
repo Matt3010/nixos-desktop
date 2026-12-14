@@ -8,9 +8,8 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | --- | --- |
 | Desktop | Hyprland 0.57 (configurazione in Lua) |
 | Barra in alto | Waybar: app, workspace, finestre ridotte, icone, volume, orologio, spegnimento |
-| Dock in alto | nwg-dock-hyprland, con app fissate e aperte |
+| Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, azzurro attiva |
 | Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
-| Griglia delle app | nwg-drawer (pulsante App nella barra) |
 | Barre del titolo | hyprbars: riduci, ingrandisci, chiudi; trascina per spostare |
 | Login | ReGreet (grafico, con sfondo) |
 | Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
@@ -55,7 +54,7 @@ home/                           utente (Home Manager)
     50-barre-titolo.lua  60-regole.lua  70-scorciatoie.lua
   barra/                        barra in alto
     waybar.nix  stile.css       barra unica (lati)
-    dock.nix  dock.css          dock al centro e app fissate
+    dock.nix                    dock a caratteri al centro della barra
     icone.nix                   Bluetooth
     spegnimento.nix             menu ⏻
   apps/                         browser, sviluppo, comunicazione, multimedia, sistema, file
@@ -100,7 +99,7 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 - **Node**: apri il terminale e lancia `nvm install --lts` e poi `nvm alias default lts/*`.
 
 - **Monitor**: apri `nwg-displays` (dalla griglia delle app), trascina i monitor nella posizione reale e salva.
-- **Dock**: tasto destro su un'icona per fissarla o toglierla.
+- **Dock**: le app si aggiungono o tolgono nella lista in `home/barra/dock.nix`.
 - **Tema**: tema, icone, cursore e font si cambiano in `home/tema.nix`.
 
 ## App installate a mano

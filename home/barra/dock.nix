@@ -1,16 +1,59 @@
 { pkgs, lib, ... }:
 
-# Dock in alto al centro, avviato da Hyprland (hyprland.nix)
+# Dock a caratteri al centro della barra, in stile terminale.
+# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, azzurro se è
+# la finestra attiva. Clic: apre l'app, o passa alla sua finestra se è
+# già aperta. Per aggiungere un'app, aggiungi una riga alla lista "app"
+# (il simbolo si cerca su https://www.nerdfonts.com/cheat-sheet).
+# Colori e spaziature: sezione "dock" in stile.css.
+let
+  app = [
+    { id = "terminale"; classe = "kitty"; comando = "kitty"; simbolo = ""; }
+    { id = "file"; classe = "org.gnome.Nautilus"; comando = "nautilus"; simbolo = ""; }
+    { id = "chrome"; classe = "google-chrome"; comando = "google-chrome-stable"; simbolo = ""; }
+    { id = "code"; classe = "code"; comando = "code"; simbolo = "󰨞"; }
+    { id = "discord"; classe = "discord"; comando = "discord"; simbolo = "󰙯"; }
+    { id = "spotify"; classe = "spotify"; comando = "spotify"; simbolo = ""; }
+    { id = "steam"; classe = "steam"; comando = "steam"; simbolo = ""; }
+  ];
+
+  dock = pkgs.writeShellApplication {
+    name = "dock";
+    runtimeInputs = [ pkgs.jq ];
+    text = ''
+      # dock stato <classe> <simbolo>   → icona per la barra (JSON)
+      # dock apri  <classe> <comando>   → apre o passa all'app
+      azione="$1"; classe="$2"
+      if [ "$azione" = "stato" ]; then
+        attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // ""')
+        stato=""
+        if [ "$attiva" = "$classe" ]; then
+          stato="attiva"
+        elif hyprctl clients -j 2>/dev/null | jq -e --arg c "$classe" 'any(.[]; .class == $c)' >/dev/null; then
+          stato="aperta"
+        fi
+        jq -cn --arg t "$3" --arg c "$stato" --arg tip "$classe" '{text: $t, class: ["dock", $c], tooltip: $tip}'
+      else
+        if hyprctl clients -j | jq -e --arg c "$classe" 'any(.[]; .class == $c)' >/dev/null; then
+          hyprctl dispatch "hl.dsp.focus({ window = \"class:^($classe)\$\" })"
+        else
+          setsid -f sh -c "$3" >/dev/null 2>&1
+        fi
+      fi
+    '';
+  };
+
+  modulo = a: lib.nameValuePair "custom/dock-${a.id}" {
+    exec = "dock stato ${a.classe} '${a.simbolo}'";
+    return-type = "json";
+    interval = 1;
+    on-click = "dock apri ${a.classe} '${a.comando}'";
+  };
+in
 {
-  home.packages = [ pkgs.nwg-dock-hyprland ];
+  home.packages = [ dock ];
 
-  xdg.configFile."nwg-dock-hyprland/style.css".source = ./dock.css;
-
-  # App fissate nel dock (poi le cambi col tasto destro: "Pin"/"Unpin")
-  home.activation.dockPinned = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p "$HOME/.cache"
-    if [ ! -f "$HOME/.cache/nwg-dock-pinned" ]; then
-      printf '%s\n' kitty org.gnome.Nautilus google-chrome code discord spotify steam > "$HOME/.cache/nwg-dock-pinned"
-    fi
-  '';
+  programs.waybar.settings.mainBar =
+    { modules-center = map (a: "custom/dock-${a.id}") app; }
+    // lib.listToAttrs (map modulo app);
 }
