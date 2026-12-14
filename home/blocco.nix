@@ -1,42 +1,14 @@
-{ pkgs, ... }:
+{ config, ... }:
 
-let
-  wallpaper = "${pkgs.nixos-artwork.wallpapers.catppuccin-mocha.src}";
-in
+# Schermata di blocco: sfondo sfocato, orologio grande, password
 {
-  # --- Salvaschermo ---
-  # 10 min senza usare il PC: blocco · 15 min: monitor spenti
-  # (non scatta mentre guardi un video o giochi a schermo intero)
-  services.hypridle = {
-    enable = true;
-    settings = {
-      general = {
-        lock_cmd = "pidof hyprlock || hyprlock";
-        before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
-      };
-      listener = [
-        {
-          timeout = 600;
-          on-timeout = "loginctl lock-session";
-        }
-        {
-          timeout = 900;
-          on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
-          on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
-        }
-      ];
-    };
-  };
-
-  # --- Schermata di blocco: sfondo sfocato, orologio grande, password ---
   programs.hyprlock = {
     enable = true;
     settings = {
       general.hide_cursor = true;
 
       background = [{
-        path = wallpaper;
+        path = "${config.home.homeDirectory}/.local/share/sfondo.png";
         blur_passes = 3;
         blur_size = 8;
         brightness = 0.6;

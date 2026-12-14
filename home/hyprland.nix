@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
 let
   wallpaper = "${pkgs.nixos-artwork.wallpapers.catppuccin-mocha.src}";
@@ -165,34 +165,4 @@ in
       hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
     '';
   };
-
-  # Stile del dock
-  xdg.configFile."nwg-dock-hyprland/style.css".text = ''
-    window {
-      background: rgba(30, 30, 46, 0.85);
-      border-radius: 16px;
-      border: 1px solid rgba(137, 180, 250, 0.15);
-    }
-    #box { padding: 3px 6px; }
-    button, image {
-      background: none;
-      border-style: none;
-      box-shadow: none;
-    }
-    button {
-      padding: 4px;
-      margin: 0 2px;
-      border-radius: 10px;
-    }
-    button:hover { background-color: rgba(205, 214, 244, 0.12); }
-    #active { border-bottom: 2px solid #89b4fa; }
-  '';
-
-  # App fissate nel dock (poi le cambi col tasto destro: "Pin"/"Unpin")
-  home.activation.dockPinned = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p "$HOME/.cache"
-    if [ ! -f "$HOME/.cache/nwg-dock-pinned" ]; then
-      printf '%s\n' kitty org.gnome.Nautilus google-chrome code phpstorm discord spotify steam > "$HOME/.cache/nwg-dock-pinned"
-    fi
-  '';
 }
