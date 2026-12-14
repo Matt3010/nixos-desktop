@@ -5,6 +5,7 @@
     ./hyprland.nix
     ./waybar.nix
     ./theme.nix
+    ./idle.nix
   ];
 
   home.packages = with pkgs; [

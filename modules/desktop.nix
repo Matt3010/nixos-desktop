@@ -6,6 +6,7 @@ in
 {
   # --- Hyprland ---
   programs.hyprland.enable = true;
+  programs.hyprlock.enable = true;
 
   # --- Login grafico (ReGreet) ---
   # Schermata con sfondo, scelta utente e password; ricorda l'ultima sessione
