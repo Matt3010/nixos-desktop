@@ -14,7 +14,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Login | ReGreet (grafico, con sfondo) |
 | Salvaschermo | hypridle: blocco dopo 10 minuti, monitor spenti dopo 15 |
 | Blocco schermo | hyprlock con orologio |
-| Tema | Scuro di default, chiaro con il pulsante ☾/☀ nella barra; Catppuccin Mocha, adw-gtk3, icone Papirus, cursore Bibata, font Inter |
+| Tema | Catppuccin Mocha, adw-gtk3 scuro, icone Papirus, cursore Bibata, font Inter |
 | Avvio | GRUB con NixOS e Windows |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
 | Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker |

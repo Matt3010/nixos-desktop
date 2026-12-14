@@ -17,7 +17,7 @@
 
       modules-left = [ "custom/launcher" "hyprland/workspaces" "custom/ridotte" ];
       modules-center = [ ]; # qui sopra si appoggia il dock
-      modules-right = [ "tray" "custom/tema" "pulseaudio" "clock" "custom/power" ];
+      modules-right = [ "tray" "pulseaudio" "clock" "custom/power" ];
 
       "custom/launcher" = {
         format = "";
@@ -41,14 +41,6 @@
         format = "󰖰";
         on-click = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"ridotte\")'";
         tooltip-format = "Finestre ridotte";
-      };
-
-      "custom/tema" = {
-        exec = "tema-chiaro-scuro stato";
-        signal = 8;
-        interval = "once";
-        on-click = "tema-chiaro-scuro";
-        tooltip-format = "Tema chiaro / scuro";
       };
 
       tray = {
