@@ -25,6 +25,10 @@
       name = "JetBrainsMono Nerd Font";
       size = 13;
     };
+    # Angoli squadrati come il resto del desktop
+    extraCss = ''
+      * { border-radius: 0; }
+    '';
     settings = {
       background = {
         path = "${pkgs.nixos-artwork.wallpapers.catppuccin-mocha.src}";

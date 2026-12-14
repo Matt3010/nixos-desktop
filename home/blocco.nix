@@ -18,7 +18,7 @@
         {
           text = "$TIME";
           font_size = 96;
-          font_family = "Inter";
+          font_family = "JetBrainsMono Nerd Font";
           color = "rgba(205, 214, 244, 1.0)";
           position = "0, 160";
           halign = "center";
@@ -27,7 +27,7 @@
         {
           text = "cmd[update:60000] date +'%A %d %B'";
           font_size = 20;
-          font_family = "Inter";
+          font_family = "JetBrainsMono Nerd Font";
           color = "rgba(166, 173, 200, 1.0)";
           position = "0, 70";
           halign = "center";
@@ -40,9 +40,9 @@
         position = "0, -60";
         halign = "center";
         valign = "center";
-        rounding = 14;
-        outline_thickness = 2;
-        outer_color = "rgba(137, 180, 250, 0.6)";
+        rounding = 0;
+        outline_thickness = 1;
+        outer_color = "rgba(137, 180, 250, 1.0)";
         inner_color = "rgba(30, 30, 46, 0.8)";
         font_color = "rgba(205, 214, 244, 1.0)";
         placeholder_text = "Password";

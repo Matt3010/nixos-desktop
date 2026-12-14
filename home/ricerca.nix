@@ -10,6 +10,7 @@
     systemd.enable = true;
     mutableSettings = true;
     settings = {
+      font.normal.family = "JetBrainsMono Nerd Font";
       theme = {
         dark.name = "catppuccin-mocha";
         light.name = "catppuccin-latte";

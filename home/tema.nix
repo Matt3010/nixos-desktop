@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  # Tema scuro per tutte le app, icone Papirus, cursore Bibata
+  # Tema scuro per tutte le app, icone Papirus, cursore Bibata, font monospace
   gtk = {
     enable = true;
     theme = {
@@ -12,10 +12,11 @@
       package = pkgs.papirus-icon-theme;
       name = "Papirus-Dark";
     };
+    # Font monospace anche nelle app, per lo stile da terminale
     font = {
-      package = pkgs.inter;
-      name = "Inter";
-      size = 11;
+      package = pkgs.nerd-fonts.jetbrains-mono;
+      name = "JetBrainsMono Nerd Font";
+      size = 10;
     };
   };
 
