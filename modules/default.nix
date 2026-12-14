@@ -1,0 +1,15 @@
+{ ... }:
+
+# Moduli di sistema: ogni file è una parte del PC
+{
+  imports = [
+    ./hyprland.nix
+    ./login.nix
+    ./audio.nix
+    ./bluetooth.nix
+    ./font.nix
+    ./nvidia.nix
+    ./giochi.nix
+    ./sviluppo.nix
+  ];
+}
