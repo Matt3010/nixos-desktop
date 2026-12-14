@@ -55,6 +55,7 @@ home/                           utente (Home Manager)
   apps/                         browser, sviluppo, comunicazione, multimedia, sistema
   node.nix                      nvm per Node e npm
   dischi.nix                    montaggio automatico di dischi e chiavette
+  screenshot.nix                editor degli screenshot (Satty)
   terminale.nix  tema.nix  sfondo.nix  notifiche.nix
   salvaschermo.nix  blocco.nix
 dev/laravel/flake.nix           ambiente di sviluppo da copiare nei progetti
@@ -125,4 +126,5 @@ I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.
 | SUPER + L | Blocca lo schermo |
 | SUPER + 1…9 | Vai al workspace |
 | SUPER + trascina | Sposta (sinistro) o ridimensiona (destro) la finestra |
-| Stamp | Screenshot di un'area negli appunti |
+| Stamp | Screenshot di un'area con editor (frecce, testo, sfocatura) |
+| SHIFT + Stamp | Screenshot di un'area subito negli appunti |

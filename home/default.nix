@@ -9,6 +9,7 @@
     ./terminale.nix
     ./node.nix
     ./dischi.nix
+    ./screenshot.nix
     ./tema.nix
     ./sfondo.nix
     ./notifiche.nix

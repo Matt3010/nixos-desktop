@@ -9,8 +9,6 @@
     nwg-look # temi, icone e cursore
     pavucontrol # volume
     btop # monitor di sistema
-    grim # screenshot
-    slurp # selezione dell'area
     wl-clipboard # appunti
   ];
 }
