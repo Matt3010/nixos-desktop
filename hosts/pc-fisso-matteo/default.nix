@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/nvidia.nix
   ];
 
   # --- Boot: GRUB con menu per scegliere tra NixOS e Windows ---
