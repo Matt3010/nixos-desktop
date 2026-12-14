@@ -56,6 +56,7 @@ home/                           utente (Home Manager)
     spegnimento.nix             menu ⏻
   apps/                         browser, sviluppo, comunicazione, multimedia, sistema, file
   node.nix                      nvm per Node e npm
+  git.nix                       identità Git e agente SSH
   dischi.nix                    montaggio automatico di dischi e chiavette
   screenshot.nix                editor degli screenshot (Satty)
   terminale.nix  tema.nix  sfondo.nix  notifiche.nix
@@ -85,6 +86,8 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 6. Riavvia: dal menu scegli NixOS, accedi dalla schermata di login.
 
 ## Dopo il primo avvio
+
+- **Chiave SSH per GitHub**: `ssh-keygen -t ed25519 -C "73390839+Matt3010@users.noreply.github.com"`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys.
 
 - **Disco di Windows**: se compare in sola lettura, su Windows disattiva "Avvio rapido" nelle opzioni di risparmio energia.
 

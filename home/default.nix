@@ -8,6 +8,7 @@
     ./apps
     ./terminale.nix
     ./node.nix
+    ./git.nix
     ./dischi.nix
     ./screenshot.nix
     ./tema.nix
@@ -16,8 +17,6 @@
     ./salvaschermo.nix
     ./blocco.nix
   ];
-
-  programs.git.enable = true;
 
   # Stesso valore di system.stateVersion
   home.stateVersion = "26.11";
