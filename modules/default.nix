@@ -7,6 +7,7 @@
     ./login.nix
     ./audio.nix
     ./bluetooth.nix
+    ./mouse.nix
     ./font.nix
     ./nvidia.nix
     ./giochi.nix

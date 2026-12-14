@@ -20,6 +20,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker, direnv |
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
+| Mouse G502 | Piper per DPI, tasti e luci |
 | Disco di Windows | Montato in automatico all'accesso (udiskie) |
 | Programmi esterni | Supporto AppImage (per la Craft App Suite) |
 
@@ -34,6 +35,7 @@ modules/                        sistema
   hyprland.nix                  Hyprland e servizi del desktop
   login.nix                     login grafico ReGreet
   audio.nix  bluetooth.nix  font.nix
+  mouse.nix                     Piper per il G502
   nvidia.nix                    driver GTX 1060
   giochi.nix                    Steam e GameMode
   sviluppo.nix                  Docker e direnv
