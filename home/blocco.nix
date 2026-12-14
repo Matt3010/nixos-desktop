@@ -1,6 +1,6 @@
-{ config, ... }:
+{ ... }:
 
-# Schermata di blocco: sfondo sfocato, orologio grande, password
+# Schermata di blocco: schermo sfocato, orologio grande, password
 {
   programs.hyprlock = {
     enable = true;
@@ -8,7 +8,7 @@
       general.hide_cursor = true;
 
       background = [{
-        path = "${config.home.homeDirectory}/.local/share/sfondo.png";
+        path = "screenshot"; # lo schermo attuale, sfocato: segue lo sfondo scelto
         blur_passes = 3;
         blur_size = 8;
         brightness = 0.6;

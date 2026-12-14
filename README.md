@@ -11,11 +11,12 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, azzurro attiva |
 | Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
 | Barre del titolo | hyprbars: riduci, ingrandisci, chiudi; trascina per spostare |
-| Login | ReGreet (grafico, con sfondo) |
+| Login | ReGreet (grafico, con lo sfondo NixOS predefinito) |
 | Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
 | Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
 | Salvaschermo | Pioggia di Matrix a caratteri dopo 5 minuti, blocco dopo 10, monitor spenti dopo 15 |
 | Blocco schermo | hyprlock con orologio |
+| Sfondo | Scelto con il mouse da Waypaper, tra le immagini in ~/Immagini/Sfondi |
 | Tema | Stile terminale: Catppuccin Mocha, angoli squadrati, font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
 | Avvio | GRUB con NixOS e Windows |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
@@ -101,6 +102,7 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 - **Monitor**: apri `nwg-displays` (dalla griglia delle app), trascina i monitor nella posizione reale e salva.
 - **Dock**: le app si aggiungono o tolgono nella lista in `home/barra/dock.nix`.
 - **Tema**: tema, icone, cursore e font si cambiano in `home/tema.nix`.
+- **Sfondo**: apri Waypaper e scegli un'immagine; nuovi sfondi vanno in `~/Immagini/Sfondi`.
 
 ## App installate a mano
 

@@ -1,6 +1,6 @@
 ---------------------------------------------------------------
--- Avvio: sfondo (home/sfondo.nix)
+-- Avvio: rimette lo sfondo scelto in Waypaper (home/sfondo.nix)
 ---------------------------------------------------------------
 hl.on("hyprland.start", function()
-  hl.exec_cmd("swaybg -i $HOME/.local/share/sfondo.png -m fill")
+  hl.exec_cmd("waypaper --restore")
 end)
