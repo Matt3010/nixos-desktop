@@ -7,6 +7,7 @@
     ./barra
     ./apps
     ./terminale.nix
+    ./node.nix
     ./tema.nix
     ./sfondo.nix
     ./notifiche.nix

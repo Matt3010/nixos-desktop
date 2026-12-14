@@ -17,7 +17,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Tema | Catppuccin Mocha, adw-gtk3 scuro, icone Papirus, cursore Bibata, font Inter |
 | Avvio | GRUB con NixOS e Windows |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
-| Sviluppo | VS Code, Sublime Merge, Bruno, Docker, direnv |
+| Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker, direnv |
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
 | Programmi esterni | Supporto AppImage (per la Craft App Suite) |
@@ -47,6 +47,7 @@ home/                           utente (Home Manager)
     icone.nix                   rete e Bluetooth
     spegnimento.nix             menu ⏻
   apps/                         browser, sviluppo, comunicazione, multimedia, sistema
+  node.nix                      nvm per Node e npm
   terminale.nix  tema.nix  sfondo.nix  notifiche.nix
   salvaschermo.nix  blocco.nix
 dev/laravel/flake.nix           ambiente di sviluppo da copiare nei progetti
@@ -75,6 +76,8 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 6. Riavvia: dal menu scegli NixOS, accedi dalla schermata di login.
 
 ## Dopo il primo avvio
+
+- **Node**: apri il terminale e lancia `nvm install --lts` e poi `nvm alias default lts/*`.
 
 - **Monitor**: apri `nwg-displays` (dalla griglia delle app), trascina i monitor nella posizione reale e salva.
 - **Dock**: tasto destro su un'icona per fissarla o toglierla.
