@@ -1,1 +1,84 @@
 # nixos-desktop
+
+Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Full HD, tastiera US, dual boot con Windows. Desktop minimale e usabile col mouse, con dock in alto, login grafico e salvaschermo.
+
+## Cosa c'è
+
+| Parte | Programma |
+| --- | --- |
+| Desktop | Hyprland 0.57 (configurazione in Lua) |
+| Barra in alto | Waybar: app, workspace, finestre ridotte, icone, volume, orologio, spegnimento |
+| Dock in alto | nwg-dock-hyprland, con app fissate e aperte |
+| Griglia delle app | nwg-drawer |
+| Barre del titolo | hyprbars: riduci, ingrandisci, chiudi; trascina per spostare |
+| Login | ReGreet (grafico, con sfondo) |
+| Salvaschermo | hypridle: blocco dopo 10 minuti, monitor spenti dopo 15 |
+| Blocco schermo | hyprlock con orologio |
+| Tema | Catppuccin Mocha, adw-gtk3 scuro, icone Papirus, cursore Bibata, font Inter |
+| Avvio | GRUB con NixOS e Windows |
+| Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
+| Sviluppo | VS Code, PhpStorm, WebStorm, GitKraken, Docker, direnv |
+| Giochi | Steam, Heroic (Epic Games), GameMode |
+| App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify |
+
+## Struttura
+
+```
+flake.nix                      ingressi (nixpkgs, Home Manager) e host
+hosts/pc-fisso-matteo/         avvio, rete, lingua, utente
+modules/                       desktop e login, NVIDIA, giochi, sviluppo
+home/                          Hyprland, barra e dock, tema, salvaschermo, app
+dev/laravel/flake.nix          ambiente di sviluppo da copiare nei progetti
+```
+
+## Installazione
+
+Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
+
+1. Attiva i flake: aggiungi `nix.settings.experimental-features = [ "nix-command" "flakes" ];` a `/etc/nixos/configuration.nix` e lancia `sudo nixos-rebuild switch`. Annota il valore di `system.stateVersion`.
+2. Clona il repo:
+   ```
+   git clone https://github.com/Matt3010/nixos-desktop ~/nixos-desktop
+   cd ~/nixos-desktop
+   ```
+3. Copia la configurazione hardware generata da NixOS e aggiungila a git (un flake vede solo i file tracciati):
+   ```
+   cp /etc/nixos/hardware-configuration.nix hosts/pc-fisso-matteo/
+   git add hosts/pc-fisso-matteo/hardware-configuration.nix
+   ```
+4. Se il valore annotato al passo 1 non è `26.11`, sostituiscilo in `hosts/pc-fisso-matteo/default.nix` e `home/default.nix`.
+5. Applica:
+   ```
+   sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo
+   ```
+6. Riavvia: dal menu scegli NixOS, accedi dalla schermata di login.
+
+## Dopo il primo avvio
+
+- **Monitor**: apri `nwg-displays` (dalla griglia delle app), trascina i monitor nella posizione reale e salva.
+- **Dock**: tasto destro su un'icona per fissarla o toglierla.
+- **Tema**: `nwg-look` per cambiare tema, icone e cursore.
+
+## Uso quotidiano
+
+| Operazione | Comando |
+| --- | --- |
+| Applicare una modifica | `sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo` |
+| Aggiornare tutto | `nix flake update` poi il rebuild |
+| Tornare alla versione precedente | scegli la generazione precedente nel menu di avvio |
+
+## Scorciatoie (facoltative)
+
+| Tasti | Azione |
+| --- | --- |
+| SUPER + Spazio | Griglia delle app |
+| SUPER + Invio | Terminale |
+| SUPER + E | File manager |
+| SUPER + Q | Chiudi finestra |
+| SUPER + F | Schermo intero |
+| SUPER + V | Finestra flottante |
+| SUPER + M | Mostra le finestre ridotte |
+| SUPER + L | Blocca lo schermo |
+| SUPER + 1…9 | Vai al workspace |
+| SUPER + trascina | Sposta (sinistro) o ridimensiona (destro) la finestra |
+| Stamp | Screenshot di un'area negli appunti |
