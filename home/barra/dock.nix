@@ -10,7 +10,7 @@
   home.activation.dockPinned = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p "$HOME/.cache"
     if [ ! -f "$HOME/.cache/nwg-dock-pinned" ]; then
-      printf '%s\n' kitty org.gnome.Nautilus google-chrome code phpstorm discord spotify steam > "$HOME/.cache/nwg-dock-pinned"
+      printf '%s\n' kitty org.gnome.Nautilus google-chrome code discord spotify steam > "$HOME/.cache/nwg-dock-pinned"
     fi
   '';
 }
