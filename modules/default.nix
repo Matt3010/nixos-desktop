@@ -9,6 +9,7 @@
     ./bluetooth.nix
     ./mouse.nix
     ./font.nix
+    ./memoria.nix
     ./nvidia.nix
     ./giochi.nix
     ./sviluppo.nix

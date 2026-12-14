@@ -36,6 +36,7 @@ modules/                        sistema
   login.nix                     login grafico ReGreet
   audio.nix  bluetooth.nix  font.nix
   mouse.nix                     Piper per il G502
+  memoria.nix                   swap compresso in RAM (zram)
   nvidia.nix                    driver GTX 1060
   giochi.nix                    Steam e GameMode
   sviluppo.nix                  Docker e direnv
