@@ -6,11 +6,12 @@
 hl.config({
   plugin = {
     hyprbars = {
-      bar_height = 26,
-      bar_color = "rgba(1e1e2eee)",
-      bar_text_font = "Inter",
+      bar_height = 24,
+      bar_color = "rgb(181825)",
+      bar_text_font = "JetBrainsMono Nerd Font",
       bar_text_size = 10,
-      bar_padding = 12,
+      bar_text_align = "left",
+      bar_padding = 10,
       bar_button_padding = 8,
       bar_part_of_window = true,
       bar_precedence_over_border = true,

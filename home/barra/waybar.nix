@@ -10,11 +10,11 @@
     settings.mainBar = {
       layer = "top";
       position = "top";
-      height = 44;
+      height = 30;
       margin-top = 8;
-      margin-left = 12;
-      margin-right = 12;
-      spacing = 4;
+      margin-left = 8;
+      margin-right = 8;
+      spacing = 0;
 
       modules-left = [ "custom/launcher" "hyprland/workspaces" "custom/ridotte" ];
       # modules-center: il dock, in dock.nix
@@ -27,12 +27,7 @@
       };
 
       "hyprland/workspaces" = {
-        format = "{icon}";
-        format-icons = {
-          active = "●";
-          default = "○";
-          empty = "○";
-        };
+        format = "{name}";
         persistent-workspaces."*" = 4;
         on-scroll-up = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'";
         on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";

@@ -1,40 +1,40 @@
+/* Barra in stile terminale: un'unica striscia squadrata, font monospace */
 * {
-  font-family: "Inter", "JetBrainsMono Nerd Font";
+  font-family: "JetBrainsMono Nerd Font";
   font-size: 13px;
   border: none;
   border-radius: 0;
   min-height: 0;
 }
 
-/* Un'unica barra arrotondata; il dock si appoggia al centro, senza fondo */
 window#waybar {
-  background: rgba(30, 30, 46, 0.85);
-  border: 1px solid rgba(137, 180, 250, 0.15);
-  border-radius: 16px;
+  background: #1e1e2e;
+  border: 1px solid #45475a;
   color: #cdd6f4;
 }
 
 .modules-left,
 .modules-right {
-  padding: 0 8px;
+  padding: 0 4px;
 }
 
 #custom-launcher {
   color: #89b4fa;
-  font-size: 18px;
-  padding: 0 12px 0 6px;
+  font-size: 16px;
+  padding: 0 12px 0 8px;
 }
 
+/* workspace attivo "acceso", come una selezione nel terminale */
 #workspaces button {
   color: #6c7086;
   background: transparent;
-  padding: 0 5px;
+  padding: 0 7px;
 }
-#workspaces button.active { color: #89b4fa; }
-#workspaces button:hover {
-  background: rgba(205, 214, 244, 0.1);
-  border-radius: 10px;
+#workspaces button.active {
+  color: #1e1e2e;
+  background: #89b4fa;
 }
+#workspaces button:hover { background: #313244; }
 
 #custom-ridotte,
 #custom-notturna,
@@ -43,22 +43,23 @@ window#waybar {
 #clock {
   padding: 0 10px;
 }
-#pulseaudio { font-size: 16px; }
+#custom-ridotte:hover,
+#custom-notturna:hover,
+#pulseaudio:hover,
+#custom-power:hover { background: #313244; }
 
 #custom-power {
   color: #f38ba8;
-  font-size: 15px;
-  padding: 0 8px 0 10px;
+  padding: 0 10px;
 }
 
 /* dock (home/barra/dock.nix): grigio chiusa, chiaro aperta, azzurro attiva */
 .dock { padding: 0 9px; font-size: 16px; color: #6c7086; }
 .dock.aperta { color: #cdd6f4; }
 .dock.attiva { color: #89b4fa; box-shadow: inset 0 -2px #89b4fa; }
-.dock:hover { background: rgba(205, 214, 244, 0.1); }
+.dock:hover { background: #313244; }
 
 tooltip {
-  background: rgba(30, 30, 46, 0.95);
-  border: 1px solid rgba(137, 180, 250, 0.2);
-  border-radius: 10px;
+  background: #1e1e2e;
+  border: 1px solid #45475a;
 }

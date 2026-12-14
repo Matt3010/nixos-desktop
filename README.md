@@ -1,6 +1,6 @@
 # nixos-desktop
 
-Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Full HD, tastiera US, dual boot con Windows. Desktop minimale e usabile col mouse, con dock in alto, login grafico e salvaschermo.
+Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Full HD, tastiera US, dual boot con Windows. Desktop minimale in stile terminale e usabile col mouse, con dock in alto, login grafico e salvaschermo.
 
 ## Cosa c'è
 
