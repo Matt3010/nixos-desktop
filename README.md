@@ -19,6 +19,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Sfondo | Scelto con il mouse da Waypaper, tra le immagini in ~/Immagini/Sfondi |
 | Tema | Stile terminale: Catppuccin Mocha, angoli arrotondati di 6 px ovunque, font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
 | Avvio | GRUB con NixOS e Windows |
+| Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
 | Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker |
 | Terminale | Kitty con prompt Starship, fzf e zoxide |
@@ -43,6 +44,7 @@ modules/                        sistema
   mouse.nix                     Piper per il G502
   memoria.nix                   swap compresso in RAM (zram)
   portachiavi.nix               gnome-keyring per password e accessi
+  cpu.nix                       Ryzen 7 5800X: amd-pstate, profili energetici
   nvidia.nix                    driver GTX 1060
   giochi.nix                    Steam e GameMode
   sviluppo.nix                  Docker e nix-ld

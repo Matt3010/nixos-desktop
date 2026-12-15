@@ -11,6 +11,7 @@
     ./font.nix
     ./memoria.nix
     ./portachiavi.nix
+    ./cpu.nix
     ./nvidia.nix
     ./giochi.nix
     ./sviluppo.nix
