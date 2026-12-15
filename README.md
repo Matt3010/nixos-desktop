@@ -24,7 +24,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker |
 | Terminale | Kitty con prompt Starship, fzf e zoxide |
 | Giochi | Steam, GameMode |
-| App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
+| App | Chrome, Discord, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
 | Dischi | Tutti montati in automatico all'accesso (udiskie), tranne la partizione di Windows |
 | Aprire i file | Loupe (immagini), Papers (PDF), File Roller (archivi) |

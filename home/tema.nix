@@ -31,7 +31,7 @@
 
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
-  # App Qt (es. Telegram) con lo stesso aspetto
+  # App Qt con lo stesso aspetto
   qt = {
     enable = true;
     platformTheme.name = "gtk3";
