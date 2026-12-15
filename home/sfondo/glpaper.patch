@@ -1,5 +1,5 @@
 diff --git a/src/paper.c b/src/paper.c
-index ae99857..604b18b 100644
+index ae99857..15a3ff4 100644
 --- a/src/paper.c
 +++ b/src/paper.c
 @@ -24,6 +24,8 @@
@@ -110,13 +110,17 @@ index ae99857..604b18b 100644
  	zwlr_layer_surface_v1_set_size(surface, output->width, output->height);
  	struct zwlr_layer_surface_v1_listener surface_listener = {
  		.closed = nop,
-@@ -410,6 +472,12 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
+@@ -410,6 +472,16 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
  
  	while(true) {
  		frame_start = utils_get_time_millis();
 +		if(fermo()) {
-+			/* fermo: non disegna, resta l'ultimo fotogramma */
++			/* fermo: non disegna, resta l'ultimo fotogramma; se Hyprland
++			   si chiude (logout) esce invece di restare in memoria */
 +			tempo_ultimo = frame_start;
++			if(wl_display_roundtrip(wl) == -1) {
++				exit(0);
++			}
 +			utils_sleep_millis(50);
 +			continue;
 +		}
