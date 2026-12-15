@@ -10,7 +10,7 @@
 { pkgs }:
 
 let
-  # SDK Android per StreamoV4 (compileSdk 36, AGP 8.7 → build-tools 34)
+  # SDK Android per le app Android (compileSdk 36, AGP 8.7 → build-tools 34)
   # con l'emulatore e le immagini: telefono Android 14, 15 e 16, Android TV 16
   # (androidenv scarica ogni tipo di immagine per ogni versione: ~6 GB).
   android = pkgs.androidenv.composeAndroidPackages {
@@ -34,7 +34,7 @@ let
   };
 in
 {
-  # TypeScript, Svelte, Vite (SendLater, ReelsGenerator...)
+  # TypeScript, Svelte, Vite
   node = pkgs.mkShell {
     packages = with pkgs; [ nodejs_24 pnpm yarn ];
   };
@@ -54,7 +54,7 @@ in
     RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
   };
 
-  # Kotlin e app Android (StreamoV4): JDK 17, SDK, emulatore, adb
+  # Kotlin e app Android: JDK 17, SDK, emulatore, adb
   android = pkgs.mkShell ({
     packages = [ pkgs.jdk17 android.androidsdk ];
   } // variabiliAndroid);
