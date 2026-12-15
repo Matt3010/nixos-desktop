@@ -35,7 +35,7 @@
   # --- Utente ---
   users.users.${imp.utente} = {
     isNormalUser = true;
-    uid = 1000; # il primo utente creato dall'installazione; serve a modules/hdd.nix
+    uid = 1000; # il primo utente creato dall'installazione; usato da modules/hdd.nix
     description = imp.nomeCompleto;
     extraGroups = [ "wheel" "networkmanager" "video" "docker" ];
   };

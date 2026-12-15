@@ -34,7 +34,7 @@ in
       interval = 3;
       format = " {usage}%";
       states = { warning = 70; critical = 90; };
-      on-click = "kitty -e btop";
+      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
       tooltip-format = "CPU {usage}%";
     };
 
@@ -42,7 +42,7 @@ in
       interval = 3;
       format = "󰍛 {percentage}%";
       states = { warning = 70; critical = 90; };
-      on-click = "kitty -e btop";
+      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
       tooltip-format = "RAM {used:0.1f} / {total:0.1f} GB";
     };
 
@@ -55,7 +55,7 @@ in
       critical-threshold = 90;
       format = " {temperatureC}°";
       format-critical = " {temperatureC}°";
-      on-click = "kitty -e btop";
+      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
       tooltip-format = "CPU {temperatureC} °C";
     };
 
@@ -63,7 +63,7 @@ in
       exec = "temp-gpu";
       return-type = "json";
       interval = 5;
-      on-click = "kitty -e btop";
+      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
     };
 
     disk = {
@@ -72,7 +72,7 @@ in
       format = "󰋊 {percentage_free}%";
       states = { warning = 80; critical = 90; };
       tooltip-format = "Disco: {free} liberi su {total}";
-      on-click = "kitty -e btop";
+      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
     };
   };
 }

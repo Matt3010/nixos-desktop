@@ -18,6 +18,9 @@ in
       padding = "12";
       margin = "12";
       default-timeout = 5000;
+      # le notifiche importanti (es. un disco che si guasta) restano finché
+      # non le chiudi
+      "urgency=critical".default-timeout = 0;
     };
   };
 }

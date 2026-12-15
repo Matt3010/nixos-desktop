@@ -18,7 +18,12 @@
     script = ''
       flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     '';
-    serviceConfig.Type = "oneshot";
+    serviceConfig = {
+      Type = "oneshot";
+      # se all'avvio la rete non c'è ancora, riprova
+      Restart = "on-failure";
+      RestartSec = 30;
+    };
   };
 
   # Negozio grafico

@@ -76,7 +76,7 @@ in
         format-muted = "󰝟";
         format-icons.default = [ "󰕿" "󰖀" "󰕾" ];
         tooltip-format = "Volume {volume}%";
-        on-click = "pavucontrol";
+        on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"pavucontrol\")'";
         on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
       };
 

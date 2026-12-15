@@ -6,6 +6,8 @@
 # "Password e chiavi" (Seahorse) (SUPER + Spazio) per vederlo.
 {
   services.gnome.gnome-keyring.enable = true;
+  # le chiavi SSH le tiene ssh-agent (home/git.nix): un agente solo
+  services.gnome.gcr-ssh-agent.enable = false;
   security.pam.services.greetd.enableGnomeKeyring = true;
   programs.seahorse.enable = true;
 }

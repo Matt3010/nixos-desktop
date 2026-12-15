@@ -26,9 +26,10 @@ in
       x11.enable = false;
       mail.enable = false;
     };
-    # -a tutti i controlli · -n standby,q non sveglia l'HDD fermo
+    # -a tutti i controlli · -n standby,24,q non sveglia l'HDD fermo
+    # (ma dopo 24 controlli saltati lo controlla comunque)
     # -s orari dei test · -W avvisa sopra i 50 °C e a 60 °C
     defaults.autodetected =
-      "-a -o on -S on -n standby,q -s (S/../.././13|L/../../6/14) -W 4,50,60 -m <nomailer> -M exec ${notifica}";
+      "-a -o on -S on -n standby,24,q -s (S/../.././13|L/../../6/14) -W 4,50,60 -m <nomailer> -M exec ${notifica}";
   };
 }

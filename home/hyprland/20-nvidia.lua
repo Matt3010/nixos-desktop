@@ -1,9 +1,8 @@
 ---------------------------------------------------------------
 -- NVIDIA GTX 1060
 ---------------------------------------------------------------
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-hl.env("NVD_BACKEND", "direct")
+-- Le variabili per i driver sono in modules/nvidia.nix, valgono per
+-- tutte le app.
 
 -- cursore software: evita il cursore invisibile su NVIDIA
 hl.config({
