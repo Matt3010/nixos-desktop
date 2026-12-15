@@ -1,6 +1,6 @@
 ---------------------------------------------------------------
--- Aspetto, stile terminale: angoli squadrati, bordi sottili sempre
--- visibili, niente ombre né sfocature
+-- Aspetto, stile terminale: angoli appena arrotondati, bordi sottili
+-- sempre visibili, niente ombre né sfocature
 ---------------------------------------------------------------
 hl.config({
   general = {
@@ -15,7 +15,7 @@ hl.config({
     layout = "dwindle",
   },
   decoration = {
-    rounding = 0,
+    rounding = 6, -- angoli delle finestre leggermente arrotondati
     shadow = { enabled = false },
     blur = { enabled = false },
   },
