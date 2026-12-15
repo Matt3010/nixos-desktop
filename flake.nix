@@ -2,10 +2,10 @@
   description = "NixOS + Hyprland di Matteo";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11"; # versione stabile: solo correzioni
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11"; # stessa versione di NixOS
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
