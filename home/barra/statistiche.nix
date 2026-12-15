@@ -3,7 +3,8 @@
 # Statistiche nella barra, a sinistra dopo i workspace:
 # CPU, RAM, temperatura CPU (AMD, sensore k10temp), temperatura GPU
 # (NVIDIA) e spazio libero del disco di sistema.
-# Gialle sopra 70 (% o °C), rosse sopra 90 % / 85 °C. Clic: apre btop.
+# Gialle sopra 70 (% o °C), rosse sopra 90 (85 °C per la GPU).
+# Clic: apre btop.
 let
   # Temperatura della GTX 1060 letta con nvidia-smi (installato col driver)
   tempGpu = pkgs.writeShellApplication {
@@ -47,10 +48,11 @@ in
 
     temperature = {
       interval = 3;
-      # sensore delle CPU AMD Ryzen (k10temp), valore Tctl
+      # Ryzen 7 5800X: sensore k10temp, valore Tctl (= temperatura reale).
+      # Sotto carico arriva normalmente a 85-90 °C, quindi rosso da 90.
       hwmon-path-abs = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
       input-filename = "temp1_input";
-      critical-threshold = 85;
+      critical-threshold = 90;
       format = " {temperatureC}°";
       format-critical = " {temperatureC}°";
       on-click = "kitty -e btop";
