@@ -65,7 +65,7 @@ modules/                        sistema
   salute-dischi.nix             smartd: controllo dei dischi con notifica
 home/                           utente (Home Manager)
   hyprland/                     Hyprland in Lua, un file per sezione
-    10-monitor.lua  20-nvidia.lua  30-avvio.lua  40-aspetto.lua
+    10-monitor.lua  30-avvio.lua  40-aspetto.lua
     50-barre-titolo.lua  60-regole.lua  70-scorciatoie.lua
   barra/                        barra in alto
     waybar.nix  stile.css       barra unica (lati)

@@ -36,7 +36,6 @@ in
         colori = lib.mapAttrs (_: v: "rgb(${v})") (removeAttrs imp.colori [ "terminale" ]);
       };
       "10-monitor" = ./10-monitor.lua;
-      "20-nvidia" = ./20-nvidia.lua;
       "30-avvio" = ./30-avvio.lua;
       "40-aspetto" = ./40-aspetto.lua;
       "50-barre-titolo" = ./50-barre-titolo.lua;
