@@ -9,6 +9,14 @@ rec {
   # NON cambiarlo: lascia il valore che NixOS ha scritto in /etc/nixos/configuration.nix
   stateVersion = "26.11";
 
+  # --- Dischi ---
+  # Partizioni da NON mostrare né montare (es. quella di Windows).
+  # Dopo l'installazione lancia  lsblk -f  e copia qui l'UUID della
+  # partizione NTFS di Windows (la più grande sull'SSD di Windows), es.:
+  #   partizioniNascoste = [ "01DA2B3C4D5E6F70" ];
+  # Tutti gli altri dischi restano visibili e si montano da soli.
+  partizioniNascoste = [ ];
+
   # --- Lingua e tastiera ---
   fusoOrario = "Europe/Rome";
   lingua = "it_IT.UTF-8";

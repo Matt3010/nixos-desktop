@@ -26,7 +26,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, Telegram, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
-| Disco di Windows | Montato in automatico all'accesso (udiskie) |
+| Dischi | Tutti montati in automatico all'accesso (udiskie), tranne la partizione di Windows |
 | Aprire i file | Loupe (immagini), Papers (PDF), File Roller (archivi) |
 | Programmi esterni | AppImage (per la Craft App Suite) e Flatpak con GNOME Software |
 
@@ -56,7 +56,7 @@ modules/                        sistema
   sviluppo.nix                  Docker e nix-ld
   appimage.nix                  esecuzione delle AppImage
   flatpak.nix                   Flathub e GNOME Software
-  windows.nix                   lettura e scrittura del disco di Windows
+  windows.nix                   dischi NTFS e partizione di Windows nascosta
 home/                           utente (Home Manager)
   hyprland/                     Hyprland in Lua, un file per sezione
     10-monitor.lua  20-nvidia.lua  30-avvio.lua  40-aspetto.lua
@@ -109,7 +109,8 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 ## Dopo il primo avvio
 
 - **Chiave SSH per GitHub**: `ssh-keygen -t ed25519 -C "73390839+Matt3010@users.noreply.github.com"`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys.
-- **Disco di Windows**: se compare in sola lettura, su Windows disattiva "Avvio rapido" nelle opzioni di risparmio energia.
+- **Nascondere la partizione di Windows**: `lsblk -f`, copia l'UUID della partizione NTFS di Windows in `partizioniNascoste` dentro `impostazioni.nix` e fai il rebuild. Gli altri dischi restano visibili.
+- **Dischi NTFS in sola lettura**: su Windows disattiva "Avvio rapido" nelle opzioni di risparmio energia.
 - **Node**: apri il terminale e lancia `nvm install --lts` e poi `nvm alias default lts/*`.
 - **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva.
 - **Dock**: le app si aggiungono o tolgono nella lista in `home/barra/dock.nix`.
