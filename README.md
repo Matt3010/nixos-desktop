@@ -88,38 +88,69 @@ home/                           utente (Home Manager)
   aggiornamenti.nix             "Aggiorna il sistema" e promemoria
 ```
 
+## Prima di installare (su Windows)
+
+Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi B:, diventerà tutto NixOS) e **HDD WD 2 TB** (A:).
+
+1. **Salva il contenuto di B:** altrove: il Crucial verrà cancellato tutto.
+2. **Fai spazio sull'HDD**: Gestione disco → clic destro su A: → Riduci volume di circa 512000 MB. Lascia lo spazio "Non allocato" (se Windows propone di formattarlo, rispondi di no).
+3. **Spegni l'avvio rapido**: apri il terminale come amministratore e lancia `powercfg /h off`.
+4. **Prepara la chiavetta** (almeno 8 GB, verrà cancellata): scarica `latest-nixos-graphical-x86_64-linux.iso` da nixos.org (NixOS 26.11) e scrivila con Rufus scegliendo la modalità **DD** quando lo chiede.
+5. **BIOS** (all'accensione tieni premuto Canc): Secure Boot **disattivato** (il driver NVIDIA non è firmato). Il menu di avvio si apre con **F11**.
+6. Collega il **cavo di rete** e tieni a portata di mano il telefono per entrare su GitHub.
+
 ## Installazione
 
-Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
-
-L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (solo NixOS), il resto resta NTFS con la sua etichetta `HDD2TB` (il disco A: di Windows). Le etichette sono in `impostazioni.nix` (`hdd`). NixOS non apre mai la parte NTFS né il disco di Windows: per passare file tra i due sistemi usa una chiavetta o il cloud.
-
-1. Attiva i flake: aggiungi `nix.settings.experimental-features = [ "nix-command" "flakes" ];` a `/etc/nixos/configuration.nix` e lancia `sudo nixos-rebuild switch`. Annota il valore di `system.stateVersion`.
-2. Clona il repo:
+1. Accendi il PC con la chiavetta inserita, premi **F11** e scegli la voce **UEFI: ...** della chiavetta. Nel menu di NixOS scegli la prima voce (se lo schermo resta nero, riavvia e scegli quella con `nomodeset`).
+2. **Partizione `dati` sull'HDD**: apri **GParted** (dal menu delle app), in alto a destra scegli il disco da **1,82 TiB**, clic destro sullo spazio non allocato → Nuova: File system **ext4**, Etichetta **`dati`** → Aggiungi → ✓ Applica. Chiudi GParted.
+3. Apri l'installatore (**Install NixOS**) e scegli:
+   - Lingua: Italiano. **Tastiera: English (US)** (la stessa del desktop: con un'altra, una password con simboli al login non passerebbe).
+   - Utente: nome di accesso **`matteo`**, nome del computer **`pc-fisso-matteo`**, e la tua password.
+   - Desktop: **GNOME** (serve solo per i prossimi passi, poi sparisce).
+   - Partizioni: in alto scegli il disco da **223,6 GiB (CT240BX500SSD1)**, **non** quello da 447 GiB (Windows) né quello da 1,82 TiB. Poi **Cancella disco**, nessuna cifratura, swap: **nessuna swap**.
+   - Controlla il riepilogo (deve cancellare solo il CT240BX500SSD1) e installa. Alla fine riavvia e togli la chiavetta.
+4. Entra in GNOME, apri il **Terminale** e lancia (git non c'è ancora: `nix-shell` lo presta solo per questa finestra):
    ```
+   nix-shell -p git
    git clone https://github.com/Matt3010/nixos-desktop ~/nixos-desktop
    cd ~/nixos-desktop
    ```
-3. Copia la configurazione hardware generata da NixOS e aggiungila a git (un flake vede solo i file tracciati):
+5. Aggiungi la configurazione hardware di questo PC (un flake vede solo i file aggiunti a git):
    ```
    cp /etc/nixos/hardware-configuration.nix hosts/pc-fisso-matteo/
    git add hosts/pc-fisso-matteo/hardware-configuration.nix
    ```
-4. Se il valore annotato al passo 1 non è `26.11`, sostituiscilo in `impostazioni.nix` (`stateVersion`).
-5. Applica:
+6. Controlla la versione: `grep stateVersion /etc/nixos/configuration.nix`. Se non dice `26.11`, scrivi quel valore in `impostazioni.nix` (`stateVersion`).
+7. Applica la tua configurazione (dura 20-60 minuti: scarica diversi GB e compila il driver NVIDIA, è normale):
    ```
-   sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo
+   sudo env NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild boot --flake ~/nixos-desktop#pc-fisso-matteo
    ```
-6. Salva la configurazione hardware nel repository, così la prossima reinstallazione la ritrova (le versioni dei pacchetti sono già fissate in `flake.lock`):
+8. Riavvia (`reboot`). Se parte Windows o di nuovo GNOME: F11 → **NixOS-boot**, e nel BIOS mettilo primo nell'ordine di avvio. Dal menu di NixOS puoi sempre scegliere anche Windows.
+
+## Primo avvio
+
+1. Accedi con `matteo` e la tua password.
+2. Controlla il driver NVIDIA: `cat /sys/module/nvidia_drm/parameters/modeset` deve rispondere `Y`.
+3. **Chiave SSH per GitHub** (serve per salvare le modifiche; scaricare funziona anche senza, il repo è pubblico):
    ```
-   git commit -m "Configurazione hardware"
-   git push
+   ssh-keygen -t ed25519
+   cat ~/.ssh/id_ed25519.pub
    ```
-7. Riavvia: dal menu scegli NixOS, accedi dalla schermata di login.
+   Copia la riga che compare e incollala su GitHub in Settings → SSH and GPG keys → New SSH key. Poi:
+   ```
+   git -C ~/nixos-desktop remote set-url --push origin git@github.com:Matt3010/nixos-desktop.git
+   ssh -T git@github.com
+   ```
+   (alla domanda rispondi `yes`).
+4. Salva la configurazione hardware su GitHub (finché non lo fai, l'aggiornamento te lo ricorda come modifica non salvata):
+   ```
+   git -C ~/nixos-desktop commit -m "Configurazione hardware"
+   git -C ~/nixos-desktop push
+   ```
+   Se un giorno reinstalli, rifai i passi 5-7 dell'installazione: il file nuovo sostituisce questo (i dischi riformattati cambiano identificativi).
 
 ## Dopo il primo avvio
 
-- **Chiave SSH per GitHub**: `ssh-keygen -t ed25519`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys. Per caricare modifiche alla configurazione: `git -C ~/nixos-desktop remote set-url --push origin git@github.com:Matt3010/nixos-desktop.git` (gli aggiornamenti continuano a scaricarsi senza accesso, il repo è pubblico).
 - **Giochi sull'HDD**: in Steam, Impostazioni → Archiviazione → aggiungi la cartella `/mnt/dati/Giochi`.
 - **Ambienti di sviluppo**: nella cartella di un progetto crea `.envrc` con la riga `use flake ~/nixos-desktop#node` (o `rust`, `android`, `go`, `python`, `flutter`, `laravel`) e lancia una volta `direnv allow`. Da lì l'ambiente si accende entrando nella cartella. La prima volta scarica gli strumenti; l'ambiente `android` contiene anche l'SDK e l'emulatore, ed è il più pesante.
 - **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva.
@@ -155,6 +186,7 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | Operazione | Comando |
 | --- | --- |
 | Applicare una modifica | `sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo` |
+| Salvare una modifica su GitHub | `git -C ~/nixos-desktop commit -am "cosa hai cambiato"` e poi `git -C ~/nixos-desktop push` |
 | Aggiornare tutto | SUPER + Spazio → "Aggiorna il sistema" (o clic sul promemoria): mostra cosa cambia e chiede prima di installare |
 | Tornare alla versione precedente | vedi "Se il PC non parte dopo un aggiornamento" qui sotto |
 
