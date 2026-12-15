@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Controllo della configurazione, usato da GitHub (controllo.yml e
-# aggiornamento.yml): verifica che il sistema e gli ambienti di sviluppo si
+# Controllo della configurazione, usato da GitHub (controllo.yml): verifica che il sistema e gli ambienti di sviluppo si
 # valutino senza errori e che i file Lua di Hyprland siano scritti bene.
 set -euo pipefail
 
@@ -72,4 +71,13 @@ USR2 DP-3
 USR1 DP-2"
 [ "$risultato" = "$atteso" ] || { echo "coperti.jq sbagliato:"; echo "$risultato"; exit 1; }
 echo "monitor coperti dalle finestre: ok"
+echo "== Script"
+# compila i comandi scritti qui (aggiorna-sistema, dock...): controlla anche
+# lo script con shellcheck
+utente=$(nix eval --raw --impure --expr '(import ./impostazioni.nix).utente')
+nix build --no-link --impure --expr "
+  let hm = (builtins.getFlake \"git+file://$(pwd)\").nixosConfigurations.$host.config.home-manager.users.$utente;
+      l = builtins.filter (p: builtins.elem (p.name or \"\") [ \"aggiorna-sistema\" \"promemoria-aggiornamenti\" \"dock\" \"temp-gpu\" ]) hm.home.packages;
+  in assert builtins.length l == 4; l"
+echo "aggiorna-sistema, promemoria-aggiornamenti, dock, temp-gpu"
 echo "tutto a posto"

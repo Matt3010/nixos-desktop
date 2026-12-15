@@ -28,8 +28,8 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Mouse G502 | Piper per DPI, tasti e luci |
 | Dischi | Parte ext4 dell'HDD montata all'avvio in `/mnt/dati` (giochi e Docker); chiavette montate in automatico (udiskie); dischi di Windows nascosti, nessun disco condiviso |
 | Salute dei dischi | smartd controlla SSD e HDD, test brevi ogni giorno e lunghi ogni settimana, notifica se un disco peggiora |
-| Aggiornamenti | Ogni lunedì GitHub prepara una pull request con le versioni nuove (già controllate); approvata, sul PC compare la notifica "Aggiornamento disponibile" e un clic fa il rebuild |
-| Ordine | Progetti in `~/Progetti`; ogni settimana si cancellano le vecchie versioni del sistema e le immagini Docker inutili; le cache non usate da 30 giorni si cancellano da sole |
+| Aggiornamenti | A mano, quando vuoi: "Aggiorna il sistema" ti mostra prima le modifiche nuove su GitHub e i programmi che cambiano versione, e installa solo se confermi; se qualcosa va storto il sistema resta com'era. Promemoria dopo 2 settimane senza aggiornare |
+| Ordine | Progetti in `~/Progetti`; ogni settimana si cancellano le versioni del sistema oltre le ultime 5 e le immagini Docker inutili; le cache non usate da 30 giorni si cancellano da sole |
 | Aprire i file | Loupe (immagini), Papers (PDF), File Roller (archivi) |
 | Programmi esterni | AppImage (per la Craft App Suite) e Flatpak con GNOME Software |
 
@@ -85,7 +85,7 @@ home/                           utente (Home Manager)
   sfondo/                       sfondo animato: shader (puntini.frag), temi (temi.nix) e comando "sfondo"
   salvaschermo.nix  blocco.nix
   permessi.nix                  richiesta della password per le app grafiche
-  aggiornamenti.nix             notifica degli aggiornamenti e rebuild con un clic
+  aggiornamenti.nix             "Aggiorna il sistema" e promemoria
 ```
 
 ## Installazione
@@ -155,8 +155,19 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | Operazione | Comando |
 | --- | --- |
 | Applicare una modifica | `sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo` |
-| Aggiornare tutto | arriva da solo: approva la pull request settimanale su GitHub, poi clicca la notifica sul PC (o SUPER + Spazio → "Aggiorna il sistema") |
-| Tornare alla versione precedente | scegli la generazione precedente nel menu di avvio |
+| Aggiornare tutto | SUPER + Spazio → "Aggiorna il sistema" (o clic sul promemoria): mostra cosa cambia e chiede prima di installare |
+| Tornare alla versione precedente | vedi "Se il PC non parte dopo un aggiornamento" qui sotto |
+
+## Se il PC non parte dopo un aggiornamento
+
+1. Nel menu di avvio scegli **NixOS - All configurations** e poi la **seconda voce** (la versione di prima).
+2. Se il PC parte ma il login o il desktop non compaiono, premi **Ctrl + Alt + F2** ed entra con utente e password.
+3. Rendi definitiva la versione di prima (la scelta nel menu vale per un solo avvio):
+   ```
+   sudo nixos-rebuild switch --rollback
+   ```
+4. Riporta indietro anche le versioni dei pacchetti, così il prossimo aggiornamento non riprende quelle rotte: `git -C ~/nixos-desktop revert HEAD` (annulla l'ultimo "Aggiornamento pacchetti") e `git -C ~/nixos-desktop push`. Riprova ad aggiornare tra qualche giorno.
+5. Se parte subito Windows senza menu: all'accensione apri il menu di avvio del BIOS (F11 sulle schede MSI) e scegli NixOS, oppure nel BIOS rimetti NixOS primo.
 
 ## Scorciatoie (facoltative)
 
