@@ -10,6 +10,7 @@
     ./mouse.nix
     ./font.nix
     ./memoria.nix
+    ./priorita.nix
     ./portachiavi.nix
     ./cpu.nix
     ./nvidia.nix
