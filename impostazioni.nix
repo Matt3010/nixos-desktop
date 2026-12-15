@@ -15,7 +15,7 @@ rec {
   tastiera = "us";
 
   # --- Colori: nome di una palette in colori.nix ---
-  palette = "catppuccin";
+  palette = "monocromo";
   colori = (import ./colori.nix).${palette};
 
   # --- Font ---
