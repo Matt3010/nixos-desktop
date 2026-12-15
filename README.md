@@ -137,6 +137,10 @@ Non è in nixpkgs, si installa con il suo launcher:
 
 I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.
 
+## Controllo automatico
+
+A ogni push GitHub verifica che la configurazione si costruisca e che i file Lua di Hyprland siano corretti (`.github/workflows/controllo.yml`). Accanto a ogni commit compare una spunta verde o una X rossa; i dettagli sono nella scheda **Actions** del repository.
+
 ## Uso quotidiano
 
 | Operazione | Comando |
