@@ -21,7 +21,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Avvio | GRUB con NixOS e Windows |
 | Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio; priorità automatica ai programmi (ananicy-cpp) |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
-| Sviluppo | VS Code, Sublime Merge, Bruno, Docker; ambienti node, rust, android, go, python, flutter, laravel che si accendono da soli nei progetti (direnv) |
+| Sviluppo | VS Code, Claude Code, Sublime Merge, Bruno, adb, Docker; ambienti node, rust, android, go, python, flutter, laravel che si accendono da soli nei progetti (direnv) |
 | Terminale | Kitty con prompt Starship, fzf e zoxide |
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, ZapZap (WhatsApp), Spotify, VLC |
@@ -40,7 +40,7 @@ Un file per componente: per cambiare qualcosa apri il file con il suo nome. I va
 ```
 impostazioni.nix                valori condivisi da tutto il desktop
 colori.nix                      palette di colori
-flake.nix                       ingressi (nixpkgs, Home Manager), host e ambienti
+flake.nix                       ingressi (NixOS 26.11, Home Manager, unstable per poche app), host e ambienti
 ambienti.nix                    ambienti di sviluppo (node, rust, android...)
 hosts/pc-fisso-matteo/          avvio dual boot, rete, lingua, utente
 modules/                        sistema
