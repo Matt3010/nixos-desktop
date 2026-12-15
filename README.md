@@ -93,23 +93,23 @@ home/                           utente (Home Manager)
 Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi B:, diventerà tutto NixOS) e **HDD WD 2 TB** (A:).
 
 1. **Salva il contenuto di B:** altrove: il Crucial verrà cancellato tutto.
-2. **Fai spazio sull'HDD**: Gestione disco → clic destro su A: → Riduci volume di circa 512000 MB. Lascia lo spazio "Non allocato" (se Windows propone di formattarlo, rispondi di no).
+2. **Fai spazio sull'HDD**: Gestione disco → clic destro su A: → Riduci volume di circa 512000 MB. Lascia lo spazio "Non allocato".
 3. **Spegni l'avvio rapido**: apri il terminale come amministratore e lancia `powercfg /h off`.
-4. **Prepara la chiavetta** (almeno 8 GB, verrà cancellata): scarica `latest-nixos-graphical-x86_64-linux.iso` da nixos.org (NixOS 26.11) e scrivila con Rufus scegliendo la modalità **DD** quando lo chiede.
-5. **BIOS** (all'accensione tieni premuto Canc): Secure Boot **disattivato** (il driver NVIDIA non è firmato). Il menu di avvio si apre con **F11**.
+4. **Prepara la chiavetta** (almeno 8 GB, verrà cancellata): da nixos.org scarica la **Graphical ISO image** di NixOS 26.11 (file `nixos-graphical-26.11…-x86_64-linux.iso`, circa 4 GB) e scrivila con Rufus: alla domanda sull'immagine ISOHybrid scegli **Scrivi in modalità immagine DD**.
+5. **BIOS** (all'accensione tieni premuto Canc): Secure Boot **disattivato** (il driver NVIDIA non è firmato). Di solito: F7 (modalità avanzata) → Settings → Advanced → Windows OS Configuration → Secure Boot → **Disabled**, poi F10 per salvare (i nomi possono cambiare un po'). Il menu di avvio si apre con **F11**.
 6. Collega il **cavo di rete** e tieni a portata di mano il telefono per entrare su GitHub.
 
 ## Installazione
 
-1. Accendi il PC con la chiavetta inserita, premi **F11** e scegli la voce **UEFI: ...** della chiavetta. Nel menu di NixOS scegli la prima voce (se lo schermo resta nero, riavvia e scegli quella con `nomodeset`).
-2. **Partizione `dati` sull'HDD**: apri **GParted** (dal menu delle app), in alto a destra scegli il disco da **1,82 TiB**, clic destro sullo spazio non allocato → Nuova: File system **ext4**, Etichetta **`dati`** → Aggiungi → ✓ Applica. Chiudi GParted.
-3. Apri l'installatore (**Install NixOS**) e scegli:
-   - Lingua: Italiano. **Tastiera: English (US)** (la stessa del desktop: con un'altra, una password con simboli al login non passerebbe).
-   - Utente: nome di accesso **`matteo`**, nome del computer **`pc-fisso-matteo`**, e la tua password.
-   - Desktop: **GNOME** (serve solo per i prossimi passi, poi sparisce).
-   - Partizioni: in alto scegli il disco da **223,6 GiB (CT240BX500SSD1)**, **non** quello da 447 GiB (Windows) né quello da 1,82 TiB. Poi **Cancella disco**, nessuna cifratura, swap: **nessuna swap**.
-   - Controlla il riepilogo (deve cancellare solo il CT240BX500SSD1) e installa. Alla fine riavvia e togli la chiavetta.
-4. Entra in GNOME, apri il **Terminale** e lancia (git non c'è ancora: `nix-shell` lo presta solo per questa finestra):
+1. Accendi il PC con la chiavetta inserita, premi **F11** e scegli la voce **UEFI: ...** della chiavetta. Nel menu di NixOS scegli la prima voce (se lo schermo resta nero, riavvia e scegli **Options → No modesetting →** la prima voce).
+2. **Partizione `dati` sull'HDD**: l'installatore si apre da solo: chiudilo per ora. Apri **GParted** (dalla barra a sinistra; è in inglese), in alto a destra scegli il disco da **1,82 TiB**, clic destro su **unallocated** → **New**: File system **ext4**, Label **`dati`** → **Add** → menu Edit → **Apply All Operations** → **Apply** → Close. Chiudi GParted.
+3. Riapri l'installatore (**Install System**, nella barra a sinistra) e scegli:
+   - Lingua: Italiano. Posizione: Europa/Roma. **Tastiera: English (US)** (la stessa del desktop: con un'altra, una password con simboli al login non passerebbe).
+   - Utente: il tuo nome, nome di accesso **`matteo`**, la tua password (almeno 8 caratteri) e spunta **"Usare la stessa password per l'account amministratore"**. Il nome del computer non lo chiede: lo mette la configurazione dopo.
+   - Desktop: **GNOME** (serve solo per i prossimi passi, poi sparisce). Software non libero: lascia com'è.
+   - Partizioni: in alto scegli il disco da **223,6 GiB (CT240BX500SSD1)**, **non** quello da 447 GiB (Windows) né quello da 1,82 TiB. Poi **Cancellare disco**, lascia vuota **Criptare il sistema**, swap: **No swap**.
+   - Controlla il riepilogo (deve cancellare solo il CT240BX500SSD1) e installa. Alla fine spunta **Riavviare ora**, premi Fatto e togli la chiavetta quando lo schermo si spegne.
+4. Entra in GNOME (se compare il benvenuto, saltalo), premi il tasto Windows, scrivi **console**, apri **Console** e lancia (git non c'è ancora: `nix-shell` lo presta solo per questa finestra):
    ```
    nix-shell -p git
    git clone https://github.com/Matt3010/nixos-desktop ~/nixos-desktop
@@ -121,7 +121,7 @@ Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi
    git add hosts/pc-fisso-matteo/hardware-configuration.nix
    ```
 6. Controlla la versione: `grep stateVersion /etc/nixos/configuration.nix`. Se non dice `26.11`, scrivi quel valore in `impostazioni.nix` (`stateVersion`).
-7. Applica la tua configurazione (dura 20-60 minuti: scarica diversi GB e compila il driver NVIDIA, è normale):
+7. Applica la tua configurazione (dura 20-60 minuti: scarica diversi GB e compila il driver NVIDIA, è normale; l'avviso "Git tree … is dirty" è normale):
    ```
    sudo env NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild boot --flake ~/nixos-desktop#pc-fisso-matteo
    ```
@@ -130,13 +130,13 @@ Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi
 ## Primo avvio
 
 1. Accedi con `matteo` e la tua password.
-2. Controlla il driver NVIDIA: `cat /sys/module/nvidia_drm/parameters/modeset` deve rispondere `Y`.
+2. Apri il terminale con **SUPER + Invio** e controlla il driver NVIDIA: `cat /sys/module/nvidia_drm/parameters/modeset` deve rispondere `Y`.
 3. **Chiave SSH per GitHub** (serve per salvare le modifiche; scaricare funziona anche senza, il repo è pubblico):
    ```
    ssh-keygen -t ed25519
    cat ~/.ssh/id_ed25519.pub
    ```
-   Copia la riga che compare e incollala su GitHub in Settings → SSH and GPG keys → New SSH key. Poi:
+   (a `ssh-keygen` premi Invio alle domande; la password della chiave è facoltativa). Copia con **Ctrl+Shift+C** la riga che compare e incollala su GitHub in Settings → SSH and GPG keys → New SSH key. Poi:
    ```
    git -C ~/nixos-desktop remote set-url --push origin git@github.com:Matt3010/nixos-desktop.git
    ssh -T git@github.com
@@ -187,18 +187,19 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | --- | --- |
 | Applicare una modifica | `sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo` |
 | Salvare una modifica su GitHub | `git -C ~/nixos-desktop commit -am "cosa hai cambiato"` e poi `git -C ~/nixos-desktop push` |
+| Aggiungere un file nuovo | `git -C ~/nixos-desktop add percorso/del/file.nix` prima di applicare (un file non aggiunto a git per NixOS non esiste) |
 | Aggiornare tutto | SUPER + Spazio → "Aggiorna il sistema" (o clic sul promemoria): mostra cosa cambia e chiede prima di installare |
 | Tornare alla versione precedente | vedi "Se il PC non parte dopo un aggiornamento" qui sotto |
 
 ## Se il PC non parte dopo un aggiornamento
 
-1. Nel menu di avvio scegli **NixOS - All configurations** e poi la **seconda voce** (la versione di prima).
+1. Nel menu di avvio scegli **NixOS - All configurations** e poi la voce con la **data di prima dell'aggiornamento** (sono in ordine dalla più recente). Se non parte, prova la successiva.
 2. Se il PC parte ma il login o il desktop non compaiono, premi **Ctrl + Alt + F2** ed entra con utente e password.
 3. Rendi definitiva la versione di prima (la scelta nel menu vale per un solo avvio):
    ```
-   sudo nixos-rebuild switch --rollback
+   sudo nixos-rebuild switch --rollback --no-reexec
    ```
-4. Riporta indietro anche le versioni dei pacchetti, così il prossimo aggiornamento non riprende quelle rotte: `git -C ~/nixos-desktop revert HEAD` (annulla l'ultimo "Aggiornamento pacchetti") e `git -C ~/nixos-desktop push`. Riprova ad aggiornare tra qualche giorno.
+4. Riporta indietro anche le versioni dei pacchetti, così un `nixos-rebuild switch` fatto a mano non reinstalla quelle rotte. Controlla che l'ultimo salvataggio sia "Aggiornamento pacchetti" con `git -C ~/nixos-desktop log -1 --stat`, poi `git -C ~/nixos-desktop revert --no-edit HEAD` e `git -C ~/nixos-desktop push`. Riprova ad aggiornare tra qualche giorno (l'aggiornamento riscarica comunque le versioni nuove).
 5. Se parte subito Windows senza menu: all'accensione apri il menu di avvio del BIOS (F11 sulle schede MSI) e scegli NixOS, oppure nel BIOS rimetti NixOS primo.
 
 ## Scorciatoie (facoltative)
