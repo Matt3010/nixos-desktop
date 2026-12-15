@@ -1,15 +1,16 @@
-{ lib, imp, ... }:
+{ imp, ... }:
 
-# Dischi NTFS (es. secondo SSD o HDD condivisi con Windows): lettura e
-# scrittura. La partizione di Windows si nasconde con partizioniNascoste
-# in impostazioni.nix: non compare nel file manager e non viene montata.
-# Se un disco NTFS risulta in sola lettura: su Windows disattiva
-# "Avvio rapido" (Opzioni risparmio energia), che lascia i dischi bloccati.
+# Windows e NixOS non condividono dischi: NixOS non mostra e non apre mai
+# il disco di Windows (Kingston) né la parte NTFS dell'HDD (A:). Così non
+# può rovinarli nemmeno se Windows è "mezzo spento" (avvio rapido).
+# Per passare file tra i due: chiavetta, cloud o GitHub.
+# Le chiavette NTFS invece si leggono e scrivono normalmente.
 {
   boot.supportedFilesystems = [ "ntfs" ];
   services.udisks2.enable = true;
 
-  services.udev.extraRules = lib.concatMapStrings (uuid: ''
-    ENV{ID_FS_UUID}=="${uuid}", ENV{UDISKS_IGNORE}="1"
-  '') imp.partizioniNascoste;
+  services.udev.extraRules = ''
+    ENV{ID_SERIAL_SHORT}=="${imp.discoWindows}", ENV{UDISKS_IGNORE}="1"
+    ENV{ID_FS_LABEL}=="${imp.hdd.windows}", ENV{UDISKS_IGNORE}="1"
+  '';
 }

@@ -10,12 +10,11 @@ rec {
   stateVersion = "26.11";
 
   # --- Dischi ---
-  # Partizioni da NON mostrare né montare (es. quella di Windows).
-  # Dopo l'installazione lancia  lsblk -f  e copia qui l'UUID della
-  # partizione NTFS di Windows (la più grande sull'SSD di Windows), es.:
-  #   partizioniNascoste = [ "01DA2B3C4D5E6F70" ];
-  # Tutti gli altri dischi restano visibili e si montano da soli.
-  partizioniNascoste = [ ];
+  # Le parti di Windows sono nascoste: NixOS non le mostra e non le apre
+  # mai, così non le può rovinare (modules/windows.nix). Sono il disco di
+  # Windows (Kingston, per numero di serie) e la parte NTFS dell'HDD
+  # (per etichetta, qui sotto in hdd).
+  discoWindows = "50026B7782FD7C96";
 
   # Sfondo animato a puntini (home/sfondo): tema e stile di partenza (poi si
   # cambiano dalla ricerca, "Sfondo: ..."), e i valori fissi
@@ -30,11 +29,10 @@ rec {
     fps = 30; # fotogrammi al secondo: bastano per un movimento lento
   };
 
-  # HDD da 2 TB, montato all'avvio (modules/hdd.nix). Sono le etichette
-  # delle due partizioni:
+  # HDD da 2 TB: le etichette delle due partizioni
   hdd = {
-    dati = "dati"; # ext4, solo NixOS: giochi Steam e Docker → /mnt/dati
-    condiviso = "HDD2TB"; # NTFS, il disco A: di Windows → /mnt/condiviso
+    dati = "dati"; # ext4, solo NixOS: giochi Steam e Docker → /mnt/dati (modules/hdd.nix)
+    windows = "HDD2TB"; # NTFS, il disco A: di Windows: nascosto
   };
 
   # --- Lingua e tastiera ---

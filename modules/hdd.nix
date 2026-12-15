@@ -1,28 +1,15 @@
-{ config, imp, ... }:
+{ imp, ... }:
 
-# HDD da 2 TB, montato all'avvio sempre negli stessi punti:
-#   /mnt/dati       parte ext4, solo NixOS: giochi Steam (/mnt/dati/Giochi)
-#                   e Docker (modules/sviluppo.nix)
-#   /mnt/condiviso  parte NTFS, condivisa con Windows (è il disco A:);
-#                   la cartella Condivisa è anche in ~/Condivisa
-# Le etichette delle partizioni sono in impostazioni.nix (hdd).
+# Parte ext4 dell'HDD da 2 TB (solo NixOS), montata all'avvio in
+# /mnt/dati: giochi Steam (/mnt/dati/Giochi) e Docker (modules/sviluppo.nix).
+# La parte NTFS è di Windows e resta nascosta (modules/windows.nix).
+# L'etichetta è in impostazioni.nix (hdd).
 # "nofail": se l'HDD manca il PC si avvia lo stesso, senza aspettarlo.
-let
-  opzioni = [ "nofail" ];
-  utente = config.users.users.${imp.utente};
-in
 {
   fileSystems."/mnt/dati" = {
     device = "/dev/disk/by-label/${imp.hdd.dati}";
     fsType = "ext4";
-    options = opzioni;
-  };
-
-  fileSystems."/mnt/condiviso" = {
-    device = "/dev/disk/by-label/${imp.hdd.condiviso}";
-    fsType = "ntfs3";
-    # file del tuo utente; nomi vietati da Windows rifiutati
-    options = opzioni ++ [ "uid=${toString utente.uid}" "gid=100" "umask=022" "windows_names" ];
+    options = [ "nofail" ];
   };
 
   # Cartella dei giochi sulla parte Linux, di proprietà del tuo utente

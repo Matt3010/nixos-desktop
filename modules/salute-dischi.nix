@@ -33,5 +33,9 @@ in
     # -s orari dei test · -W avvisa sopra i 50 °C e a 60 °C
     defaults.autodetected =
       "-a -o on -S on -n standby,24,q -s (S/../.././13|L/../../6/14) -W 4,50,60 -m <nomailer> -M exec ${notifica}";
+    # ricorda quando ha fatto i test: quelli saltati a PC spento li fa
+    # alla prima accensione
+    extraOptions = [ "--savestates=/var/lib/smartd/" ];
   };
+  systemd.services.smartd.serviceConfig.StateDirectory = "smartd";
 }

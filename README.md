@@ -26,7 +26,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
-| Dischi | HDD montato all'avvio: `/mnt/dati` (ext4, giochi e Docker) e `/mnt/condiviso` (NTFS, condiviso con Windows, con `~/Condivisa`); chiavette montate in automatico (udiskie); partizione di Windows nascosta |
+| Dischi | Parte ext4 dell'HDD montata all'avvio in `/mnt/dati` (giochi e Docker); chiavette montate in automatico (udiskie); dischi di Windows nascosti, nessun disco condiviso |
 | Salute dei dischi | smartd controlla SSD e HDD, test brevi ogni giorno e lunghi ogni settimana, notifica se un disco peggiora |
 | Aggiornamenti | Ogni lunedì GitHub prepara una pull request con le versioni nuove (già controllate); approvata, sul PC compare la notifica "Aggiornamento disponibile" e un clic fa il rebuild |
 | Ordine | Progetti in `~/Progetti`; ogni settimana si cancellano le vecchie versioni del sistema e le immagini Docker inutili; le cache non usate da 30 giorni si cancellano da sole |
@@ -61,7 +61,7 @@ modules/                        sistema
   appimage.nix                  esecuzione delle AppImage
   flatpak.nix                   Flathub e GNOME Software
   windows.nix                   dischi NTFS e partizione di Windows nascosta
-  hdd.nix                       HDD: /mnt/dati (ext4) e /mnt/condiviso (NTFS)
+  hdd.nix                       HDD: /mnt/dati (ext4)
   salute-dischi.nix             smartd: controllo dei dischi con notifica
 home/                           utente (Home Manager)
   hyprland/                     Hyprland in Lua, un file per sezione
@@ -77,7 +77,7 @@ home/                           utente (Home Manager)
   ambienti.nix                  direnv: accende l'ambiente giusto nei progetti
   git.nix                       identità Git e agente SSH
   dischi.nix                    montaggio automatico di dischi e chiavette
-  cartelle.nix                  ~/Progetti, ~/Condivisa, pulizia della cache
+  cartelle.nix                  ~/Progetti, pulizia della cache
   screenshot.nix                editor degli screenshot (Satty)
   luce-notturna.nix             luce notturna sempre accesa
   ricerca.nix                   ricerca stile Spotlight (Vicinae)
@@ -92,7 +92,7 @@ home/                           utente (Home Manager)
 
 Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 
-L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (solo NixOS), il resto resta NTFS con la sua etichetta `HDD2TB` (il disco A: di Windows). Le etichette sono in `impostazioni.nix` (`hdd`). Su Windows crea la cartella `A:\Condivisa`: su NixOS compare come `~/Condivisa`.
+L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (solo NixOS), il resto resta NTFS con la sua etichetta `HDD2TB` (il disco A: di Windows). Le etichette sono in `impostazioni.nix` (`hdd`). NixOS non apre mai la parte NTFS né il disco di Windows: per passare file tra i due sistemi usa una chiavetta o il cloud.
 
 1. Attiva i flake: aggiungi `nix.settings.experimental-features = [ "nix-command" "flakes" ];` a `/etc/nixos/configuration.nix` e lancia `sudo nixos-rebuild switch`. Annota il valore di `system.stateVersion`.
 2. Clona il repo:
@@ -120,8 +120,6 @@ L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (so
 ## Dopo il primo avvio
 
 - **Chiave SSH per GitHub**: `ssh-keygen -t ed25519`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys. Per caricare modifiche alla configurazione: `git -C ~/nixos-desktop remote set-url --push origin git@github.com:Matt3010/nixos-desktop.git` (gli aggiornamenti continuano a scaricarsi senza accesso, il repo è pubblico).
-- **Nascondere la partizione di Windows**: `lsblk -f`, copia l'UUID della partizione NTFS di Windows in `partizioniNascoste` dentro `impostazioni.nix` e fai il rebuild. Gli altri dischi restano visibili.
-- **Dischi NTFS in sola lettura**: su Windows disattiva "Avvio rapido" nelle opzioni di risparmio energia.
 - **Giochi sull'HDD**: in Steam, Impostazioni → Archiviazione → aggiungi la cartella `/mnt/dati/Giochi`.
 - **Ambienti di sviluppo**: nella cartella di un progetto crea `.envrc` con la riga `use flake ~/nixos-desktop#node` (o `rust`, `android`, `go`, `python`, `flutter`, `laravel`) e lancia una volta `direnv allow`. Da lì l'ambiente si accende entrando nella cartella. La prima volta scarica gli strumenti; l'ambiente `android` contiene anche l'SDK e l'emulatore, ed è il più pesante.
 - **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva.
