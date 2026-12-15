@@ -18,6 +18,7 @@
     ./notifiche.nix
     ./salvaschermo.nix
     ./blocco.nix
+    ./permessi.nix
   ];
 
   # Si imposta in impostazioni.nix

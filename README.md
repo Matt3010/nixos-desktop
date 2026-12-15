@@ -53,7 +53,7 @@ modules/                        sistema
   cpu.nix                       Ryzen 7 5800X: amd-pstate, profili energetici
   nvidia.nix                    driver GTX 1060
   giochi.nix                    Steam e GameMode
-  sviluppo.nix                  Docker e nix-ld
+  sviluppo.nix                  Docker (con docker compose) e nix-ld
   appimage.nix                  esecuzione delle AppImage
   flatpak.nix                   Flathub e GNOME Software
   windows.nix                   dischi NTFS e partizione di Windows nascosta
@@ -76,6 +76,7 @@ home/                           utente (Home Manager)
   ricerca.nix                   ricerca stile Spotlight (Vicinae)
   terminale.nix  tema.nix  sfondo.nix  notifiche.nix
   salvaschermo.nix  blocco.nix
+  permessi.nix                  richiesta della password per le app grafiche
 ```
 
 ## Installazione
