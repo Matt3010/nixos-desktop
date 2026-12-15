@@ -27,6 +27,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | App | Chrome, Discord, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
 | Dischi | HDD montato all'avvio: `/mnt/dati` (ext4, giochi e Docker) e `/mnt/condiviso` (NTFS, condiviso con Windows, con `~/Condivisa`); chiavette montate in automatico (udiskie); partizione di Windows nascosta |
+| Salute dei dischi | smartd controlla SSD e HDD, test brevi ogni giorno e lunghi ogni settimana, notifica se un disco peggiora |
 | Ordine | Progetti in `~/Progetti`; ogni settimana si cancellano le vecchie versioni del sistema e le immagini Docker inutili; le cache non usate da 30 giorni si cancellano da sole |
 | Aprire i file | Loupe (immagini), Papers (PDF), File Roller (archivi) |
 | Programmi esterni | AppImage (per la Craft App Suite) e Flatpak con GNOME Software |
@@ -60,6 +61,7 @@ modules/                        sistema
   flatpak.nix                   Flathub e GNOME Software
   windows.nix                   dischi NTFS e partizione di Windows nascosta
   hdd.nix                       HDD: /mnt/dati (ext4) e /mnt/condiviso (NTFS)
+  salute-dischi.nix             smartd: controllo dei dischi con notifica
 home/                           utente (Home Manager)
   hyprland/                     Hyprland in Lua, un file per sezione
     10-monitor.lua  20-nvidia.lua  30-avvio.lua  40-aspetto.lua

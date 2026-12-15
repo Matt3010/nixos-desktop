@@ -20,5 +20,6 @@
     ./flatpak.nix
     ./windows.nix
     ./hdd.nix
+    ./salute-dischi.nix
   ];
 }
