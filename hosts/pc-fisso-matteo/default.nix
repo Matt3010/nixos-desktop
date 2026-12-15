@@ -23,6 +23,8 @@
   # --- Rete ---
   networking.hostName = "pc-fisso-matteo";
   networking.networkmanager.enable = true;
+  # Non aspettare la rete prima del login: col cavo si collega subito dopo
+  systemd.services.NetworkManager-wait-online.enable = false;
 
   # --- Lingua e fuso orario ---
   time.timeZone = "Europe/Rome";
