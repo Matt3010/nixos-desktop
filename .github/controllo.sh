@@ -32,5 +32,19 @@ for amb in $(nix eval --raw .#devShells.x86_64-linux --apply 'a: builtins.concat
 done
 
 echo "== File Lua di Hyprland"
-nix shell nixpkgs#lua5_4 -c sh -c 'for f in home/hyprland/*.lua; do luac -p "$f" || exit 1; done'
+# stessa versione di Lua di Hyprland, presa dal flake.lock
+nix shell --inputs-from . nixpkgs#lua5_5 -c sh -c 'for f in home/hyprland/*.lua; do luac -p "$f" || exit 1; done'
+
+echo "== Sfondo a puntini"
+# compila il comando (controlla anche lo script) e verifica lo shader di ogni tema
+nix build --no-link --print-out-paths .#sfondo > /tmp/sfondo
+sfondo="$(cat /tmp/sfondo)/bin/sfondo"
+for tema in onde nuvole cerchi mappa plasma dune vortice aurora celle gocce casuale; do
+  for stile in grana ordinato; do
+    { echo "#version 100"; "$sfondo" shader "$tema" "$stile"; } > /tmp/sfondo.frag
+    nix shell --inputs-from . nixpkgs#glslang -c glslangValidator /tmp/sfondo.frag >/dev/null \
+      || { echo "shader $tema/$stile:"; nix shell --inputs-from . nixpkgs#glslang -c glslangValidator /tmp/sfondo.frag; exit 1; }
+  done
+done
+echo "11 temi × 2 stili"
 echo "tutto a posto"

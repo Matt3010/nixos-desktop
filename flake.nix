@@ -46,10 +46,19 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.backupFileExtension = "backup";
+          # file riscritti dalle app (es. app predefinite di Chrome): il
+          # vecchio .backup si sostituisce invece di bloccare il rebuild
+          home-manager.overwriteBackup = true;
           home-manager.extraSpecialArgs = { inherit inputs imp unstable; };
           home-manager.users.${imp.utente} = import ./home;
         }
       ];
+    };
+
+    # Il comando dello sfondo, compilato anche dal controllo su GitHub
+    packages.${system}.sfondo = import ./home/sfondo/comando.nix {
+      pkgs = nixpkgs.legacyPackages.${system};
+      inherit imp;
     };
 
     # Ambienti di sviluppo: nix develop ~/nixos-desktop#<nome> (vedi ambienti.nix)

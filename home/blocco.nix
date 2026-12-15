@@ -4,7 +4,8 @@ let
   c = imp.colori;
 in
 
-# Schermata di blocco: schermo sfocato, orologio grande, password
+# Schermata di blocco: l'ultimo fotogramma dello sfondo a puntini (fermo:
+# il blocco copre tutto, anche lo sfondo animato), orologio grande, password
 {
   programs.hyprlock = {
     enable = true;
@@ -12,9 +13,8 @@ in
       general.hide_cursor = true;
 
       background = [{
-        path = "screenshot"; # lo schermo attuale, sfocato: segue lo sfondo scelto
-        blur_passes = 3;
-        blur_size = 8;
+        path = "screenshot"; # lo schermo attuale: dopo il salvaschermo è solo lo sfondo
+        blur_passes = 0; # puntini nitidi
         brightness = 0.6;
       }];
 

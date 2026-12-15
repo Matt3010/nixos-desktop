@@ -15,7 +15,7 @@
     ./luce-notturna.nix
     ./ricerca.nix
     ./tema.nix
-    ./sfondo.nix
+    ./sfondo
     ./notifiche.nix
     ./salvaschermo.nix
     ./blocco.nix

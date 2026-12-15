@@ -6,9 +6,8 @@
 # già aperta. Per aggiungere un'app, aggiungi una riga alla lista "app"
 # (il simbolo si cerca su https://www.nerdfonts.com/cheat-sheet).
 # Colori e spaziature: sezione "dock" in stile.css.
-# Le icone si aggiornano solo quando apri, chiudi o cambi finestra: "dock
-# ascolta" (avviato da hyprland/30-avvio.lua) segue gli eventi di Hyprland
-# e avvisa la barra con un segnale.
+# Le icone si aggiornano solo quando apri, chiudi o cambi finestra:
+# Hyprland avvisa la barra con il segnale 10 (hyprland/30-avvio.lua).
 let
   app = [
     { id = "terminale"; classe = "kitty"; comando = "kitty"; simbolo = ""; }
@@ -20,26 +19,18 @@ let
     { id = "steam"; classe = "steam"; comando = "steam"; simbolo = ""; }
   ];
 
-  # segnale per la barra (il 9 è della luce notturna)
+  # segnale per la barra, mandato da hyprland/30-avvio.lua
+  # (il 9 è della luce notturna)
   segnale = 10;
 
   dock = pkgs.writeShellApplication {
     name = "dock";
-    runtimeInputs = [ pkgs.jq pkgs.socat pkgs.procps ];
+    runtimeInputs = [ pkgs.jq ];
     text = ''
       # dock stato <classe> <simbolo>   → icona per la barra (JSON)
       # dock apri  <classe> <comando>   → apre o passa all'app
-      # dock ascolta                    → aggiorna la barra a ogni evento
       azione="$1"; classe="''${2:-}"
-      if [ "$azione" = "ascolta" ]; then
-        socat -U - "UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" |
-          while IFS= read -r evento; do
-            case "$evento" in
-              openwindow'>>'*|closewindow'>>'*|activewindow'>>'*|movewindow'>>'*)
-                pkill -RTMIN+${toString segnale} waybar || true ;;
-            esac
-          done
-      elif [ "$azione" = "stato" ]; then
+      if [ "$azione" = "stato" ]; then
         # confronto senza distinguere maiuscole (es. Spotify si chiama "Spotify")
         attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // "" | ascii_downcase')
         stato=""
@@ -53,7 +44,8 @@ let
         if hyprctl clients -j | jq -e --arg c "''${classe,,}" 'any(.[]; (.class | ascii_downcase) == $c)' >/dev/null; then
           hyprctl dispatch "hl.dsp.focus({ window = \"class:(?i)^($classe)\$\" })"
         else
-          setsid -f sh -c "$3" >/dev/null 2>&1
+          # la apre Hyprland: se la barra si riavvia l'app resta aperta
+          hyprctl dispatch "hl.dsp.exec_cmd(\"$3\")" >/dev/null
         fi
       fi
     '';

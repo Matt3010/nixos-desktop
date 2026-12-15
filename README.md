@@ -1,6 +1,6 @@
 # nixos-desktop
 
-Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Full HD, tastiera US, dual boot con Windows. Desktop minimale in stile terminale e usabile col mouse, con dock in alto, login grafico e salvaschermo.
+Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Full HD, tastiera US, dual boot con Windows. Desktop minimale in stile terminale e usabile col mouse, con dock in alto e uno sfondo animato a puntini che fa anche da salvaschermo e da sfondo del login.
 
 ## Cosa c'è
 
@@ -11,12 +11,12 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, azzurro attiva; si aggiorna solo quando cambiano le finestre |
 | Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
 | Barre del titolo | hyprbars: riduci, ingrandisci, chiudi; trascina per spostare |
-| Login | ReGreet (grafico, con lo sfondo NixOS predefinito) |
+| Login | ReGreet dentro un piccolo Hyprland, con lo sfondo animato a puntini |
 | Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
 | Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
-| Salvaschermo | Pioggia di Matrix a caratteri dopo 5 minuti, blocco dopo 10, monitor spenti dopo 15 |
-| Blocco schermo | hyprlock con orologio |
-| Sfondo | Scelto con il mouse da Waypaper, tra le immagini in ~/Immagini/Sfondi |
+| Salvaschermo | Dopo 5 minuti barra e finestre spariscono e resta lo sfondo animato; blocco dopo 10, monitor spenti dopo 15; niente salvaschermo con un video o un gioco a schermo intero |
+| Blocco schermo | hyprlock con orologio, sopra l'ultimo fotogramma dello sfondo |
+| Sfondo | Animato a puntini, senza immagini (glpaper): 10 temi astratti o "casuale" che passa da uno all'altro; si ferma mentre giochi (GameMode) |
 | Tema | Stile terminale: palette Monocromo (o Catppuccin), angoli di 6 px e font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
 | Avvio | GRUB con NixOS e Windows |
 | Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio; priorità automatica ai programmi (ananicy-cpp) |
@@ -48,7 +48,7 @@ ambienti.nix                    ambienti di sviluppo (node, rust, android...)
 hosts/pc-fisso-matteo/          avvio dual boot, rete, lingua, utente
 modules/                        sistema
   hyprland.nix                  Hyprland e servizi del desktop
-  login.nix                     login grafico ReGreet
+  login.nix                     login grafico ReGreet, in Hyprland con lo sfondo animato
   audio.nix  bluetooth.nix  font.nix
   mouse.nix                     Piper per il G502
   memoria.nix                   swap compresso in RAM (zram)
@@ -81,7 +81,8 @@ home/                           utente (Home Manager)
   screenshot.nix                editor degli screenshot (Satty)
   luce-notturna.nix             luce notturna sempre accesa
   ricerca.nix                   ricerca stile Spotlight (Vicinae)
-  terminale.nix  tema.nix  sfondo.nix  notifiche.nix
+  terminale.nix  tema.nix  notifiche.nix
+  sfondo/                       sfondo animato: shader (puntini.frag) e comando "sfondo"
   salvaschermo.nix  blocco.nix
   permessi.nix                  richiesta della password per le app grafiche
   aggiornamenti.nix             notifica degli aggiornamenti e rebuild con un clic
@@ -109,10 +110,9 @@ L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (so
    ```
    sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo
    ```
-6. Salva le versioni esatte dei pacchetti: il primo rebuild crea `flake.lock`, che va nel repository così ogni reinstallazione usa le stesse versioni:
+6. Salva la configurazione hardware nel repository, così la prossima reinstallazione la ritrova (le versioni dei pacchetti sono già fissate in `flake.lock`):
    ```
-   git add flake.lock
-   git commit -m "flake.lock e configurazione hardware"
+   git commit -m "Configurazione hardware"
    git push
    ```
 7. Riavvia: dal menu scegli NixOS, accedi dalla schermata di login.
@@ -127,7 +127,7 @@ L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (so
 - **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva.
 - **Dock**: le app si aggiungono o tolgono nella lista in `home/barra/dock.nix`.
 - **Colori, font, angoli**: in `impostazioni.nix` e `colori.nix`; tema delle app, icone e cursore in `home/tema.nix`.
-- **Sfondo**: apri Waypaper e scegli un'immagine; nuovi sfondi vanno in `~/Immagini/Sfondi`.
+- **Sfondo**: SUPER + Spazio → scrivi "Sfondo" e scegli un tema (Onde, Nuvole, Casuale...) o lo stile dei puntini (Grana, Ordinato). Grandezza, velocità, contrasto e durata dei temi in `impostazioni.nix`, sezione `sfondo`.
 
 ## App installate a mano
 

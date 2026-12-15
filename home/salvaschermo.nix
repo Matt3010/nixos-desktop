@@ -1,27 +1,14 @@
-{ pkgs, imp, ... }:
+{ ... }:
 
 # Senza usare il PC:
-#    5 min → salvaschermo: pioggia di Matrix a caratteri su tutti e due i
-#            monitor; si chiude appena muovi il mouse o premi un tasto
+#    5 min → salvaschermo: barra e finestre spariscono, resta solo lo
+#            sfondo che si muove (home/sfondo); torna tutto appena muovi
+#            il mouse o premi un tasto
 #   10 min → blocco schermo
 #   15 min → monitor spenti
-# (non scatta mentre guardi un video o giochi a schermo intero)
-let
-  salvaschermo = pkgs.writeShellApplication {
-    name = "salvaschermo";
-    runtimeInputs = [ pkgs.jq pkgs.cmatrix ];
-    text = ''
-      # Un terminale a tutto schermo per ogni monitor, con cmatrix dentro
-      # (-b caratteri in grassetto, -u velocità, -C colore)
-      for monitor in $(hyprctl monitors -j | jq -r '.[].name'); do
-        hyprctl dispatch "hl.dsp.exec_cmd(\"kitty --class salvaschermo -o confirm_os_window_close=0 -e cmatrix -b -u 5 -C ${imp.colori.salvaschermo}\", { monitor = \"$monitor\", fullscreen = true })"
-      done
-    '';
-  };
-in
+# Non scatta mentre guardi un video o un gioco è a schermo intero
+# (regola "idle_inhibit" in hyprland/60-regole.lua).
 {
-  home.packages = [ salvaschermo pkgs.cmatrix ];
-
   services.hypridle = {
     enable = true;
     settings = {
@@ -33,8 +20,8 @@ in
       listener = [
         {
           timeout = 300;
-          on-timeout = "salvaschermo";
-          on-resume = "pkill -f 'kitty --class salvaschermo'";
+          on-timeout = "sfondo riposo";
+          on-resume = "sfondo sveglia";
         }
         {
           timeout = 600;

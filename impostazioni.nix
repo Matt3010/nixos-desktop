@@ -17,6 +17,19 @@ rec {
   # Tutti gli altri dischi restano visibili e si montano da soli.
   partizioniNascoste = [ ];
 
+  # Sfondo animato a puntini (home/sfondo): tema e stile di partenza (poi si
+  # cambiano dalla ricerca, "Sfondo: ..."), e i valori fissi
+  sfondo = {
+    tema = "casuale"; # onde, nuvole, cerchi, mappa, plasma, dune, vortice, aurora, celle, gocce, casuale
+    stile = "grana"; # grana (puntini sparsi) o ordinato (griglia)
+    puntini = 4; # grandezza dei puntini, in pixel
+    velocita = 1.0; # 0.5 metà, 2.0 il doppio
+    contrasto = 1.2; # più alto: più bianco e più nero
+    durata = 600; # casuale: secondi di ogni tema (600 = 10 minuti)
+    transizione = 8; # casuale: secondi del passaggio da un tema all'altro
+    fps = 30; # fotogrammi al secondo: bastano per un movimento lento
+  };
+
   # HDD da 2 TB, montato all'avvio (modules/hdd.nix). Sono le etichette
   # delle due partizioni:
   hdd = {

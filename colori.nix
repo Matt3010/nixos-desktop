@@ -24,8 +24,6 @@
       "161616" "c98a8a" "a3b59a" "cbbd8f" "9fb0c6" "b8a3bd" "9fbdbd" "c8c8c8"
       "4a4a4a" "d9a0a0" "b8c9ae" "dccfa3" "b4c3d6" "c9b6cd" "b4cfcf" "f0f0f0"
     ];
-    salvaschermo = "white"; # colore della pioggia di Matrix (cmatrix)
-    sfondoPredefinito = "nineish-dark-gray"; # sfondo NixOS di partenza
   };
 
   catppuccin = {
@@ -47,7 +45,5 @@
       "45475a" "f38ba8" "a6e3a1" "f9e2af" "89b4fa" "f5c2e7" "94e2d5" "bac2de"
       "585b70" "f38ba8" "a6e3a1" "f9e2af" "89b4fa" "f5c2e7" "94e2d5" "a6adc8"
     ];
-    salvaschermo = "green";
-    sfondoPredefinito = "catppuccin-mocha";
   };
 }

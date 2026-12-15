@@ -1,8 +1,14 @@
 ---------------------------------------------------------------
--- Avvio: rimette lo sfondo scelto in Waypaper (home/sfondo.nix) e
--- fa seguire al dock gli eventi delle finestre (home/barra/dock.nix)
+-- Avvio: sfondo animato (home/sfondo) e dock aggiornato a ogni
+-- finestra aperta, chiusa o attivata (home/barra/dock.nix)
 ---------------------------------------------------------------
 hl.on("hyprland.start", function()
-  hl.exec_cmd("waypaper --restore")
-  hl.exec_cmd("dock ascolta")
+  hl.exec_cmd("sfondo")
 end)
+
+local function aggiornaDock()
+  hl.exec_cmd("pkill -RTMIN+10 waybar")
+end
+hl.on("window.open", aggiornaDock)
+hl.on("window.close", aggiornaDock)
+hl.on("window.active", aggiornaDock)
