@@ -7,8 +7,14 @@ name: Controllo configurazione
 
 on:
   push:
+    paths-ignore: [ "README.md" ]
   pull_request:
   workflow_dispatch:
+
+# un nuovo push annulla il controllo ancora in corso sullo stesso ramo
+concurrency:
+  group: controllo-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   controllo:

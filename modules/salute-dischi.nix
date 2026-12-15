@@ -5,7 +5,7 @@
 #   breve   ogni giorno alle 13
 #   lungo   ogni sabato alle 14 (sull'HDD dura qualche ora, in background)
 # Se un disco peggiora compare una notifica in alto a destra.
-# Per guardare i dati a mano:  nix run nixpkgs#gsmartcontrol
+# Per guardare i dati a mano:  sudo smartctl -a /dev/sda
 let
   notifica = pkgs.writeShellScript "notifica-disco" ''
     uid=$(${pkgs.coreutils}/bin/id -u ${imp.utente})
@@ -16,6 +16,8 @@ let
   '';
 in
 {
+  environment.systemPackages = [ pkgs.smartmontools ]; # smartctl
+
   services.smartd = {
     enable = true;
     autodetect = true;

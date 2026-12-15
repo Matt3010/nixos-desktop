@@ -1,11 +1,16 @@
-{ pkgs, imp, ... }:
+{ pkgs, lib, imp, ... }:
 
 let
-  c = imp.colori;
-  a = imp.aspetto;
+  # apri <comando>: il programma lo fa partire Hyprland, così resta aperto
+  # anche se si riavvia chi l'ha lanciato (barra, notifiche...)
+  apri = pkgs.writeShellScriptBin "apri" ''
+    exec hyprctl dispatch "hl.dsp.exec_cmd(\"$*\")" >/dev/null
+  '';
 in
 
 {
+  home.packages = [ apri ];
+
   wayland.windowManager.hyprland = {
     enable = true;
     # Usa Hyprland e il portal installati da NixOS (modules/hyprland.nix)
@@ -23,27 +28,13 @@ in
     extraLuaFiles = {
       # Valori da impostazioni.nix e colori.nix, usati dagli altri file
       # come imp.colori.accento, imp.aspetto.bordo, ecc.
-      "00-impostazioni" = ''
-        imp = {
-          tastiera = "${imp.tastiera}",
-          font = "${imp.font.mono}",
-          aspetto = {
-            arrotondamento = ${toString a.arrotondamento},
-            bordo = ${toString a.bordo},
-            spazioTraFinestre = ${toString a.spazioTraFinestre},
-            spazioDalBordo = ${toString a.spazioDalBordo},
-          },
-          colori = {
-            sfondoScuro = "rgb(${c.sfondoScuro})",
-            bordo = "rgb(${c.bordo})",
-            accento = "rgb(${c.accento})",
-            pulsanteChiudi = "rgb(${c.pulsanteChiudi})",
-            pulsanteIngrandisci = "rgb(${c.pulsanteIngrandisci})",
-            pulsanteRiduci = "rgb(${c.pulsanteRiduci})",
-            sfondo = "rgb(${c.sfondo})",
-          },
-        }
-      '';
+      # (tutti i colori della palette, tranne quelli del terminale)
+      "00-impostazioni" = "imp = " + lib.generators.toLua { } {
+        inherit (imp) tastiera aspetto;
+        font = imp.font.mono;
+        dimensioneFont = imp.font.dimensione;
+        colori = lib.mapAttrs (_: v: "rgb(${v})") (removeAttrs imp.colori [ "terminale" ]);
+      };
       "10-monitor" = ./10-monitor.lua;
       "20-nvidia" = ./20-nvidia.lua;
       "30-avvio" = ./30-avvio.lua;

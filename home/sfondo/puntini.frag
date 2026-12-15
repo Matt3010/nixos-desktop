@@ -1,11 +1,12 @@
 // Sfondo animato a puntini, disegnato da glpaper (home/sfondo/default.nix).
 // Il comando "sfondo" mette prima di questo file le scelte (#define):
-//   TEMA  0 onde, 1 nuvole, 2 cerchi, 3 mappa, 4 plasma, 5 dune, 6 vortice,
-//         7 aurora, 8 celle, 9 gocce; -1 casuale (passa da uno all'altro)
+//   TEMA  numero del tema, cioe' la sua posizione in temi.nix (0 onde,
+//         1 nuvole...); -1 casuale (passa da uno all'altro); N quanti sono
 //   STILE 0 ordinato (griglia), 1 grana (puntini sparsi)
-//   PX puntini in pixel, VEL velocità, CON contrasto, DURATA e TRANS secondi
-//   di ogni tema e del passaggio in casuale, T0 secondi già trascorsi,
+//   PX puntini in pixel, VEL velocita', CON contrasto, DURATA e TRANS secondi
+//   di ogni tema e del passaggio in casuale, T0 secondi gia' trascorsi,
 //   INIZIO primo tema del casuale, INK e BG colori dei puntini e del fondo.
+// Solo caratteri ASCII, anche nei commenti (lo chiede GLSL ES).
 // glpaper passa solo "time" (secondi dall'avvio) e "resolution".
 uniform float time;
 uniform vec2 resolution;
@@ -110,18 +111,92 @@ float gocce(vec2 uv) {
       vec2 nn = i + vec2(x, y);
       float ph = fract(t + h(nn));
       float d = length(p - nn - h2(nn));
-      l += exp(-pow((d - ph * 1.3) * 12., 2.)) * (1. - ph);
+      float k = (d - ph * 1.3) * 12.;
+      l += exp(-k * k) * (1. - ph);
     }
   return l * 1.1;
 }
+float tunnel(vec2 uv) {
+  // tubo visto da dentro: anelli che vengono verso di te e linee verso il centro
+  vec2 c = asp(uv) - vec2(.5 * R.x / R.y, .5);
+  float r = length(c), a = atan(c.y, c.x);
+  float u = .9 / max(r, .02) + T * .8 + .2 * sin(a * 3. + T * .3);
+  float anelli = smoothstep(.8, .97, .5 + .5 * sin(u * 6.2831)) * min(1., r * 3.);
+  float raggi = smoothstep(.94, .995, .5 + .5 * sin(a * 12. + T * .1));
+  return max(anelli, raggi * .7) * smoothstep(.06, .45, r) * 1.2;
+}
+float corsa(vec2 uv) {
+  // stelle che arrivano dal centro e passano oltre, su sei piani
+  vec2 c = asp(uv) - vec2(.5 * R.x / R.y, .5);
+  float l = 0.;
+  for (int i = 0; i < 6; i++) {
+    float f = float(i), z = fract(T * .1 + f / 6.), sc = mix(10., .5, z);
+    vec2 p = c * sc + f * 7.3, g = floor(p * 4.), q = fract(p * 4.) - .5;
+    if (h(g + f) > .75) {
+      float d = length(q - (h2(g) - .5) * .6);
+      l += smoothstep(.05 + .2 * z, 0., d) * smoothstep(0., .3, z) * 1.6;
+    }
+  }
+  return l;
+}
+float pianeta(vec2 uv) {
+  // sfera illuminata di lato che gira piano, con una luna attorno
+  vec2 p = asp(uv), c = vec2(.58 * R.x / R.y, .5);
+  float r0 = .28, t = T * .08, l = 0.;
+  vec2 lp = c + vec2(cos(t * 3.) * .5, sin(t * 3.) * .1);
+  float dietro = sin(t * 3.);
+  float luna = smoothstep(.055, .045, length(p - lp))
+             * (.4 + .6 * smoothstep(.05, -.05, dot(p - lp, vec2(.7, -.3))));
+  vec2 d = (p - c) / r0;
+  float q = dot(d, d);
+  if (q < 1.) {
+    vec3 nn = vec3(d, sqrt(1. - q));
+    float lu = max(dot(nn, normalize(vec3(-.6, .4, .7))), 0.);
+    float lon = atan(nn.x, nn.z) + t, lat = asin(nn.y);
+    l = lu * (.35 + .8 * fbm(vec2(lon * 2., lat * 3.)));
+    if (dietro < 0.) l = max(l, luna);
+  } else l = luna + smoothstep(1.25, 1., sqrt(q)) * .12;
+  return l;
+}
+float fumo(vec2 uv) {
+  vec2 p = asp(uv);
+  float t = T * .12;
+  vec2 q = vec2(fbm(p * 2. + vec2(0., -t)), fbm(p * 2. + vec2(3.1, -t * 1.3)));
+  float v = fbm(vec2(p.x * 3., p.y * 1.5 - t * 2.) + q * 2.5);
+  float colonne = .5 + .5 * sin(p.x * 5. + q.x * 6.);
+  return v * v * colonne * smoothstep(1.05, 0., uv.y) * 2.4;
+}
+float pioggia(vec2 uv) {
+  vec2 p = asp(uv);
+  p.x += p.y * .35;
+  float col = floor(p.x * 70.), vel = .6 + h(vec2(col, 1.)) * .9;
+  float y = p.y * 2.5 + T * vel + h(vec2(col, 2.)) * 10.;
+  float vis = step(.6, h(vec2(col, floor(y))));
+  return vis * pow(fract(y), 7.) * 1.3;
+}
+float moire(vec2 uv) {
+  // due trame di cerchi che si muovono una sull'altra
+  vec2 p = asp(uv);
+  float t = T * .15, a = R.x / R.y;
+  vec2 c1 = vec2(.5 * a + .35 * sin(t), .5 + .2 * cos(t * 1.3));
+  vec2 c2 = vec2(.5 * a + .35 * sin(t * .8 + 2.), .5 + .2 * cos(t + 1.));
+  return .5 + .5 * sin(length(p - c1) * 70.) * sin(length(p - c2) * 70.);
+}
 
-// stelle che si accendono e spengono sopra onde e nuvole
+// stelle che si accendono e spengono sopra onde, nuvole e pianeta
 float stelle(vec2 uv, vec2 cel, float soglia, float sopra) {
   float s = h(cel + 7.3);
   return (s > soglia && uv.y > sopra) ? .65 + .35 * sin(T * 1.3 + s * 300.) : 0.;
 }
 
+// stesso ordine di temi.nix
 float tema(float m, vec2 uv, vec2 cel) {
+  if (m > 14.5) return moire(uv);
+  if (m > 13.5) return pioggia(uv);
+  if (m > 12.5) return fumo(uv);
+  if (m > 11.5) return max(pianeta(uv), stelle(uv, cel, .992, -1.));
+  if (m > 10.5) return corsa(uv);
+  if (m > 9.5) return tunnel(uv);
   if (m > 8.5) return gocce(uv);
   if (m > 7.5) return celle(uv);
   if (m > 6.5) return aurora(uv);
@@ -143,7 +218,7 @@ void main() {
     // vecchio tema diventano quelle del nuovo
     float tempo = time + T0, giro = DURATA + TRANS;
     float k = floor(tempo / giro), dentro = tempo - k * giro;
-    float da = mod((k + INIZIO) * 7., 10.), a = mod((k + 1. + INIZIO) * 7., 10.);
+    float da = mod((k + INIZIO) * 7., N), a = mod((k + 1. + INIZIO) * 7., N);
     float mx = clamp((dentro - DURATA) / TRANS, 0., 1.);
     if (mx < .001) l = tema(da, uv, cel);
     else {

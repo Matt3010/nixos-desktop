@@ -40,7 +40,7 @@ let
       if [ "$scelta" = "default" ]; then
         # lo apre Hyprland: il terminale resta aperto anche se questo
         # servizio viene riavviato durante l'aggiornamento
-        hyprctl dispatch "hl.dsp.exec_cmd(\"kitty --class aggiornamento -e aggiorna-sistema\")"
+        hyprctl dispatch "hl.dsp.exec_cmd(\"kitty -e aggiorna-sistema\")"
       fi
     '';
   };
@@ -70,7 +70,7 @@ in
   xdg.desktopEntries.aggiorna-sistema = {
     name = "Aggiorna il sistema";
     comment = "Scarica la configurazione da GitHub e fa il rebuild";
-    exec = "kitty --class aggiornamento -e aggiorna-sistema";
+    exec = "kitty -e aggiorna-sistema";
     icon = "system-software-update";
     terminal = false;
   };

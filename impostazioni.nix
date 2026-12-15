@@ -20,7 +20,7 @@ rec {
   # Sfondo animato a puntini (home/sfondo): tema e stile di partenza (poi si
   # cambiano dalla ricerca, "Sfondo: ..."), e i valori fissi
   sfondo = {
-    tema = "casuale"; # onde, nuvole, cerchi, mappa, plasma, dune, vortice, aurora, celle, gocce, casuale
+    tema = "casuale"; # un nome da home/sfondo/temi.nix (onde, nuvole...) o casuale
     stile = "grana"; # grana (puntini sparsi) o ordinato (griglia)
     puntini = 4; # grandezza dei puntini, in pixel
     velocita = 1.0; # 0.5 metà, 2.0 il doppio

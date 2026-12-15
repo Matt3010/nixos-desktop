@@ -20,6 +20,7 @@ let
       printf '{"text": "󰢮 %s°", "class": "%s", "tooltip": "GPU %s °C"}\n' "$t" "$stato" "$t"
     '';
   };
+  btop = "apri kitty -e btop";
 in
 {
   home.packages = [ tempGpu ];
@@ -34,7 +35,7 @@ in
       interval = 3;
       format = " {usage}%";
       states = { warning = 70; critical = 90; };
-      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
+      on-click = btop;
       tooltip-format = "CPU {usage}%";
     };
 
@@ -42,7 +43,7 @@ in
       interval = 3;
       format = "󰍛 {percentage}%";
       states = { warning = 70; critical = 90; };
-      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
+      on-click = btop;
       tooltip-format = "RAM {used:0.1f} / {total:0.1f} GB";
     };
 
@@ -55,7 +56,7 @@ in
       critical-threshold = 90;
       format = " {temperatureC}°";
       format-critical = " {temperatureC}°";
-      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
+      on-click = btop;
       tooltip-format = "CPU {temperatureC} °C";
     };
 
@@ -63,7 +64,7 @@ in
       exec = "temp-gpu";
       return-type = "json";
       interval = 5;
-      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
+      on-click = btop;
     };
 
     disk = {
@@ -72,7 +73,7 @@ in
       format = "󰋊 {percentage_free}%";
       states = { warning = 80; critical = 90; };
       tooltip-format = "Disco: {free} liberi su {total}";
-      on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty -e btop\")'";
+      on-click = btop;
     };
   };
 }

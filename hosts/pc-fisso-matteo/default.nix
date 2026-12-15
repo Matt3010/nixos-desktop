@@ -43,8 +43,10 @@
   # --- Nix ---
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
-    auto-optimise-store = true;
   };
+  # una volta a settimana unisce i file doppi dello store (libera spazio
+  # senza rallentare ogni rebuild)
+  nix.optimise.automatic = true;
 
   nix.gc = {
     automatic = true;

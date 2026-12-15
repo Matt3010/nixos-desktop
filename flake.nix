@@ -57,7 +57,7 @@
 
     # Il comando dello sfondo, compilato anche dal controllo su GitHub
     packages.${system}.sfondo = import ./home/sfondo/comando.nix {
-      pkgs = nixpkgs.legacyPackages.${system};
+      pkgs = pkgsSviluppo;
       inherit imp;
     };
 

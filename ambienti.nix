@@ -11,7 +11,8 @@
 
 let
   # SDK Android per StreamoV4 (compileSdk 36, AGP 8.7 → build-tools 34)
-  # con l'emulatore e le immagini: telefono Android 14 e 15, Android TV.
+  # con l'emulatore e le immagini: telefono Android 14, 15 e 16, Android TV 16
+  # (androidenv scarica ogni tipo di immagine per ogni versione: ~6 GB).
   android = pkgs.androidenv.composeAndroidPackages {
     platformVersions = [ "34" "35" "36" ];
     buildToolsVersions = [ "34.0.0" "36.0.0" ];

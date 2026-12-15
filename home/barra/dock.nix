@@ -1,8 +1,8 @@
 { pkgs, lib, ... }:
 
 # Dock a caratteri al centro della barra, in stile terminale.
-# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, azzurro se è
-# la finestra attiva. Clic: apre l'app, o passa alla sua finestra se è
+# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, col colore
+# d'accento se è la finestra attiva. Clic: apre l'app, o passa alla sua finestra se è
 # già aperta. Per aggiungere un'app, aggiungi una riga alla lista "app"
 # (il simbolo si cerca su https://www.nerdfonts.com/cheat-sheet).
 # Colori e spaziature: sezione "dock" in stile.css.
@@ -45,7 +45,7 @@ let
           hyprctl dispatch "hl.dsp.focus({ window = \"class:(?i)^($classe)\$\" })"
         else
           # la apre Hyprland: se la barra si riavvia l'app resta aperta
-          hyprctl dispatch "hl.dsp.exec_cmd(\"$3\")" >/dev/null
+          apri "$3"
         fi
       fi
     '';

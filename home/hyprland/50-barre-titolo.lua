@@ -9,7 +9,7 @@ hl.config({
       bar_height = 24,
       bar_color = imp.colori.sfondoScuro,
       bar_text_font = imp.font,
-      bar_text_size = 10,
+      bar_text_size = imp.dimensioneFont,
       bar_text_align = "left",
       bar_padding = 10,
       bar_button_padding = 8,

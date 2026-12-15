@@ -36,15 +36,21 @@ echo "== File Lua di Hyprland"
 nix shell --inputs-from . nixpkgs#lua5_5 -c sh -c 'for f in home/hyprland/*.lua; do luac -p "$f" || exit 1; done'
 
 echo "== Sfondo a puntini"
-# compila il comando (controlla anche lo script) e verifica lo shader di ogni tema
-nix build --no-link --print-out-paths .#sfondo > /tmp/sfondo
-sfondo="$(cat /tmp/sfondo)/bin/sfondo"
-for tema in onde nuvole cerchi mappa plasma dune vortice aurora celle gocce casuale; do
-  for stile in grana ordinato; do
-    { echo "#version 100"; "$sfondo" shader "$tema" "$stile"; } > /tmp/sfondo.frag
-    nix shell --inputs-from . nixpkgs#glslang -c glslangValidator /tmp/sfondo.frag >/dev/null \
-      || { echo "shader $tema/$stile:"; nix shell --inputs-from . nixpkgs#glslang -c glslangValidator /tmp/sfondo.frag; exit 1; }
-  done
-done
-echo "11 temi × 2 stili"
+# lo shader deve avere solo caratteri ASCII, anche nei commenti
+if LC_ALL=C grep -n '[^ -~	]' home/sfondo/puntini.frag; then
+  echo "puntini.frag: caratteri non ASCII (accenti?) nelle righe sopra"; exit 1
+fi
+# compila il comando (controlla lo script e la modifica a glpaper) e
+# verifica lo shader di ogni tema con ogni stile
+sfondo="$(nix build --no-link --print-out-paths .#sfondo)/bin/sfondo"
+temi=$("$sfondo" temi)
+nix shell --inputs-from . nixpkgs#glslang -c bash -c '
+  for tema in $1; do
+    for stile in grana ordinato; do
+      { echo "#version 100"; "$0" shader "$tema" "$stile"; } > /tmp/sfondo.frag
+      glslangValidator /tmp/sfondo.frag >/dev/null \
+        || { echo "shader $tema/$stile:"; glslangValidator /tmp/sfondo.frag; exit 1; }
+    done
+  done' "$sfondo" "$temi"
+echo "$(echo "$temi" | wc -l) temi × 2 stili"
 echo "tutto a posto"

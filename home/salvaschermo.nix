@@ -6,6 +6,8 @@
 #            il mouse o premi un tasto
 #   10 min → blocco schermo
 #   15 min → monitor spenti
+# Con lo schermo bloccato o spento lo sfondo si ferma (non consuma la
+# scheda video); dopo la sospensione riparte da capo.
 # Non scatta mentre guardi un video o un gioco è a schermo intero
 # (regola "idle_inhibit" in hyprland/60-regole.lua).
 {
@@ -13,9 +15,10 @@
     enable = true;
     settings = {
       general = {
-        lock_cmd = "pidof hyprlock || hyprlock";
+        lock_cmd = "pidof hyprlock || { sfondo pausa; hyprlock; sfondo riprendi; }";
         before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
+        # "sfondo" riparte: dopo giorni di fila l'animazione andrebbe a scatti
+        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'; sfondo";
       };
       listener = [
         {
@@ -29,8 +32,8 @@
         }
         {
           timeout = 900;
-          on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
-          on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
+          on-timeout = "sfondo pausa; hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
+          on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'; pidof hyprlock || sfondo riprendi";
         }
       ];
     };

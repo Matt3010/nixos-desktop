@@ -2,18 +2,10 @@
 
 let
   c = imp.colori;
-  # colori di colori.nix come variabili CSS (@sfondo, @accento, ...)
-  variabili = lib.concatStrings (lib.mapAttrsToList (n: v: "@define-color ${n} #${v};\n") {
-    sfondo = c.sfondo;
-    superficie = c.superficie;
-    bordo = c.bordo;
-    testo = c.testo;
-    testo_tenue = c.testoTenue;
-    spento = c.spento;
-    accento = c.accento;
-    rosso = c.rosso;
-    giallo = c.giallo;
-  });
+  # tutti i colori di colori.nix come variabili CSS (@sfondo, @accento,
+  # @testoTenue...), tranne quelli del terminale
+  variabili = lib.concatStrings (lib.mapAttrsToList (n: v: "@define-color ${n} #${v};\n")
+    (removeAttrs c [ "terminale" ]));
 in
 
 {
@@ -60,8 +52,8 @@ in
 
       "custom/notturna" = {
         exec = "luce-notturna stato";
-        signal = 9;
-        interval = 30;
+        signal = 9; # mandato da luce-notturna quando cambia
+        interval = "once";
         on-click = "luce-notturna";
         tooltip-format = "Luce notturna";
       };
@@ -76,14 +68,14 @@ in
         format-muted = "󰝟";
         format-icons.default = [ "󰕿" "󰖀" "󰕾" ];
         tooltip-format = "Volume {volume}%";
-        on-click = "hyprctl dispatch 'hl.dsp.exec_cmd(\"pavucontrol\")'";
+        on-click = "apri pavucontrol";
         on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
       };
 
       clock = {
         format = "{:%a %d %b  %H:%M}";
         tooltip-format = "<tt>{calendar}</tt>";
-        locale = "it_IT.UTF-8";
+        locale = imp.lingua;
       };
 
       "custom/power" = {

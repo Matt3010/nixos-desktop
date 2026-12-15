@@ -8,7 +8,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | --- | --- |
 | Desktop | Hyprland 0.57 (configurazione in Lua) |
 | Barra in alto | Waybar: app, workspace, finestre ridotte, statistiche (CPU, RAM, temperature CPU e GPU, disco), icone, volume, orologio, spegnimento |
-| Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, azzurro attiva; si aggiorna solo quando cambiano le finestre |
+| Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, col colore d'accento attiva; si aggiorna solo quando cambiano le finestre |
 | Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
 | Barre del titolo | hyprbars: riduci, ingrandisci, chiudi; trascina per spostare |
 | Login | ReGreet dentro un piccolo Hyprland, con lo sfondo animato a puntini |
@@ -16,7 +16,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
 | Salvaschermo | Dopo 5 minuti barra e finestre spariscono e resta lo sfondo animato; blocco dopo 10, monitor spenti dopo 15; niente salvaschermo con un video o un gioco a schermo intero |
 | Blocco schermo | hyprlock con orologio, sopra l'ultimo fotogramma dello sfondo |
-| Sfondo | Animato a puntini, senza immagini (glpaper): 10 temi astratti o "casuale" che passa da uno all'altro; si ferma mentre giochi (GameMode) |
+| Sfondo | Animato a puntini, senza immagini (glpaper): 16 temi astratti o "casuale" che passa da uno all'altro; si ferma mentre giochi, a schermo bloccato o spento |
 | Tema | Stile terminale: palette Monocromo (o Catppuccin), angoli di 6 px e font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
 | Avvio | GRUB con NixOS e Windows |
 | Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio; priorità automatica ai programmi (ananicy-cpp) |
@@ -82,7 +82,7 @@ home/                           utente (Home Manager)
   luce-notturna.nix             luce notturna sempre accesa
   ricerca.nix                   ricerca stile Spotlight (Vicinae)
   terminale.nix  tema.nix  notifiche.nix
-  sfondo/                       sfondo animato: shader (puntini.frag) e comando "sfondo"
+  sfondo/                       sfondo animato: shader (puntini.frag), temi (temi.nix) e comando "sfondo"
   salvaschermo.nix  blocco.nix
   permessi.nix                  richiesta della password per le app grafiche
   aggiornamenti.nix             notifica degli aggiornamenti e rebuild con un clic
@@ -150,7 +150,7 @@ I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.
 
 ## Controllo automatico
 
-A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si valutino senza errori e che i file Lua di Hyprland siano corretti (`.github/controllo.sh`). Non compila i pacchetti: un errore che compare solo sul PC resta possibile. Accanto a ogni commit compare una spunta verde o una X rossa; i dettagli sono nella scheda **Actions** del repository.
+A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si valutino senza errori e che i file Lua di Hyprland siano corretti, e prova lo shader dello sfondo con ogni tema (`.github/controllo.sh`). Non compila i pacchetti: un errore che compare solo sul PC resta possibile. Accanto a ogni commit compare una spunta verde o una X rossa; i dettagli sono nella scheda **Actions** del repository.
 
 ## Uso quotidiano
 

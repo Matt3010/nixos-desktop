@@ -20,7 +20,6 @@ hl.config({
     shadow = { enabled = false },
     blur = { enabled = false },
   },
-  animations = { enabled = true },
   dwindle = { preserve_split = true },
   misc = {
     disable_hyprland_logo = true,

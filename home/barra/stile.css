@@ -59,7 +59,7 @@ window#waybar {
 /* statistiche (home/barra/statistiche.nix) */
 #custom-separatore { color: @bordo; padding: 0 6px; }
 #cpu, #memory, #temperature, #custom-temp-gpu, #disk {
-  color: @testo_tenue;
+  color: @testoTenue;
   padding: 0 8px;
 }
 #cpu:hover, #memory:hover, #temperature:hover, #custom-temp-gpu:hover, #disk:hover { background: @superficie; }
@@ -68,7 +68,7 @@ window#waybar {
 
 /* dock (home/barra/dock.nix): spenta chiusa, tenue aperta, accento attiva */
 .dock { padding: 0 9px; font-size: 16px; color: @spento; }
-.dock.aperta { color: @testo_tenue; }
+.dock.aperta { color: @testoTenue; }
 .dock.attiva { color: @accento; }
 .dock:hover { background: @superficie; }
 
