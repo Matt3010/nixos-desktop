@@ -43,6 +43,7 @@ let
       # installato) e i file temporanei si cancellano.
       tmp=$(mktemp -d)
       riuscito=0 salvato=0 nuovoSistema=""
+      # shellcheck disable=SC2329 # la chiama trap, qui sotto
       pulizia() {
         if [ "$riuscito" = 0 ] && [ "$salvato" = 1 ] \
           && [ "$(readlink -f /run/current-system)" != "$nuovoSistema" ]; then
