@@ -53,6 +53,16 @@ window#waybar {
   padding: 0 10px;
 }
 
+/* statistiche (home/barra/statistiche.nix) */
+#custom-separatore { color: #45475a; padding: 0 6px; }
+#cpu, #memory, #temperature, #custom-temp-gpu, #disk {
+  color: #a6adc8;
+  padding: 0 8px;
+}
+#cpu:hover, #memory:hover, #temperature:hover, #custom-temp-gpu:hover, #disk:hover { background: #313244; }
+#cpu.warning, #memory.warning, #custom-temp-gpu.warning, #disk.warning { color: #f9e2af; }
+#cpu.critical, #memory.critical, #temperature.critical, #custom-temp-gpu.critical, #disk.critical { color: #f38ba8; }
+
 /* dock (home/barra/dock.nix): grigio chiusa, chiaro aperta, azzurro attiva */
 .dock { padding: 0 9px; font-size: 16px; color: #6c7086; }
 .dock.aperta { color: #cdd6f4; }

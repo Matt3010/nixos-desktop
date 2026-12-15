@@ -1,8 +1,8 @@
 { ... }:
 
 {
-  # Barra unica in alto: app e workspace a sinistra, dock al centro,
-  # icone e orologio a destra
+  # Barra unica in alto: app, workspace e statistiche (statistiche.nix) a
+  # sinistra, dock al centro, icone e orologio a destra
   programs.waybar = {
     enable = true;
     systemd.enable = true; # si avvia da sola con Hyprland
@@ -16,7 +16,10 @@
       margin-right = 8;
       spacing = 0;
 
-      modules-left = [ "custom/launcher" "hyprland/workspaces" "custom/ridotte" ];
+      modules-left = [
+        "custom/launcher" "hyprland/workspaces" "custom/ridotte"
+        "custom/separatore" "cpu" "memory" "temperature" "custom/temp-gpu" "disk"
+      ];
       # modules-center: il dock, in dock.nix
       modules-right = [ "tray" "custom/notturna" "pulseaudio" "clock" "custom/power" ];
 

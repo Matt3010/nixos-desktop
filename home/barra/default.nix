@@ -5,6 +5,7 @@
   imports = [
     ./waybar.nix
     ./dock.nix
+    ./statistiche.nix
     ./icone.nix
     ./spegnimento.nix
   ];
