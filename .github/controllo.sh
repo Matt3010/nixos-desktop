@@ -66,10 +66,10 @@ risultato=$(nix shell --inputs-from . nixpkgs#jq -c jq -r -f home/sfondo/coperti
  {"name":"DP-2","activeWorkspace":{"address":"0xd"},"specialWorkspace":{"address":"0xs"}}]
 FINE
 )
-atteso="STOP DP-1
-CONT HDMI-A-1
-CONT DP-3
-STOP DP-2"
+atteso="USR1 DP-1
+USR2 HDMI-A-1
+USR2 DP-3
+USR1 DP-2"
 [ "$risultato" = "$atteso" ] || { echo "coperti.jq sbagliato:"; echo "$risultato"; exit 1; }
 echo "monitor coperti dalle finestre: ok"
 echo "tutto a posto"

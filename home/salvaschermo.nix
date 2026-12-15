@@ -6,7 +6,8 @@
 #            il mouse o premi un tasto
 #   10 min → blocco schermo
 #   15 min → monitor spenti
-# Lo sfondo si ferma anche sui monitor coperti dalle finestre (home/sfondo).
+# Lo sfondo si ferma piano anche sui monitor coperti dalle finestre
+# (home/sfondo) e riparte piano quando si scoprono.
 # Con lo schermo bloccato o spento lo sfondo si ferma (non consuma la
 # scheda video); dopo la sospensione riparte da capo.
 # Non scatta mentre guardi un video o un gioco è a schermo intero

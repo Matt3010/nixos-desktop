@@ -21,8 +21,9 @@ let
   temi = import ./temi.nix;
 
   # glpaper con due modifiche (glpaper.patch):
-  # - l'animazione conta il tempo solo mentre disegna: fermato sotto le
-  #   finestre riparte da dove era, senza salti
+  # - l'animazione conta il tempo solo mentre disegna, e con i segnali
+  #   USR1/USR2 rallenta fino a fermarsi e riparte piano (2 secondi):
+  #   sotto le finestre si ferma così e riparte da dove era, senza salti
   # - nel salvaschermo prende mouse e tastiera, così il tasto o il clic che
   #   lo fa sparire non arriva alla finestra nascosta sotto
   glpaper = pkgs.glpaper.overrideAttrs (vecchio: {
@@ -75,9 +76,10 @@ pkgs.writeShellApplication {
     disegna() {
       hyprctl dispatch "hl.dsp.exec_cmd(\"${glpaper}/bin/glpaper -f ${toString s.fps} -l $1 $2 $3\")" >/dev/null
     }
-    # Ferma lo sfondo dei monitor che hanno almeno una finestra affiancata
-    # (o a schermo intero) nel workspace visibile: lì non si vede. Non fa
-    # niente durante il salvaschermo o la pausa.
+    # Ferma piano lo sfondo dei monitor che hanno almeno una finestra
+    # affiancata (o a schermo intero) nel workspace visibile: lì non si
+    # vede; fa ripartire piano gli altri. Non fa niente durante il
+    # salvaschermo o la pausa.
     finestre() {
       pgrep -f "glpaper .*$run/riposo" >/dev/null && return 0
       [ -e "$run/fermo" ] && return 0
