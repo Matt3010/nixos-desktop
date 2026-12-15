@@ -11,6 +11,6 @@
 
   services.udev.extraRules = ''
     ENV{ID_SERIAL_SHORT}=="${imp.discoWindows}", ENV{UDISKS_IGNORE}="1"
-    ENV{ID_FS_LABEL}=="${imp.hdd.windows}", ENV{UDISKS_IGNORE}="1"
+    ENV{ID_SERIAL_SHORT}=="${imp.discoHdd}", ENV{ID_FS_LABEL}!="${imp.hdd.dati}", ENV{UDISKS_IGNORE}="1"
   '';
 }

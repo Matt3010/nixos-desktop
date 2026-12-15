@@ -1,4 +1,4 @@
-{ config, imp, ... }:
+{ config, pkgs, imp, ... }:
 
 {
   imports = [
@@ -15,6 +15,17 @@
       device = "nodev";
       useOSProber = true; # trova Windows da solo
       configurationLimit = 10; # versioni nel menu: la partizione di avvio non si riempie
+      # GRUB anche come avvio "di riserva" (quello che il PC usa se il BIOS
+      # perde le voci di avvio, es. dopo un aggiornamento del BIOS), al
+      # posto del systemd-boot lasciato dall'installatore, e via i suoi avanzi
+      extraInstallCommands = let
+        efi = config.boot.loader.efi.efiSysMountPoint;
+        cu = "${pkgs.coreutils}/bin";
+      in ''
+        ${cu}/mkdir -p ${efi}/EFI/BOOT
+        ${cu}/cp ${efi}/EFI/NixOS-boot/grubx64.efi ${efi}/EFI/BOOT/BOOTX64.EFI
+        ${cu}/rm -rf ${efi}/loader ${efi}/EFI/systemd ${efi}/EFI/nixos
+      '';
     };
   };
 

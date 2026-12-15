@@ -11,10 +11,10 @@ rec {
 
   # --- Dischi ---
   # Le parti di Windows sono nascoste: NixOS non le mostra e non le apre
-  # mai, così non le può rovinare (modules/windows.nix). Sono il disco di
-  # Windows (Kingston, per numero di serie) e la parte NTFS dell'HDD
-  # (per etichetta, qui sotto in hdd).
-  discoWindows = "50026B7782FD7C96";
+  # mai, così non le può rovinare (modules/windows.nix). Si riconoscono dal
+  # numero di serie del disco, che non cambia mai:
+  discoWindows = "50026B7782FD7C96"; # Kingston: tutto il disco
+  discoHdd = "WD-WCC4M4LR9625"; # HDD: tutto tranne la partizione dati
 
   # Sfondo animato a puntini (home/sfondo): tema e stile di partenza (poi si
   # cambiano dalla ricerca, "Sfondo: ..."), e i valori fissi
@@ -29,10 +29,10 @@ rec {
     fps = 30; # fotogrammi al secondo: bastano per un movimento lento
   };
 
-  # HDD da 2 TB: le etichette delle due partizioni
+  # HDD da 2 TB: l'etichetta della partizione di NixOS (il resto è A: di
+  # Windows, nascosto)
   hdd = {
     dati = "dati"; # ext4, solo NixOS: giochi Steam e Docker → /mnt/dati (modules/hdd.nix)
-    windows = "HDD2TB"; # NTFS, il disco A: di Windows: nascosto
   };
 
   # --- Lingua e tastiera ---
