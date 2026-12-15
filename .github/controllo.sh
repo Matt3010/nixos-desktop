@@ -53,4 +53,23 @@ nix shell --inputs-from . nixpkgs#glslang -c bash -c '
     done
   done' "$sfondo" "$temi"
 echo "$(echo "$temi" | wc -l) temi × 2 stili"
+# quali monitor sono coperti dalle finestre: DP-1 ha una finestra
+# affiancata, HDMI-A-1 solo una fluttuante, DP-2 una tra le ridotte aperte
+risultato=$(nix shell --inputs-from . nixpkgs#jq -c jq -r -f home/sfondo/coperti.jq --argjson c '[
+  {"mapped":true,"hidden":false,"floating":false,"fullscreen":0,"workspace":{"address":"0xa"}},
+  {"mapped":true,"hidden":false,"floating":true,"fullscreen":0,"workspace":{"address":"0xb"}},
+  {"mapped":true,"hidden":false,"floating":false,"fullscreen":0,"workspace":{"address":"0xs"}},
+  {"mapped":true,"hidden":false,"floating":false,"fullscreen":0,"workspace":{"address":"0xz"}}]' <<'FINE'
+[{"name":"DP-1","activeWorkspace":{"address":"0xa"},"specialWorkspace":{"address":""}},
+ {"name":"HDMI-A-1","activeWorkspace":{"address":"0xb"},"specialWorkspace":{"address":""}},
+ {"name":"DP-3","activeWorkspace":{"address":"0xc"},"specialWorkspace":{"address":""}},
+ {"name":"DP-2","activeWorkspace":{"address":"0xd"},"specialWorkspace":{"address":"0xs"}}]
+FINE
+)
+atteso="STOP DP-1
+CONT HDMI-A-1
+CONT DP-3
+STOP DP-2"
+[ "$risultato" = "$atteso" ] || { echo "coperti.jq sbagliato:"; echo "$risultato"; exit 1; }
+echo "monitor coperti dalle finestre: ok"
 echo "tutto a posto"

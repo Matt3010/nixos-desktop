@@ -10,6 +10,9 @@
 #                              finestre, e poi le scopre (salvaschermo.nix)
 #   sfondo pausa | riprendi    ferma e riprende l'animazione (blocco,
 #                              monitor spenti, GameMode)
+#   sfondo finestre            ferma lo sfondo dei monitor coperti dalle
+#                              finestre, fa ripartire gli altri
+#                              (hyprland/30-avvio.lua, quando cambiano)
 #   sfondo shader <tema> <stile>   stampa lo shader (login e controllo)
 # Valori fissi (grandezza, velocità...): impostazioni.nix, sezione "sfondo".
 let
@@ -78,6 +81,17 @@ pkgs.writeShellApplication {
         hyprctl dispatch "hl.dsp.exec_cmd(\"${glpaper}/bin/glpaper -f ${toString s.fps} -l $1 $monitor $2\")" >/dev/null
       done
     }
+    # Ferma lo sfondo dei monitor che hanno almeno una finestra affiancata
+    # (o a schermo intero) nel workspace visibile: lì non si vede. Non fa
+    # niente durante il salvaschermo o la pausa.
+    finestre() {
+      pgrep -f "glpaper .*$run/riposo.frag" >/dev/null && return 0
+      [ -e "$run/fermo" ] && return 0
+      hyprctl -j monitors | jq -r --argjson c "$(hyprctl -j clients)" -f ${./coperti.jq} |
+      while read -r segnale monitor; do
+        pkill -"$segnale" -f "glpaper .* $monitor $run/sfondo.frag" || true
+      done || true
+    }
     # chiude i glpaper che disegnano un file; CONT perché uno fermato da
     # "pausa" non si chiuderebbe finché non riparte
     chiudi() {
@@ -109,7 +123,8 @@ pkgs.writeShellApplication {
         date +%s.%N > "$run/inizio"
         echo $((RANDOM % ${toString (lib.length temi)})) > "$run/primo"
         shader "$tema" "$stile" 0.0 "$(cat "$run/primo")" > "$run/sfondo.frag"
-        disegna background "$run/sfondo.frag" ;;
+        disegna background "$run/sfondo.frag"
+        sleep 0.5; finestre ;;
       riposo)
         pgrep -f "glpaper .*$run/riposo.frag" >/dev/null && exit 0
         # riparte dal punto in cui è lo sfondo, così il passaggio non si vede
@@ -120,10 +135,15 @@ pkgs.writeShellApplication {
         pkill -STOP -f "glpaper .*$run/sfondo.frag" || true ;;
       sveglia)
         chiudi "$run/riposo.frag"
-        pkill -CONT -f "glpaper .*$run/sfondo.frag" || true ;;
-      pausa) pkill -STOP -x glpaper || true ;;
-      riprendi) pkill -CONT -x glpaper || true ;;
-      *) echo "uso: sfondo [${lib.concatStringsSep "|" temi}|casuale|grana|ordinato|temi]" >&2; exit 1 ;;
+        pkill -CONT -f "glpaper .*$run/sfondo.frag" || true
+        finestre ;;
+      pausa) touch "$run/fermo"; pkill -STOP -x glpaper || true ;;
+      riprendi)
+        rm -f "$run/fermo"
+        pkill -CONT -x glpaper || true
+        finestre ;;
+      finestre) finestre ;;
+      *) echo "uso: sfondo [${lib.concatStringsSep "|" temi}|casuale|grana|ordinato|temi|finestre]" >&2; exit 1 ;;
     esac
   '';
 }
