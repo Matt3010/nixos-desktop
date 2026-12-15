@@ -20,6 +20,7 @@
     ./salvaschermo.nix
     ./blocco.nix
     ./permessi.nix
+    ./aggiornamenti.nix
   ];
 
   # Si imposta in impostazioni.nix

@@ -28,6 +28,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Mouse G502 | Piper per DPI, tasti e luci |
 | Dischi | HDD montato all'avvio: `/mnt/dati` (ext4, giochi e Docker) e `/mnt/condiviso` (NTFS, condiviso con Windows, con `~/Condivisa`); chiavette montate in automatico (udiskie); partizione di Windows nascosta |
 | Salute dei dischi | smartd controlla SSD e HDD, test brevi ogni giorno e lunghi ogni settimana, notifica se un disco peggiora |
+| Aggiornamenti | Ogni lunedì GitHub prepara una pull request con le versioni nuove (già controllate); approvata, sul PC compare la notifica "Aggiornamento disponibile" e un clic fa il rebuild |
 | Ordine | Progetti in `~/Progetti`; ogni settimana si cancellano le vecchie versioni del sistema e le immagini Docker inutili; le cache non usate da 30 giorni si cancellano da sole |
 | Aprire i file | Loupe (immagini), Papers (PDF), File Roller (archivi) |
 | Programmi esterni | AppImage (per la Craft App Suite) e Flatpak con GNOME Software |
@@ -83,6 +84,7 @@ home/                           utente (Home Manager)
   terminale.nix  tema.nix  sfondo.nix  notifiche.nix
   salvaschermo.nix  blocco.nix
   permessi.nix                  richiesta della password per le app grafiche
+  aggiornamenti.nix             notifica degli aggiornamenti e rebuild con un clic
 ```
 
 ## Installazione
@@ -92,9 +94,10 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (solo NixOS), il resto resta NTFS con la sua etichetta `HDD2TB` (il disco A: di Windows). Le etichette sono in `impostazioni.nix` (`hdd`). Su Windows crea la cartella `A:\Condivisa`: su NixOS compare come `~/Condivisa`.
 
 1. Attiva i flake: aggiungi `nix.settings.experimental-features = [ "nix-command" "flakes" ];` a `/etc/nixos/configuration.nix` e lancia `sudo nixos-rebuild switch`. Annota il valore di `system.stateVersion`.
-2. Clona il repo:
+2. Clona il repo. È privato: serve l'accesso a GitHub, che si fa dal telefono (il comando mostra un codice da inserire su github.com/login/device):
    ```
-   git clone https://github.com/Matt3010/nixos-desktop ~/nixos-desktop
+   nix run nixpkgs#gh -- auth login --web
+   nix run nixpkgs#gh -- repo clone Matt3010/nixos-desktop ~/nixos-desktop
    cd ~/nixos-desktop
    ```
 3. Copia la configurazione hardware generata da NixOS e aggiungila a git (un flake vede solo i file tracciati):
@@ -117,7 +120,7 @@ L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (so
 
 ## Dopo il primo avvio
 
-- **Chiave SSH per GitHub**: `ssh-keygen -t ed25519 -C "73390839+Matt3010@users.noreply.github.com"`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys.
+- **Chiave SSH per GitHub**: `ssh-keygen -t ed25519 -C "73390839+Matt3010@users.noreply.github.com"`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys. Poi fai usare la chiave anche alla configurazione, così gli aggiornamenti si scaricano da soli: `git -C ~/nixos-desktop remote set-url origin git@github.com:Matt3010/nixos-desktop.git`.
 - **Nascondere la partizione di Windows**: `lsblk -f`, copia l'UUID della partizione NTFS di Windows in `partizioniNascoste` dentro `impostazioni.nix` e fai il rebuild. Gli altri dischi restano visibili.
 - **Dischi NTFS in sola lettura**: su Windows disattiva "Avvio rapido" nelle opzioni di risparmio energia.
 - **Giochi sull'HDD**: in Steam, Impostazioni → Archiviazione → aggiungi la cartella `/mnt/dati/Giochi`.
@@ -155,7 +158,7 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | Operazione | Comando |
 | --- | --- |
 | Applicare una modifica | `sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo` |
-| Aggiornare tutto | `nix flake update`, il rebuild, poi commit di `flake.lock` |
+| Aggiornare tutto | arriva da solo: approva la pull request settimanale su GitHub, poi clicca la notifica sul PC (o SUPER + Spazio → "Aggiorna il sistema") |
 | Tornare alla versione precedente | scegli la generazione precedente nel menu di avvio |
 
 ## Scorciatoie (facoltative)
