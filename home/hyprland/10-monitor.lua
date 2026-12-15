@@ -7,3 +7,8 @@
 ---------------------------------------------------------------
 hl.monitor({ output = "", mode = "highrr", position = "auto", scale = 1 })
 pcall(require, "monitors")
+
+-- Adaptive Sync (FreeSync / G-Sync compatibile) solo nei giochi a schermo
+-- intero, come l'impostazione predefinita del Pannello NVIDIA su Windows.
+-- Serve il cavo DisplayPort e FreeSync attivo nel menu del monitor.
+hl.config({ misc = { vrr = 3 } })
