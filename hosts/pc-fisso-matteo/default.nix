@@ -14,6 +14,7 @@
       efiSupport = true;
       device = "nodev";
       useOSProber = true; # trova Windows da solo
+      configurationLimit = 10; # versioni nel menu: la partizione di avvio non si riempie
     };
   };
 

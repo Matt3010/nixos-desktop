@@ -94,10 +94,9 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (solo NixOS), il resto resta NTFS con la sua etichetta `HDD2TB` (il disco A: di Windows). Le etichette sono in `impostazioni.nix` (`hdd`). Su Windows crea la cartella `A:\Condivisa`: su NixOS compare come `~/Condivisa`.
 
 1. Attiva i flake: aggiungi `nix.settings.experimental-features = [ "nix-command" "flakes" ];` a `/etc/nixos/configuration.nix` e lancia `sudo nixos-rebuild switch`. Annota il valore di `system.stateVersion`.
-2. Clona il repo. È privato: serve l'accesso a GitHub, che si fa dal telefono (il comando mostra un codice da inserire su github.com/login/device):
+2. Clona il repo:
    ```
-   nix run nixpkgs#gh -- auth login --web
-   nix run nixpkgs#gh -- repo clone Matt3010/nixos-desktop ~/nixos-desktop
+   git clone https://github.com/Matt3010/nixos-desktop ~/nixos-desktop
    cd ~/nixos-desktop
    ```
 3. Copia la configurazione hardware generata da NixOS e aggiungila a git (un flake vede solo i file tracciati):
@@ -120,7 +119,7 @@ L'HDD da 2 TB va diviso prima: circa 500 GB in **ext4 con etichetta `dati`** (so
 
 ## Dopo il primo avvio
 
-- **Chiave SSH per GitHub**: `ssh-keygen -t ed25519 -C "73390839+Matt3010@users.noreply.github.com"`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys. Poi fai usare la chiave anche alla configurazione, così gli aggiornamenti si scaricano da soli: `git -C ~/nixos-desktop remote set-url origin git@github.com:Matt3010/nixos-desktop.git`.
+- **Chiave SSH per GitHub**: `ssh-keygen -t ed25519`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys. Per caricare modifiche alla configurazione: `git -C ~/nixos-desktop remote set-url --push origin git@github.com:Matt3010/nixos-desktop.git` (gli aggiornamenti continuano a scaricarsi senza accesso, il repo è pubblico).
 - **Nascondere la partizione di Windows**: `lsblk -f`, copia l'UUID della partizione NTFS di Windows in `partizioniNascoste` dentro `impostazioni.nix` e fai il rebuild. Gli altri dischi restano visibili.
 - **Dischi NTFS in sola lettura**: su Windows disattiva "Avvio rapido" nelle opzioni di risparmio energia.
 - **Giochi sull'HDD**: in Steam, Impostazioni → Archiviazione → aggiungi la cartella `/mnt/dati/Giochi`.

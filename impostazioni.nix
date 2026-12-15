@@ -4,7 +4,7 @@ rec {
   # --- Tu e il PC ---
   utente = "matteo";
   nomeCompleto = "Matteo Scanferla";
-  email = "73390839+Matt3010@users.noreply.github.com"; # usata da Git
+  email = "73390839+Matt3010@users.noreply.github.com"; # usata da Git: indirizzo anonimo di GitHub, il repo è pubblico
   hostname = "pc-fisso-matteo";
   # NON cambiarlo: lascia il valore che NixOS ha scritto in /etc/nixos/configuration.nix
   stateVersion = "26.11";

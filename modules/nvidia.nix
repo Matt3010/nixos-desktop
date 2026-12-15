@@ -11,6 +11,8 @@
 
   hardware.nvidia = {
     modesetting.enable = true; # obbligatorio per Hyprland
+    # salva la memoria video in sospensione: al risveglio la grafica è intatta
+    powerManagement.enable = true;
     open = false; # i moduli "open" funzionano solo da RTX 20xx in su
     nvidiaSettings = true;
     # Le schede GTX 10xx sono supportate fino al ramo 580
