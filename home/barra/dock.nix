@@ -6,6 +6,9 @@
 # già aperta. Per aggiungere un'app, aggiungi una riga alla lista "app"
 # (il simbolo si cerca su https://www.nerdfonts.com/cheat-sheet).
 # Colori e spaziature: sezione "dock" in stile.css.
+# Le icone si aggiornano solo quando apri, chiudi o cambi finestra: "dock
+# ascolta" (avviato da hyprland/30-avvio.lua) segue gli eventi di Hyprland
+# e avvisa la barra con un segnale.
 let
   app = [
     { id = "terminale"; classe = "kitty"; comando = "kitty"; simbolo = ""; }
@@ -17,14 +20,26 @@ let
     { id = "steam"; classe = "steam"; comando = "steam"; simbolo = ""; }
   ];
 
+  # segnale per la barra (il 9 è della luce notturna)
+  segnale = 10;
+
   dock = pkgs.writeShellApplication {
     name = "dock";
-    runtimeInputs = [ pkgs.jq ];
+    runtimeInputs = [ pkgs.jq pkgs.socat pkgs.procps ];
     text = ''
       # dock stato <classe> <simbolo>   → icona per la barra (JSON)
       # dock apri  <classe> <comando>   → apre o passa all'app
-      azione="$1"; classe="$2"
-      if [ "$azione" = "stato" ]; then
+      # dock ascolta                    → aggiorna la barra a ogni evento
+      azione="$1"; classe="''${2:-}"
+      if [ "$azione" = "ascolta" ]; then
+        socat -U - "UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" |
+          while IFS= read -r evento; do
+            case "$evento" in
+              openwindow'>>'*|closewindow'>>'*|activewindow'>>'*|movewindow'>>'*)
+                pkill -RTMIN+${toString segnale} waybar || true ;;
+            esac
+          done
+      elif [ "$azione" = "stato" ]; then
         # confronto senza distinguere maiuscole (es. Spotify si chiama "Spotify")
         attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // "" | ascii_downcase')
         stato=""
@@ -47,7 +62,8 @@ let
   modulo = a: lib.nameValuePair "custom/dock-${a.id}" {
     exec = "dock stato ${a.classe} '${a.simbolo}'";
     return-type = "json";
-    interval = 1;
+    interval = "once";
+    signal = segnale;
     on-click = "dock apri ${a.classe} '${a.comando}'";
   };
 in

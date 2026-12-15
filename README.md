@@ -8,7 +8,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | --- | --- |
 | Desktop | Hyprland 0.57 (configurazione in Lua) |
 | Barra in alto | Waybar: app, workspace, finestre ridotte, statistiche (CPU, RAM, temperature CPU e GPU, disco), icone, volume, orologio, spegnimento |
-| Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, azzurro attiva |
+| Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, azzurro attiva; si aggiorna solo quando cambiano le finestre |
 | Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
 | Barre del titolo | hyprbars: riduci, ingrandisci, chiudi; trascina per spostare |
 | Login | ReGreet (grafico, con lo sfondo NixOS predefinito) |
