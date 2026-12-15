@@ -29,6 +29,7 @@ rec {
   # --- Font ---
   font = {
     mono = "JetBrainsMono Nerd Font"; # interfaccia, barra, terminale
+    pacchettoMono = "jetbrains-mono"; # il suo pacchetto, in pkgs.nerd-fonts
     testo = "Inter"; # siti e app che non indicano un font
     dimensione = 10;
     dimensioneTerminale = 11;

@@ -14,7 +14,7 @@
     };
     # Font monospace anche nelle app, per lo stile da terminale
     font = {
-      package = pkgs.nerd-fonts.jetbrains-mono;
+      package = pkgs.nerd-fonts.${imp.font.pacchettoMono};
       name = imp.font.mono;
       size = imp.font.dimensione;
     };
