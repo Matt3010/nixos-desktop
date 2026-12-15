@@ -17,6 +17,13 @@ rec {
   # Tutti gli altri dischi restano visibili e si montano da soli.
   partizioniNascoste = [ ];
 
+  # HDD da 2 TB, montato all'avvio (modules/hdd.nix). Sono le etichette
+  # delle due partizioni:
+  hdd = {
+    dati = "dati"; # ext4, solo NixOS: giochi Steam e Docker → /mnt/dati
+    condiviso = "HDD2TB"; # NTFS, il disco A: di Windows → /mnt/condiviso
+  };
+
   # --- Lingua e tastiera ---
   fusoOrario = "Europe/Rome";
   lingua = "it_IT.UTF-8";

@@ -1,6 +1,7 @@
 { ... }:
 
-# Monta da solo i dischi (Windows, chiavette USB) all'accesso:
+# Monta da solo chiavette USB e altri dischi all'accesso (l'HDD si monta
+# già all'avvio, modules/hdd.nix):
 # compaiono nel file manager e in /run/media/matteo/
 {
   services.udiskie = {

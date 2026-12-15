@@ -10,6 +10,7 @@
     ./ambienti.nix
     ./git.nix
     ./dischi.nix
+    ./cartelle.nix
     ./screenshot.nix
     ./luce-notturna.nix
     ./ricerca.nix

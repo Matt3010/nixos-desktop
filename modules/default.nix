@@ -19,5 +19,6 @@
     ./appimage.nix
     ./flatpak.nix
     ./windows.nix
+    ./hdd.nix
   ];
 }
