@@ -6,6 +6,6 @@
   virtualisation.docker.enable = true;
 
   # Permette di eseguire programmi scaricati da internet e compilati per
-  # Linux "normale" (es. le versioni di Node installate da nvm)
+  # Linux "normale" (es. estensioni di VS Code, strumenti scaricati da npm)
   programs.nix-ld.enable = true;
 }

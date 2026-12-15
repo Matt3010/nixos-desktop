@@ -21,7 +21,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Avvio | GRUB con NixOS e Windows |
 | Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio; priorità automatica ai programmi (ananicy-cpp) |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
-| Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker |
+| Sviluppo | VS Code, Sublime Merge, Bruno, Docker; ambienti node, rust, android, go, python, flutter, laravel che si accendono da soli nei progetti (direnv) |
 | Terminale | Kitty con prompt Starship, fzf e zoxide |
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, ZapZap (WhatsApp), Spotify, VLC |
@@ -40,7 +40,8 @@ Un file per componente: per cambiare qualcosa apri il file con il suo nome. I va
 ```
 impostazioni.nix                valori condivisi da tutto il desktop
 colori.nix                      palette di colori
-flake.nix                       ingressi (nixpkgs, Home Manager) e host
+flake.nix                       ingressi (nixpkgs, Home Manager), host e ambienti
+ambienti.nix                    ambienti di sviluppo (node, rust, android...)
 hosts/pc-fisso-matteo/          avvio dual boot, rete, lingua, utente
 modules/                        sistema
   hyprland.nix                  Hyprland e servizi del desktop
@@ -68,7 +69,7 @@ home/                           utente (Home Manager)
     icone.nix                   Bluetooth
     spegnimento.nix             menu ⏻
   apps/                         browser, sviluppo, comunicazione, multimedia, sistema, file
-  node.nix                      nvm per Node e npm
+  ambienti.nix                  direnv: accende l'ambiente giusto nei progetti
   git.nix                       identità Git e agente SSH
   dischi.nix                    montaggio automatico di dischi e chiavette
   screenshot.nix                editor degli screenshot (Satty)
@@ -112,7 +113,7 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 - **Chiave SSH per GitHub**: `ssh-keygen -t ed25519 -C "73390839+Matt3010@users.noreply.github.com"`, poi incolla il contenuto di `~/.ssh/id_ed25519.pub` su GitHub in Settings → SSH and GPG keys.
 - **Nascondere la partizione di Windows**: `lsblk -f`, copia l'UUID della partizione NTFS di Windows in `partizioniNascoste` dentro `impostazioni.nix` e fai il rebuild. Gli altri dischi restano visibili.
 - **Dischi NTFS in sola lettura**: su Windows disattiva "Avvio rapido" nelle opzioni di risparmio energia.
-- **Node**: apri il terminale e lancia `nvm install --lts` e poi `nvm alias default lts/*`.
+- **Ambienti di sviluppo**: nella cartella di un progetto crea `.envrc` con la riga `use flake ~/nixos-desktop#node` (o `rust`, `android`, `go`, `python`, `flutter`, `laravel`) e lancia una volta `direnv allow`. Da lì l'ambiente si accende entrando nella cartella. La prima volta scarica gli strumenti; l'ambiente `android` contiene anche l'SDK e l'emulatore, ed è il più pesante.
 - **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva.
 - **Dock**: le app si aggiungono o tolgono nella lista in `home/barra/dock.nix`.
 - **Colori, font, angoli**: in `impostazioni.nix` e `colori.nix`; tema delle app, icone e cursore in `home/tema.nix`.
@@ -139,7 +140,7 @@ I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.
 
 ## Controllo automatico
 
-A ogni push GitHub verifica che la configurazione si costruisca e che i file Lua di Hyprland siano corretti (`.github/workflows/controllo.yml`). Accanto a ogni commit compare una spunta verde o una X rossa; i dettagli sono nella scheda **Actions** del repository.
+A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si valutino senza errori e che i file Lua di Hyprland siano corretti (`.github/controllo.sh`). Non compila i pacchetti: un errore che compare solo sul PC resta possibile. Accanto a ogni commit compare una spunta verde o una X rossa; i dettagli sono nella scheda **Actions** del repository.
 
 ## Uso quotidiano
 

@@ -7,7 +7,7 @@
     ./barra
     ./apps
     ./terminale.nix
-    ./node.nix
+    ./ambienti.nix
     ./git.nix
     ./dischi.nix
     ./screenshot.nix

@@ -1,5 +1,6 @@
-# Controllo automatico: a ogni push verifica che la configurazione si
-# costruisca e che i file Lua di Hyprland siano scritti correttamente.
+# Controllo automatico: a ogni push verifica che la configurazione e gli
+# ambienti di sviluppo si valutino senza errori e che i file Lua di Hyprland
+# siano scritti correttamente (script in .github/controllo.sh).
 # Il risultato si vede nella scheda "Actions" del repository (e con una
 # spunta verde o una X rossa accanto a ogni commit).
 name: Controllo configurazione
@@ -20,26 +21,5 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
-      # Prima dell'installazione il repository non ha ancora la configurazione
-      # hardware del PC: ne usa una d'esempio solo per il controllo.
-      - name: Configurazione hardware d'esempio (se manca)
-        run: |
-          host=$(nix eval --raw --impure --expr '(import ./impostazioni.nix).hostname')
-          echo "HOST=$host" >> "$GITHUB_ENV"
-          file="hosts/$host/hardware-configuration.nix"
-          if [ ! -f "$file" ]; then
-            cat > "$file" <<'FINE'
-          { lib, ... }: {
-            fileSystems."/" = { device = "/dev/disk/by-label/nixos"; fsType = "ext4"; };
-            fileSystems."/boot" = { device = "/dev/disk/by-label/boot"; fsType = "vfat"; };
-            nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-          }
-          FINE
-            git add -N "$file"
-          fi
-
-      - name: La configurazione si costruisce
-        run: nix eval --raw ".#nixosConfigurations.${HOST}.config.system.build.toplevel.drvPath"
-
-      - name: File Lua di Hyprland
-        run: nix shell nixpkgs#lua5_4 -c sh -c 'for f in home/hyprland/*.lua; do luac -p "$f" || exit 1; done'
+      - name: Controllo
+        run: bash .github/controllo.sh

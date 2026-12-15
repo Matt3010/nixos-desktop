@@ -14,6 +14,17 @@
   let
     # Impostazioni condivise (utente, colori, font...): vedi impostazioni.nix
     imp = import ./impostazioni.nix;
+    system = "x86_64-linux";
+
+    # Pacchetti per gli ambienti di sviluppo (l'SDK Android chiede di
+    # accettarne la licenza)
+    pkgsSviluppo = import nixpkgs {
+      inherit system;
+      config = {
+        allowUnfree = true;
+        android_sdk.accept_license = true;
+      };
+    };
   in {
     nixosConfigurations.${imp.hostname} = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs imp; };
@@ -30,5 +41,8 @@
         }
       ];
     };
+
+    # Ambienti di sviluppo: nix develop ~/nixos-desktop#<nome> (vedi ambienti.nix)
+    devShells.${system} = import ./ambienti.nix { pkgs = pkgsSviluppo; };
   };
 }
