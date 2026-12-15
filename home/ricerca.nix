@@ -1,20 +1,59 @@
-{ ... }:
+{ imp, ... }:
 
 # Barra di ricerca stile Spotlight (Vicinae): SUPER + Spazio
 # App, calcolatrice, file, emoji, comandi di sistema.
 # Gira in background per aprirsi all'istante; le sue impostazioni
 # si possono cambiare anche dalla sua finestra (restano salvate).
+# Colori, font e arrotondamento vengono da impostazioni.nix / colori.nix.
+let
+  c = imp.colori;
+in
 {
   programs.vicinae = {
     enable = true;
     systemd.enable = true;
     mutableSettings = true;
+
+    # Tema generato dalla palette del desktop
+    themes.desktop = {
+      meta = {
+        version = 1;
+        name = "Desktop";
+        description = "Palette di colori.nix";
+        variant = "dark";
+      };
+      colors = {
+        core = {
+          background = "#${c.sfondo}";
+          foreground = "#${c.testo}";
+          secondary_background = "#${c.sfondoScuro}";
+          border = "#${c.bordo}";
+          accent = "#${c.accento}";
+        };
+        accents = {
+          blue = "#${c.accento}";
+          green = "#${c.verde}";
+          magenta = "#${c.testoTenue}";
+          orange = "#${c.giallo}";
+          purple = "#${c.testoTenue}";
+          red = "#${c.rosso}";
+          yellow = "#${c.giallo}";
+          cyan = "#${c.testoTenue}";
+        };
+        list.item.selection = {
+          background = "#${c.superficie}";
+          secondary_background = "#${c.superficie}";
+        };
+        grid.item.background = "#${c.superficie}";
+      };
+    };
+
     settings = {
-      font.normal.family = "JetBrainsMono Nerd Font";
-      launcher_window.rounding = 6; # come il resto del desktop
+      font.normal.family = imp.font.mono;
+      launcher_window.rounding = imp.aspetto.arrotondamento;
       theme = {
-        dark.name = "catppuccin-mocha";
-        light.name = "catppuccin-latte";
+        dark.name = "desktop";
+        light.name = "desktop";
       };
     };
   };

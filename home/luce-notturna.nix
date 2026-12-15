@@ -1,12 +1,11 @@
-{ pkgs, ... }:
+{ pkgs, imp, ... }:
 
 # Luce notturna sempre accesa: schermo più caldo, meno luce blu.
 # Pulsante 󰖔/󰖨 nella barra per spegnerla al volo (es. per valutare i
 # colori di un sito); al prossimo login torna accesa.
-# Per cambiare l'intensità modifica "temperature": più basso = più caldo
-# (6500 = neutro, 4500 = caldo, 3500 = molto caldo).
+# L'intensità si cambia in impostazioni.nix (temperaturaLuceNotturna).
 let
-  temperatura = 4500;
+  temperatura = imp.temperaturaLuceNotturna;
 
   luceNotturna = pkgs.writeShellScriptBin "luce-notturna" ''
     spenta=$(hyprctl hyprsunset identity get 2>/dev/null)

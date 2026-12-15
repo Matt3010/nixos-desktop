@@ -1,14 +1,25 @@
-{ ... }:
+{ imp, lib, ... }:
+
+let
+  c = imp.colori;
+in
 
 {
   programs.kitty = {
     enable = true;
     font = {
-      name = "JetBrainsMono Nerd Font";
-      size = 11;
+      name = imp.font.mono;
+      size = imp.font.dimensioneTerminale;
     };
-    themeFile = "Catppuccin-Mocha";
+    # colori da colori.nix
     settings = {
+      background = "#${c.sfondo}";
+      foreground = "#${c.testo}";
+      cursor = "#${c.accento}";
+      selection_background = "#${c.bordo}";
+      selection_foreground = "#${c.testo}";
+      url_color = "#${c.accento}";
+    } // lib.listToAttrs (lib.imap0 (i: v: lib.nameValuePair "color${toString i}" "#${v}") c.terminale) // {
       confirm_os_window_close = 0;
       window_padding_width = 10;
     };

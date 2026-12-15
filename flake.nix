@@ -10,9 +10,13 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, ... }@inputs: {
-    nixosConfigurations.pc-fisso-matteo = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs; };
+  outputs = { nixpkgs, home-manager, ... }@inputs:
+  let
+    # Impostazioni condivise (utente, colori, font...): vedi impostazioni.nix
+    imp = import ./impostazioni.nix;
+  in {
+    nixosConfigurations.${imp.hostname} = nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit inputs imp; };
       modules = [
         ./hosts/pc-fisso-matteo
 
@@ -21,8 +25,8 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.backupFileExtension = "backup";
-          home-manager.extraSpecialArgs = { inherit inputs; };
-          home-manager.users.matteo = import ./home;
+          home-manager.extraSpecialArgs = { inherit inputs imp; };
+          home-manager.users.${imp.utente} = import ./home;
         }
       ];
     };

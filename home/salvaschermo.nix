@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, imp, ... }:
 
 # Senza usare il PC:
 #    5 min → salvaschermo: pioggia di Matrix a caratteri su tutti e due i
@@ -14,7 +14,7 @@ let
       # Un terminale a tutto schermo per ogni monitor, con cmatrix dentro
       # (-b caratteri in grassetto, -u velocità, -C colore)
       for monitor in $(hyprctl monitors -j | jq -r '.[].name'); do
-        hyprctl dispatch "hl.dsp.exec_cmd(\"kitty --class salvaschermo -o confirm_os_window_close=0 -e cmatrix -b -u 5 -C green\", { monitor = \"$monitor\", fullscreen = true })"
+        hyprctl dispatch "hl.dsp.exec_cmd(\"kitty --class salvaschermo -o confirm_os_window_close=0 -e cmatrix -b -u 5 -C ${imp.colori.salvaschermo}\", { monitor = \"$monitor\", fullscreen = true })"
       done
     '';
   };

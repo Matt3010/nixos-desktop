@@ -1,16 +1,19 @@
-/* Barra in stile terminale: un'unica striscia, font monospace */
+/* Barra in stile terminale: un'unica striscia, font monospace.
+   I colori (@sfondo, @accento, ...) vengono da colori.nix; font e
+   arrotondamento da impostazioni.nix, inseriti da waybar.nix al posto
+   dei segnaposto tra chiocciole. */
 * {
-  font-family: "JetBrainsMono Nerd Font";
+  font-family: "@FONT@";
   font-size: 13px;
   border: none;
-  border-radius: 6px; /* stesso arrotondamento delle finestre */
+  border-radius: @ARROTONDAMENTO@px;
   min-height: 0;
 }
 
 window#waybar {
-  background: #1e1e2e;
-  border: 1px solid #45475a;
-  color: #cdd6f4;
+  background: @sfondo;
+  border: 1px solid @bordo;
+  color: @testo;
 }
 
 .modules-left,
@@ -19,22 +22,22 @@ window#waybar {
 }
 
 #custom-launcher {
-  color: #89b4fa;
+  color: @accento;
   font-size: 16px;
   padding: 0 12px 0 8px;
 }
 
 /* workspace attivo "acceso", come una selezione nel terminale */
 #workspaces button {
-  color: #6c7086;
+  color: @spento;
   background: transparent;
   padding: 0 7px;
 }
 #workspaces button.active {
-  color: #1e1e2e;
-  background: #89b4fa;
+  color: @sfondo;
+  background: @accento;
 }
-#workspaces button:hover { background: #313244; }
+#workspaces button:hover { background: @superficie; }
 
 #custom-ridotte,
 #custom-notturna,
@@ -46,30 +49,30 @@ window#waybar {
 #custom-ridotte:hover,
 #custom-notturna:hover,
 #pulseaudio:hover,
-#custom-power:hover { background: #313244; }
+#custom-power:hover { background: @superficie; }
 
 #custom-power {
-  color: #f38ba8;
+  color: @rosso;
   padding: 0 10px;
 }
 
 /* statistiche (home/barra/statistiche.nix) */
-#custom-separatore { color: #45475a; padding: 0 6px; }
+#custom-separatore { color: @bordo; padding: 0 6px; }
 #cpu, #memory, #temperature, #custom-temp-gpu, #disk {
-  color: #a6adc8;
+  color: @testo_tenue;
   padding: 0 8px;
 }
-#cpu:hover, #memory:hover, #temperature:hover, #custom-temp-gpu:hover, #disk:hover { background: #313244; }
-#cpu.warning, #memory.warning, #custom-temp-gpu.warning, #disk.warning { color: #f9e2af; }
-#cpu.critical, #memory.critical, #temperature.critical, #custom-temp-gpu.critical, #disk.critical { color: #f38ba8; }
+#cpu:hover, #memory:hover, #temperature:hover, #custom-temp-gpu:hover, #disk:hover { background: @superficie; }
+#cpu.warning, #memory.warning, #custom-temp-gpu.warning, #disk.warning { color: @giallo; }
+#cpu.critical, #memory.critical, #temperature.critical, #custom-temp-gpu.critical, #disk.critical { color: @rosso; }
 
-/* dock (home/barra/dock.nix): grigio chiusa, chiaro aperta, azzurro attiva */
-.dock { padding: 0 9px; font-size: 16px; color: #6c7086; }
-.dock.aperta { color: #cdd6f4; }
-.dock.attiva { color: #89b4fa; }
-.dock:hover { background: #313244; }
+/* dock (home/barra/dock.nix): spenta chiusa, tenue aperta, accento attiva */
+.dock { padding: 0 9px; font-size: 16px; color: @spento; }
+.dock.aperta { color: @testo_tenue; }
+.dock.attiva { color: @accento; }
+.dock:hover { background: @superficie; }
 
 tooltip {
-  background: #1e1e2e;
-  border: 1px solid #45475a;
+  background: @sfondo;
+  border: 1px solid @bordo;
 }

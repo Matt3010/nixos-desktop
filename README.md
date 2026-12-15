@@ -17,7 +17,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Salvaschermo | Pioggia di Matrix a caratteri dopo 5 minuti, blocco dopo 10, monitor spenti dopo 15 |
 | Blocco schermo | hyprlock con orologio |
 | Sfondo | Scelto con il mouse da Waypaper, tra le immagini in ~/Immagini/Sfondi |
-| Tema | Stile terminale: Catppuccin Mocha, angoli arrotondati di 6 px ovunque, font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
+| Tema | Stile terminale: palette Monocromo (o Catppuccin), angoli di 6 px e font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
 | Avvio | GRUB con NixOS e Windows |
 | Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio; priorità automatica ai programmi (ananicy-cpp) |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
@@ -32,9 +32,14 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 
 ## Struttura
 
-Un file per componente: per cambiare qualcosa apri il file con il suo nome.
+Un file per componente: per cambiare qualcosa apri il file con il suo nome. I valori usati in più punti stanno in due file soli:
+
+- **`impostazioni.nix`**: utente, email, tastiera, font, arrotondamento degli angoli, bordi e spazi, altezza della barra, luce notturna, palette in uso.
+- **`colori.nix`**: le palette (Monocromo, Catppuccin). Per cambiare colori a tutto il desktop basta cambiare `palette = "..."` in `impostazioni.nix`.
 
 ```
+impostazioni.nix                valori condivisi da tutto il desktop
+colori.nix                      palette di colori
 flake.nix                       ingressi (nixpkgs, Home Manager) e host
 hosts/pc-fisso-matteo/          avvio dual boot, rete, lingua, utente
 modules/                        sistema
@@ -88,7 +93,7 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
    cp /etc/nixos/hardware-configuration.nix hosts/pc-fisso-matteo/
    git add hosts/pc-fisso-matteo/hardware-configuration.nix
    ```
-4. Se il valore annotato al passo 1 non è `26.11`, sostituiscilo in `hosts/pc-fisso-matteo/default.nix` e `home/default.nix`.
+4. Se il valore annotato al passo 1 non è `26.11`, sostituiscilo in `impostazioni.nix` (`stateVersion`).
 5. Applica:
    ```
    sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo
@@ -108,7 +113,7 @@ Prerequisito: NixOS installato accanto a Windows (UEFI), con utente `matteo`.
 - **Node**: apri il terminale e lancia `nvm install --lts` e poi `nvm alias default lts/*`.
 - **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva.
 - **Dock**: le app si aggiungono o tolgono nella lista in `home/barra/dock.nix`.
-- **Tema**: tema, icone, cursore e font si cambiano in `home/tema.nix`.
+- **Colori, font, angoli**: in `impostazioni.nix` e `colori.nix`; tema delle app, icone e cursore in `home/tema.nix`.
 - **Sfondo**: apri Waypaper e scegli un'immagine; nuovi sfondi vanno in `~/Immagini/Sfondi`.
 
 ## App installate a mano

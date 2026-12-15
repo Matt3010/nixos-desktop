@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, imp, ... }:
 
 # Sfondo del desktop, scelto con il mouse da Waypaper:
 # apri "Waypaper" (SUPER + Spazio → "waypaper"), vedi le anteprime delle
@@ -6,7 +6,8 @@
 # resta salvata e viene rimessa a ogni accesso.
 # Per aggiungere sfondi basta copiarli in ~/Immagini/Sfondi.
 let
-  predefinito = pkgs.nixos-artwork.wallpapers.catppuccin-mocha.src;
+  # sfondo di partenza: dipende dalla palette (colori.nix)
+  predefinito = pkgs.nixos-artwork.wallpapers.${imp.colori.sfondoPredefinito}.src;
 in
 {
   home.packages = with pkgs; [
@@ -18,14 +19,13 @@ in
   # impostazioni iniziali di Waypaper (poi le gestisce lui)
   home.activation.sfondi = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p "$HOME/Immagini/Sfondi" "$HOME/.config/waypaper"
-    if [ ! -f "$HOME/Immagini/Sfondi/nixos-catppuccin.png" ]; then
-      cp --no-preserve=mode ${predefinito} "$HOME/Immagini/Sfondi/nixos-catppuccin.png"
-    fi
+    # sfondo di partenza (si aggiorna se cambi palette)
+    cp --no-preserve=mode ${predefinito} "$HOME/Immagini/Sfondi/nixos.png"
     if [ ! -f "$HOME/.config/waypaper/config.ini" ]; then
       cat > "$HOME/.config/waypaper/config.ini" <<FINE
     [Settings]
     folder = ~/Immagini/Sfondi
-    wallpaper = ~/Immagini/Sfondi/nixos-catppuccin.png
+    wallpaper = ~/Immagini/Sfondi/nixos.png
     backend = swaybg
     monitors = All
     fill = fill

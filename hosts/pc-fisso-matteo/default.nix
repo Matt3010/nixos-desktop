@@ -1,4 +1,4 @@
-{ ... }:
+{ imp, ... }:
 
 {
   imports = [
@@ -21,20 +21,20 @@
   time.hardwareClockInLocalTime = true;
 
   # --- Rete ---
-  networking.hostName = "pc-fisso-matteo";
+  networking.hostName = imp.hostname;
   networking.networkmanager.enable = true;
   # Non aspettare la rete prima del login: col cavo si collega subito dopo
   systemd.services.NetworkManager-wait-online.enable = false;
 
   # --- Lingua e fuso orario ---
-  time.timeZone = "Europe/Rome";
-  i18n.defaultLocale = "it_IT.UTF-8";
-  console.keyMap = "us";
+  time.timeZone = imp.fusoOrario;
+  i18n.defaultLocale = imp.lingua;
+  console.keyMap = imp.tastiera;
 
   # --- Utente ---
-  users.users.matteo = {
+  users.users.${imp.utente} = {
     isNormalUser = true;
-    description = "Matteo";
+    description = imp.nomeCompleto;
     extraGroups = [ "wheel" "networkmanager" "video" "docker" ];
   };
 
@@ -52,6 +52,6 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  # NON cambiarlo: lascia il valore che NixOS ha scritto in /etc/nixos/configuration.nix
-  system.stateVersion = "26.11";
+  # Si imposta in impostazioni.nix
+  system.stateVersion = imp.stateVersion;
 }

@@ -1,4 +1,4 @@
-{ ... }:
+{ imp, ... }:
 
 # Configurazione utente: ogni file è un componente del desktop
 {
@@ -20,6 +20,6 @@
     ./blocco.nix
   ];
 
-  # Stesso valore di system.stateVersion
-  home.stateVersion = "26.11";
+  # Si imposta in impostazioni.nix
+  home.stateVersion = imp.stateVersion;
 }

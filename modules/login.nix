@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, imp, ... }:
 
 # Login grafico (ReGreet): sfondo, scelta utente e password, ricorda l'ultima sessione
 {
@@ -22,16 +22,16 @@
     };
     font = {
       package = pkgs.nerd-fonts.jetbrains-mono;
-      name = "JetBrainsMono Nerd Font";
+      name = imp.font.mono;
       size = 13;
     };
     # Stesso arrotondamento del resto del desktop
     extraCss = ''
-      * { border-radius: 6px; }
+      * { border-radius: ${toString imp.aspetto.arrotondamento}px; }
     '';
     settings = {
       background = {
-        path = "${pkgs.nixos-artwork.wallpapers.catppuccin-mocha.src}";
+        path = "${pkgs.nixos-artwork.wallpapers.${imp.colori.sfondoPredefinito}.src}";
         fit = "Cover";
       };
       GTK.application_prefer_dark_theme = true;

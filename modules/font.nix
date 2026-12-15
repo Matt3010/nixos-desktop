@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, imp, ... }:
 
 {
   fonts.packages = with pkgs; [
@@ -13,9 +13,9 @@
   # (Il monospace dell'interfaccia è in home/tema.nix; i siti che hanno
   # un font proprio continuano a usare quello.)
   fonts.fontconfig.defaultFonts = {
-    sansSerif = [ "Inter" "Noto Sans" ];
+    sansSerif = [ imp.font.testo "Noto Sans" ];
     serif = [ "Noto Serif" ];
-    monospace = [ "JetBrainsMono Nerd Font" ];
+    monospace = [ imp.font.mono ];
     emoji = [ "Noto Color Emoji" ];
   };
 }

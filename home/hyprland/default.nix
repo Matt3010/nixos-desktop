@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{ pkgs, imp, ... }:
+
+let
+  c = imp.colori;
+  a = imp.aspetto;
+in
 
 {
   wayland.windowManager.hyprland = {
@@ -16,6 +21,29 @@
     # Un file Lua per sezione, caricati in ordine di numero
     # (finiscono in ~/.config/hypr/ accanto a hyprland.lua)
     extraLuaFiles = {
+      # Valori da impostazioni.nix e colori.nix, usati dagli altri file
+      # come imp.colori.accento, imp.aspetto.bordo, ecc.
+      "00-impostazioni" = ''
+        imp = {
+          tastiera = "${imp.tastiera}",
+          font = "${imp.font.mono}",
+          aspetto = {
+            arrotondamento = ${toString a.arrotondamento},
+            bordo = ${toString a.bordo},
+            spazioTraFinestre = ${toString a.spazioTraFinestre},
+            spazioDalBordo = ${toString a.spazioDalBordo},
+          },
+          colori = {
+            sfondoScuro = "rgb(${c.sfondoScuro})",
+            bordo = "rgb(${c.bordo})",
+            accento = "rgb(${c.accento})",
+            pulsanteChiudi = "rgb(${c.pulsanteChiudi})",
+            pulsanteIngrandisci = "rgb(${c.pulsanteIngrandisci})",
+            pulsanteRiduci = "rgb(${c.pulsanteRiduci})",
+            sfondo = "rgb(${c.sfondo})",
+          },
+        }
+      '';
       "10-monitor" = ./10-monitor.lua;
       "20-nvidia" = ./20-nvidia.lua;
       "30-avvio" = ./30-avvio.lua;

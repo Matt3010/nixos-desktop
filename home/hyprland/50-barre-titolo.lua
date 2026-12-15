@@ -7,8 +7,8 @@ hl.config({
   plugin = {
     hyprbars = {
       bar_height = 24,
-      bar_color = "rgb(181825)",
-      bar_text_font = "JetBrainsMono Nerd Font",
+      bar_color = imp.colori.sfondoScuro,
+      bar_text_font = imp.font,
       bar_text_size = 10,
       bar_text_align = "left",
       bar_padding = 10,
@@ -21,14 +21,14 @@ hl.config({
 })
 
 hl.plugin.hyprbars.add_button({
-  bg_color = "rgb(f38ba8)", fg_color = "rgb(1e1e2e)", size = 13, icon = "",
+  bg_color = imp.colori.pulsanteChiudi, fg_color = imp.colori.sfondo, size = 13, icon = "",
   action = "hyprctl dispatch 'hl.dsp.window.close()'",
 })
 hl.plugin.hyprbars.add_button({
-  bg_color = "rgb(a6e3a1)", fg_color = "rgb(1e1e2e)", size = 13, icon = "",
+  bg_color = imp.colori.pulsanteIngrandisci, fg_color = imp.colori.sfondo, size = 13, icon = "",
   action = "hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = \"maximized\" })'",
 })
 hl.plugin.hyprbars.add_button({
-  bg_color = "rgb(f9e2af)", fg_color = "rgb(1e1e2e)", size = 13, icon = "",
+  bg_color = imp.colori.pulsanteRiduci, fg_color = imp.colori.sfondo, size = 13, icon = "",
   action = "hyprctl dispatch 'hl.dsp.window.move({ workspace = \"special:ridotte\", follow = false })'",
 })

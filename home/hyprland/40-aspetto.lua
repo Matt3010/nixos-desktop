@@ -4,18 +4,19 @@
 ---------------------------------------------------------------
 hl.config({
   general = {
-    gaps_in = 4,
-    gaps_out = 8,
-    border_size = 1,
+    -- valori in impostazioni.nix / colori.nix
+    gaps_in = imp.aspetto.spazioTraFinestre,
+    gaps_out = imp.aspetto.spazioDalBordo,
+    border_size = imp.aspetto.bordo,
     col = {
-      active_border = "rgb(89b4fa)",
-      inactive_border = "rgb(45475a)",
+      active_border = imp.colori.accento,
+      inactive_border = imp.colori.bordo,
     },
     resize_on_border = true, -- ridimensiona trascinando il bordo
     layout = "dwindle",
   },
   decoration = {
-    rounding = 6, -- angoli delle finestre leggermente arrotondati
+    rounding = imp.aspetto.arrotondamento,
     shadow = { enabled = false },
     blur = { enabled = false },
   },

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, imp, ... }:
 
 {
   # Tema scuro per tutte le app, icone Papirus, cursore Bibata, font monospace
@@ -15,8 +15,8 @@
     # Font monospace anche nelle app, per lo stile da terminale
     font = {
       package = pkgs.nerd-fonts.jetbrains-mono;
-      name = "JetBrainsMono Nerd Font";
-      size = 10;
+      name = imp.font.mono;
+      size = imp.font.dimensione;
     };
   };
 

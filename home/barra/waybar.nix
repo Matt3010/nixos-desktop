@@ -1,4 +1,20 @@
-{ ... }:
+{ imp, lib, ... }:
+
+let
+  c = imp.colori;
+  # colori di colori.nix come variabili CSS (@sfondo, @accento, ...)
+  variabili = lib.concatStrings (lib.mapAttrsToList (n: v: "@define-color ${n} #${v};\n") {
+    sfondo = c.sfondo;
+    superficie = c.superficie;
+    bordo = c.bordo;
+    testo = c.testo;
+    testo_tenue = c.testoTenue;
+    spento = c.spento;
+    accento = c.accento;
+    rosso = c.rosso;
+    giallo = c.giallo;
+  });
+in
 
 {
   # Barra unica in alto: app, workspace e statistiche (statistiche.nix) a
@@ -10,10 +26,10 @@
     settings.mainBar = {
       layer = "top";
       position = "top";
-      height = 30;
-      margin-top = 8;
-      margin-left = 8;
-      margin-right = 8;
+      height = imp.aspetto.altezzaBarra;
+      margin-top = imp.aspetto.spazioDalBordo;
+      margin-left = imp.aspetto.spazioDalBordo;
+      margin-right = imp.aspetto.spazioDalBordo;
       spacing = 0;
 
       modules-left = [
@@ -77,6 +93,9 @@
       };
     };
 
-    style = ./stile.css;
+    style = variabili + builtins.replaceStrings
+      [ "@FONT@" "@ARROTONDAMENTO@" ]
+      [ imp.font.mono (toString imp.aspetto.arrotondamento) ]
+      (builtins.readFile ./stile.css);
   };
 }

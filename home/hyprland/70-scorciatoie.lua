@@ -3,7 +3,7 @@
 ---------------------------------------------------------------
 hl.config({
   input = {
-    kb_layout = "us",
+    kb_layout = imp.tastiera, -- impostazioni.nix
     follow_mouse = 1,
   },
 })
