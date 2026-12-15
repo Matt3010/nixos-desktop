@@ -4,10 +4,8 @@ let
   c = imp.colori;
 in
 
-# Schermata di blocco: l'ultimo fotogramma dello sfondo a puntini (fermo:
-# il blocco copre tutto, anche lo sfondo animato), orologio grande, password.
-# Prima di bloccare lo sfondo copre le finestre (lock_cmd in
-# salvaschermo.nix), così nella foto non si leggono.
+# Schermata di blocco: lo schermo di prima molto sfocato (non si legge
+# niente), orologio grande, password.
 {
   programs.hyprlock = {
     enable = true;
@@ -15,8 +13,9 @@ in
       general.hide_cursor = true;
 
       background = [{
-        path = "screenshot"; # lo schermo attuale: solo lo sfondo a puntini
-        blur_passes = 0; # puntini nitidi
+        path = "screenshot"; # lo schermo al momento del blocco...
+        blur_passes = 4; # ...sfocato: finestre e testi non si leggono
+        blur_size = 10;
         brightness = 0.6;
       }];
 

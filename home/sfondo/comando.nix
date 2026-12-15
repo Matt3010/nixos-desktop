@@ -106,7 +106,7 @@ pkgs.writeShellApplication {
     # un comando alla volta: due "sfondo" insieme lascerebbero glpaper doppi
     mkdir -p "$run"
     exec 9>"$run/blocco"
-    flock 9
+    flock -w 5 9 || { echo "sfondo: un altro comando è bloccato" >&2; exit 1; }
 
     if numero "$azione" >/dev/null; then
       mkdir -p "$stato"; echo "$azione" > "$stato/tema"; tema="$azione"; azione=avvia

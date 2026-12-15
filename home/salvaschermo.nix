@@ -17,9 +17,11 @@
     enable = true;
     settings = {
       general = {
-        # prima del blocco lo sfondo a puntini copre le finestre: la
-        # schermata di blocco (una foto dello schermo) non le mostra
-        lock_cmd = "pidof hyprlock || { sfondo riposo; sleep 1; sfondo pausa; hyprlock; sfondo sveglia; sfondo riprendi; }";
+        # il blocco parte subito; lo sfondo intanto si ferma (dietro il
+        # blocco non si vede) e riparte allo sblocco
+        lock_cmd = "pidof hyprlock || { sfondo pausa & hyprlock; sfondo riprendi; }";
+        # prima della sospensione aspetta che lo schermo sia bloccato
+        inhibit_sleep = 3;
         before_sleep_cmd = "loginctl lock-session";
         # "sfondo" riparte: dopo giorni di fila l'animazione andrebbe a scatti
         after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'; sfondo";
