@@ -1,9 +1,9 @@
-/* Barra in stile terminale: un'unica striscia squadrata, font monospace */
+/* Barra in stile terminale: un'unica striscia, font monospace */
 * {
   font-family: "JetBrainsMono Nerd Font";
   font-size: 13px;
   border: none;
-  border-radius: 0;
+  border-radius: 6px; /* stesso arrotondamento delle finestre */
   min-height: 0;
 }
 

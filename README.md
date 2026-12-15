@@ -17,7 +17,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Salvaschermo | Pioggia di Matrix a caratteri dopo 5 minuti, blocco dopo 10, monitor spenti dopo 15 |
 | Blocco schermo | hyprlock con orologio |
 | Sfondo | Scelto con il mouse da Waypaper, tra le immagini in ~/Immagini/Sfondi |
-| Tema | Stile terminale: Catppuccin Mocha, angoli squadrati, font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
+| Tema | Stile terminale: Catppuccin Mocha, angoli arrotondati di 6 px ovunque, font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
 | Avvio | GRUB con NixOS e Windows |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
 | Sviluppo | VS Code, Sublime Merge, Bruno, Node con nvm e npm, Docker |

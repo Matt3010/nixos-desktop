@@ -40,7 +40,7 @@
         position = "0, -60";
         halign = "center";
         valign = "center";
-        rounding = 0;
+        rounding = 6;
         outline_thickness = 1;
         outer_color = "rgba(137, 180, 250, 1.0)";
         inner_color = "rgba(30, 30, 46, 0.8)";

@@ -25,9 +25,9 @@
       name = "JetBrainsMono Nerd Font";
       size = 13;
     };
-    # Angoli squadrati come il resto del desktop
+    # Stesso arrotondamento del resto del desktop
     extraCss = ''
-      * { border-radius: 0; }
+      * { border-radius: 6px; }
     '';
     settings = {
       background = {

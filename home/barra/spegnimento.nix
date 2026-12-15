@@ -10,7 +10,7 @@
       { label = "reboot"; action = "systemctl reboot"; text = "Riavvia"; keybind = "r"; }
       { label = "shutdown"; action = "systemctl poweroff"; text = "Spegni"; keybind = "s"; }
     ];
-    # Pulsanti di solo testo, squadrati e monospace
+    # Pulsanti di solo testo, monospace
     style = ''
       * {
         font-family: "JetBrainsMono Nerd Font";
@@ -21,7 +21,7 @@
       button {
         margin: 12px;
         border: 1px solid #45475a;
-        border-radius: 0;
+        border-radius: 6px;
         background-color: #1e1e2e;
         color: #cdd6f4;
         font-size: 22px;

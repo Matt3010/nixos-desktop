@@ -19,7 +19,7 @@
     copy-command = "wl-copy"
     output-filename = "~/Immagini/Screenshot/%Y-%m-%d_%H-%M-%S.png"
     early-exit = ["all"]
-    corner-roundness = 0
+    corner-roundness = 6
     actions-on-enter = ["save-to-clipboard"]
     actions-on-escape = ["exit"]
   '';
