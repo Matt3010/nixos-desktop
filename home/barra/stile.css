@@ -56,7 +56,7 @@ window#waybar {
 /* dock (home/barra/dock.nix): grigio chiusa, chiaro aperta, azzurro attiva */
 .dock { padding: 0 9px; font-size: 16px; color: #6c7086; }
 .dock.aperta { color: #cdd6f4; }
-.dock.attiva { color: #89b4fa; box-shadow: inset 0 -2px #89b4fa; }
+.dock.attiva { color: #89b4fa; }
 .dock:hover { background: #313244; }
 
 tooltip {
