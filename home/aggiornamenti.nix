@@ -20,70 +20,106 @@ let
     runtimeInputs = with pkgs; [ git nvd coreutils gnused gnugrep ];
     text = ''
       cd "${cartella}"
-      fine() { echo; echo "$1"; echo "Premi Invio per chiudere"; read -r _; exit 0; }
-      chiedi() { local r; read -rp "$1 [s/N] " r; [ "$r" = s ] || [ "$r" = S ]; }
+      # niente domande di git (es. nome utente per GitHub) né pager
+      export GIT_TERMINAL_PROMPT=0 GIT_PAGER=cat
+      fine() { echo; echo "$1"; echo "Premi Invio per chiudere"; read -r _ || true; exit 0; }
+      chiedi() { local r=""; read -rp "$1 [s/N] " r || true; [ "$r" = s ] || [ "$r" = S ]; }
       giallo() { printf '\e[33m%s\e[0m\n' "$1"; }
+      # testo che arriva da GitHub, senza caratteri di controllo (che
+      # potrebbero nascondere righe o falsare i colori)
+      pulito() { tr -d '\000-\010\013-\037\177'; }
       segna() { mkdir -p "$(dirname "${ultimo}")"; date +%s > "${ultimo}"; }
+      # salva su GitHub solo flake.lock (gli altri file restano come sono)
+      salva() {
+        if ! git diff --quiet -- flake.lock; then
+          git commit -qm "Aggiornamento pacchetti $(date +%F)" -- flake.lock
+        fi
+        git push -q 2>/dev/null \
+          || giallo "Non sono riuscito a salvare su GitHub (manca la chiave SSH?): riproverà al prossimo aggiornamento."
+      }
+
+      # Se la finestra si chiude o qualcosa va storto prima della fine,
+      # flake.lock torna com'era (a meno che il sistema nuovo sia già
+      # installato) e i file temporanei si cancellano.
+      tmp=$(mktemp -d)
+      riuscito=0 salvato=0 nuovoSistema=""
+      pulizia() {
+        if [ "$riuscito" = 0 ] && [ "$salvato" = 1 ] \
+          && [ "$(readlink -f /run/current-system)" != "$nuovoSistema" ]; then
+          cp "$tmp/flake.lock" flake.lock
+        fi
+        rm -rf "$tmp"
+      }
+      trap pulizia EXIT
+      trap 'exit 1' HUP INT TERM
 
       # --- 1. modifiche alla configurazione arrivate su GitHub
       echo "Controllo GitHub..."
       git fetch -q origin || fine "Non riesco a raggiungere GitHub (rete?): non ho cambiato niente."
+      # da qui si usa solo questa versione, anche se su GitHub ne arriva un'altra
+      remoto=$(git rev-parse '@{u}')
       if [ -n "$(git status --porcelain)" ]; then
         giallo "Hai modifiche non salvate nella cartella: verranno applicate anche quelle."
         git status --short
         echo
       fi
-      if [ -n "$(git log --oneline 'HEAD..@{u}')" ]; then
+      if [ -n "$(git log --oneline "HEAD..$remoto")" ]; then
         echo "Modifiche nuove su GitHub:"
-        git log --format='  %h  %s  (%an, %ar)' 'HEAD..@{u}'
+        git log --format='  %h  %s  (%ar)' "HEAD..$remoto" | pulito
         echo
         echo "File cambiati:"
-        git diff --stat=72 'HEAD...@{u}' | sed 's/^/ /'
-        if git diff --name-only 'HEAD...@{u}' | grep -qv '^flake\.lock$'; then
-          echo
-          giallo "⚠ Ci sono modifiche alla configurazione, non solo ai pacchetti."
-          giallo "  Se non le hai fatte tu, rispondi n e controlla su GitHub."
+        git diff --stat=72 "HEAD...$remoto" | pulito | sed 's/^/ /'
+        echo
+        if git diff --name-only "HEAD...$remoto" | grep -qv '^flake\.lock$'; then
+          giallo "⚠ Cambia la configurazione, non solo le versioni dei pacchetti."
+        else
+          giallo "⚠ Cambiano solo le versioni dei pacchetti (flake.lock)."
         fi
+        giallo "  Se non hai fatto tu queste modifiche, rispondi n e controlla su GitHub."
         echo
         chiedi "Applicare queste modifiche?" || fine "Non ho cambiato niente."
-        git pull -q --rebase --autostash \
+        git rebase -q --autostash "$remoto" \
           || { git rebase --abort 2>/dev/null || true; fine "Le modifiche di GitHub vanno in conflitto con le tue: non ho cambiato niente."; }
       fi
 
       # --- 2. versioni nuove dei pacchetti e sistema nuovo (non installato)
-      tmp=$(mktemp -d)
       cp flake.lock "$tmp/flake.lock"
-      annulla() { cp "$tmp/flake.lock" flake.lock; fine "$1"; }
+      salvato=1
+      prepara() { (cd "$tmp" && nixos-rebuild build --flake "${cartella}#${imp.hostname}"); }
       echo "Scarico le versioni nuove dei pacchetti..."
-      nix flake update || annulla "Non riesco a scaricare le versioni nuove: il sistema non è cambiato."
+      nix flake update || fine "Non riesco a scaricare le versioni nuove: il sistema non è cambiato."
       echo "Preparo il sistema nuovo (la prima volta può volerci un po')..."
-      (cd "$tmp" && nixos-rebuild build --flake "${cartella}#${imp.hostname}") \
-        || annulla "Il sistema nuovo non si prepara (errore qui sopra): il sistema non è cambiato. Riprova tra qualche giorno."
-
-      if [ "$(readlink -f "$tmp/result")" = "$(readlink -f /run/current-system)" ]; then
-        if ! git diff --quiet -- flake.lock; then
-          git add flake.lock
-          git commit -qm "Aggiornamento pacchetti $(date +%F)"
-        fi
-        git push -q 2>/dev/null || true
-        segna
+      if ! prepara; then
+        # se si è rotto solo nixpkgs-unstable (da cui arriva Claude Code),
+        # il resto si aggiorna lo stesso
+        echo
+        giallo "Riprovo aggiornando tutto tranne Claude Code..."
+        cp "$tmp/flake.lock" flake.lock
+        nix flake update nixpkgs home-manager || fine "Non riesco a scaricare le versioni nuove: il sistema non è cambiato."
+        prepara || fine "Il sistema nuovo non si prepara (errore qui sopra): il sistema non è cambiato. Riprova tra qualche giorno."
+      fi
+      nuovoSistema=$(readlink -f "$tmp/result")
+      if [ "$nuovoSistema" = "$(readlink -f /run/current-system)" ]; then
+        riuscito=1; salva; segna
         fine "Il sistema è già aggiornato."
       fi
       echo
-      nvd diff /run/current-system "$tmp/result"
+      nvd diff /run/current-system "$nuovoSistema"
       echo
-      chiedi "Installare?" || annulla "Non ho installato niente."
+      chiedi "Installare?" || fine "Non ho installato niente."
 
-      # --- 3. installa e salva
+      # --- 3. installa esattamente il sistema mostrato, e salva
       echo "Installo (serve la password)..."
-      sudo nixos-rebuild switch --flake "${cartella}#${imp.hostname}" \
-        || annulla "Installazione non riuscita (errore qui sopra): il sistema in uso è quello di prima."
-      segna
-      if ! git diff --quiet -- flake.lock; then
-        git add flake.lock
-        git commit -qm "Aggiornamento pacchetti $(date +%F)"
+      if ! sudo nixos-rebuild switch --store-path "$nuovoSistema"; then
+        if [ "$(readlink -f /run/current-system)" = "$nuovoSistema" ]; then
+          riuscito=1; salva; segna
+          fine "Installato, ma qualche servizio non è ripartito (errore qui sopra). Se qualcosa non va, riavvia il PC."
+        fi
+        fine "Installazione non riuscita (errore qui sopra): il sistema in uso è quello di prima."
       fi
-      git push -q || giallo "Non sono riuscito a salvare su GitHub: riproverà al prossimo aggiornamento."
+      riuscito=1
+      segna
+      salva
 
       # kernel o driver nuovi: valgono solo dopo il riavvio
       for f in kernel kernel-modules; do
