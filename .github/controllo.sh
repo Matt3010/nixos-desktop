@@ -77,7 +77,7 @@ echo "== Script"
 utente=$(nix eval --raw --impure --expr '(import ./impostazioni.nix).utente')
 nix build --no-link --impure --expr "
   let hm = (builtins.getFlake \"git+file://$(pwd)\").nixosConfigurations.$host.config.home-manager.users.$utente;
-      l = builtins.filter (p: builtins.elem (p.name or \"\") [ \"aggiorna-sistema\" \"promemoria-aggiornamenti\" \"dock\" \"temp-gpu\" ]) hm.home.packages;
-  in assert builtins.length l == 4; l"
-echo "aggiorna-sistema, promemoria-aggiornamenti, dock, temp-gpu"
+      l = builtins.filter (p: builtins.elem (p.name or \"\") [ \"aggiorna-sistema\" \"promemoria-aggiornamenti\" \"dock\" \"temp-gpu\" \"luminosita\" ]) hm.home.packages;
+  in assert builtins.length l == 5; l"
+echo "aggiorna-sistema, promemoria-aggiornamenti, dock, temp-gpu, luminosita"
 echo "tutto a posto"

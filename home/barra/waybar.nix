@@ -29,7 +29,7 @@ in
         "custom/separatore" "cpu" "memory" "temperature" "custom/temp-gpu" "disk"
       ];
       # modules-center: il dock, in dock.nix
-      modules-right = [ "tray" "custom/notturna" "pulseaudio" "clock" "custom/power" ];
+      modules-right = [ "tray" "custom/luminosita" "custom/notturna" "pulseaudio" "clock" "custom/power" ];
 
       "custom/launcher" = {
         format = "";

@@ -14,6 +14,8 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Login | ReGreet dentro un piccolo Hyprland, con lo sfondo animato a puntini |
 | Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
 | Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
+| Luminosità | Rotella del mouse sull'icona 󰃠 nella barra: tutti e due i monitor (ddcutil) |
+| LED RGB | Sempre spenti (OpenRGB, all'avvio e dopo la sospensione) |
 | Salvaschermo | Dopo 5 minuti barra e finestre spariscono e resta lo sfondo animato; blocco dopo 10, monitor spenti dopo 15; niente salvaschermo con un video o un gioco a schermo intero |
 | Blocco schermo | hyprlock con orologio, sopra l'ultimo fotogramma dello sfondo |
 | Sfondo | Animato a puntini, senza immagini (glpaper): 16 temi astratti o "casuale" che passa da uno all'altro; si ferma dove le finestre lo coprono, mentre giochi, a schermo bloccato o spento |

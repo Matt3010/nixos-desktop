@@ -21,5 +21,6 @@
     ./windows.nix
     ./hdd.nix
     ./salute-dischi.nix
+    ./led.nix
   ];
 }

@@ -13,6 +13,7 @@
     ./cartelle.nix
     ./screenshot.nix
     ./luce-notturna.nix
+    ./luminosita.nix
     ./ricerca.nix
     ./tema.nix
     ./sfondo

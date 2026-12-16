@@ -40,6 +40,7 @@ window#waybar {
 #workspaces button:hover { background: @superficie; }
 
 #custom-ridotte,
+#custom-luminosita,
 #custom-notturna,
 #tray,
 #pulseaudio,
@@ -47,6 +48,7 @@ window#waybar {
   padding: 0 10px;
 }
 #custom-ridotte:hover,
+#custom-luminosita:hover,
 #custom-notturna:hover,
 #pulseaudio:hover,
 #custom-power:hover { background: @superficie; }
