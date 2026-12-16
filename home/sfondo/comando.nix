@@ -120,7 +120,13 @@ pkgs.writeShellApplication {
         echo $((RANDOM % ${toString (lib.length temi)})) > "$run/primo"
         shader "$tema" "$stile" 0.0 "$(cat "$run/primo")" > "$run/sfondo.frag"
         for m in $(monitori); do disegna background "$m" "$run/sfondo.frag"; done
-        sleep 0.5; finestre ;;
+        sleep 0.5
+        # schermo bloccato o spento (es. dopo la sospensione): fermo subito
+        if [ -e "$run/fermo" ]; then
+          pkill -STOP -f "glpaper .*$run/sfondo.frag" || true
+        else
+          finestre
+        fi ;;
       riposo)
         pgrep -f "glpaper .*$run/riposo" >/dev/null && exit 0
         for m in $(monitori); do

@@ -175,7 +175,7 @@ Restano installate a ogni rebuild, ma non sono salvate nel repository: dopo una 
 Non è in nixpkgs, si installa con il suo launcher:
 
 1. Scarica `craft-launcher` in formato **AppImage** dalle release di [github.com/storytold](https://github.com/storytold).
-2. Rendilo eseguibile: `chmod +x ~/Downloads/craft-launcher*.AppImage`
+2. Rendilo eseguibile: `chmod +x /mnt/dati/Scaricati/craft-launcher*.AppImage`
 3. Aprilo e installa le app che ti servono: finiscono in `~/Applications`.
 
 I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.

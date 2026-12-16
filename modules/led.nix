@@ -19,7 +19,7 @@
       Type = "simple";
       # qualche secondo per far comparire i dispositivi USB
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 5";
-      ExecStart = "${pkgs.openrgb}/bin/openrgb --noautoconnect --mode static --color 000000";
+      ExecStart = "${pkgs.openrgb}/bin/openrgb --noautoconnect --mode direct --color 000000";
     };
   };
   # dopo la sospensione alcuni LED si riaccendono

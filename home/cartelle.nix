@@ -11,9 +11,17 @@
     mkdir -p "$HOME/Progetti"
   '';
 
+  # cartelle dell'utente (file manager, finestre "Salva"): in italiano
   xdg.userDirs = {
     enable = true;
     download = "${imp.hdd.cartella}/Scaricati";
+    documents = "${config.home.homeDirectory}/Documenti";
+    pictures = "${config.home.homeDirectory}/Immagini";
+    videos = "${config.home.homeDirectory}/Video";
+    music = "${config.home.homeDirectory}/Musica";
+    desktop = null; # Hyprland non ha icone sul desktop
+    templates = null;
+    publicShare = null;
   };
 
   gtk.gtk3.bookmarks = [

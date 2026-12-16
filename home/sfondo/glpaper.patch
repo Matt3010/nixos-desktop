@@ -1,5 +1,5 @@
 diff --git a/src/paper.c b/src/paper.c
-index ae99857..15a3ff4 100644
+index ae99857..92b937c 100644
 --- a/src/paper.c
 +++ b/src/paper.c
 @@ -24,6 +24,8 @@
@@ -97,7 +97,27 @@ index ae99857..15a3ff4 100644
  	wl_list_init(&outputs);
  	struct wl_display* wl = wl_display_connect(NULL);
  
-@@ -249,6 +305,12 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
+@@ -197,7 +253,9 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
+ 	struct node* node;
+ 	wl_list_for_each(node, &outputs, link) {
+ 		struct zxdg_output_v1* xdg_output = zxdg_output_manager_v1_get_xdg_output(output_manager, node->output);
+-		struct zxdg_output_v1_listener xdg_listener = {
++		/* static: libwayland tiene solo il puntatore e il ramo fermo legge
++		   eventi anche dopo questo blocco */
++		static struct zxdg_output_v1_listener xdg_listener = {
+ 			.description = nop,
+ 			.done = nop,
+ 			.logical_position = nop,
+@@ -206,7 +264,7 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
+ 		};
+ 		zxdg_output_v1_add_listener(xdg_output, &xdg_listener, node);
+ 
+-		struct wl_output_listener out_listener = {
++		static struct wl_output_listener out_listener = {
+ 			.done = nop,
+ 			.geometry = nop,
+ 			.mode = get_res,
+@@ -249,6 +307,12 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
  	}
  	struct zwlr_layer_surface_v1* surface = zwlr_layer_shell_v1_get_layer_surface(shell, wl_surface, output->output, layer, "glpaper");
  	zwlr_layer_surface_v1_set_exclusive_zone(surface, -1);
@@ -110,13 +130,13 @@ index ae99857..15a3ff4 100644
  	zwlr_layer_surface_v1_set_size(surface, output->width, output->height);
  	struct zwlr_layer_surface_v1_listener surface_listener = {
  		.closed = nop,
-@@ -410,6 +472,16 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
+@@ -410,6 +474,16 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
  
  	while(true) {
  		frame_start = utils_get_time_millis();
 +		if(fermo()) {
 +			/* fermo: non disegna, resta l'ultimo fotogramma; se Hyprland
-+			   si chiude (logout) esce invece di restare in memoria */
++			   si è chiuso (logout) esce invece di restare in memoria */
 +			tempo_ultimo = frame_start;
 +			if(wl_display_roundtrip(wl) == -1) {
 +				exit(0);

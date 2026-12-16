@@ -10,16 +10,20 @@
 let
   luminosita = pkgs.writeShellApplication {
     name = "luminosita";
-    runtimeInputs = with pkgs; [ ddcutil util-linux coreutils gnugrep gnused ];
+    runtimeInputs = with pkgs; [ ddcutil util-linux coreutils gawk ];
     text = ''
       run="''${XDG_RUNTIME_DIR:-/tmp}"
       # un passo alla volta: gli scatti in più mentre lavora si ignorano
       exec 9>"$run/luminosita.blocco"
       flock -n 9 || exit 0
-      # i monitor si cercano una volta sola (è lento)
+      # i monitor si cercano una volta sola (è lento); solo quelli veri
+      # ("Display N"), non quelli finti o spenti
       elenco="$run/luminosita.monitor"
       if [ ! -s "$elenco" ]; then
-        ddcutil detect --brief 2>/dev/null | sed -n 's|^ *I2C bus: */dev/i2c-\([0-9]*\).*|\1|p' > "$elenco"
+        ddcutil detect --brief 2>/dev/null | awk '
+          /^Display/ { d = 1; next }
+          /^[^ ]/ { d = 0 }
+          d && /I2C bus:/ { sub(/.*\/dev\/i2c-/, ""); print $1 }' > "$elenco"
       fi
       case "''${1:-}" in
         +) segno="+" ;;
@@ -29,7 +33,11 @@ let
       while read -r bus; do
         ddcutil --bus "$bus" --noverify setvcp 10 "$segno" ${toString imp.passoLuminosita} &
       done < "$elenco"
-      wait
+      # se un monitor non ha risposto (spento, scollegato) la prossima
+      # volta si ricercano
+      ok=1
+      for p in $(jobs -p); do wait "$p" || ok=0; done
+      [ "$ok" = 1 ] || rm -f "$elenco"
     '';
   };
 in
