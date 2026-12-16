@@ -9,7 +9,7 @@
 #   3. installa (chiede la password) e salva flake.lock su GitHub
 # Se qualcosa non va il sistema resta com'era. Se cambia il kernel o il
 # driver ti dice di riavviare.
-# Se non aggiorni da 2 settimane compare un promemoria.
+# Se non aggiorni da 2 settimane compare un promemoria (impostazioni.nix).
 let
   cartella = "$HOME/nixos-desktop";
   # quando è stato fatto l'ultimo aggiornamento (per il promemoria)
@@ -142,7 +142,7 @@ let
         mkdir -p "$(dirname "${ultimo}")"; date +%s > "${ultimo}"; exit 0
       fi
       giorni=$(( ($(date +%s) - $(cat "${ultimo}")) / 86400 ))
-      [ "$giorni" -ge 14 ] || exit 0
+      [ "$giorni" -ge ${toString imp.aggiornamenti.promemoria} ] || exit 0
       # il clic sulla notifica esegue l'azione "default" (mako)
       scelta=$(timeout 6h notify-send -a "Aggiornamenti" -t 0 -A default="Aggiorna ora" \
         "È ora di aggiornare" "Ultimo aggiornamento $giorni giorni fa. Clicca per aggiornare." || true)

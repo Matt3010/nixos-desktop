@@ -62,6 +62,6 @@
     };
 
     # Ambienti di sviluppo: nix develop ~/nixos-desktop#<nome> (vedi ambienti.nix)
-    devShells.${system} = import ./ambienti.nix { pkgs = pkgsSviluppo; };
+    devShells.${system} = import ./ambienti.nix { pkgs = pkgsSviluppo; inherit imp; };
   };
 }

@@ -1,6 +1,6 @@
-{ ... }:
+{ imp, ... }:
 
-# Senza usare il PC:
+# Senza usare il PC (minuti in impostazioni.nix, schermo):
 #    5 min → salvaschermo: barra e finestre spariscono, resta solo lo
 #            sfondo che si muove (home/sfondo); torna tutto appena muovi
 #            il mouse o premi un tasto
@@ -28,16 +28,16 @@
       };
       listener = [
         {
-          timeout = 300;
+          timeout = imp.schermo.salvaschermo * 60;
           on-timeout = "sfondo riposo";
           on-resume = "sfondo sveglia";
         }
         {
-          timeout = 600;
+          timeout = imp.schermo.blocco * 60;
           on-timeout = "loginctl lock-session";
         }
         {
-          timeout = 900;
+          timeout = imp.schermo.spegnimento * 60;
           on-timeout = "sfondo pausa; hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
           on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'; pidof hyprlock || sfondo riprendi";
         }

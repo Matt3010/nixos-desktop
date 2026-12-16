@@ -1,7 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, imp, ... }:
 
 # Luminosità dei monitor dalla barra: rotella del mouse sull'icona 󰃠,
-# un passo del 10% su tutti e due i monitor insieme (via DDC/CI, il cavo
+# un passo (10%, impostazioni.nix) su tutti e due i monitor insieme (via DDC/CI, il cavo
 # del monitor: ci mette circa un secondo).
 let
   luminosita = pkgs.writeShellApplication {
@@ -23,7 +23,7 @@ let
         *) echo "uso: luminosita + | -" >&2; exit 1 ;;
       esac
       while read -r bus; do
-        ddcutil --bus "$bus" --noverify setvcp 10 "$segno" 10 &
+        ddcutil --bus "$bus" --noverify setvcp 10 "$segno" ${toString imp.passoLuminosita} &
       done < "$elenco"
       wait
     '';

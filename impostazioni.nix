@@ -29,10 +29,10 @@ rec {
     fps = 30; # fotogrammi al secondo: bastano per un movimento lento
   };
 
-  # HDD da 2 TB: l'etichetta della partizione di NixOS (il resto è A: di
-  # Windows, nascosto)
+  # HDD da 2 TB: la partizione di NixOS (il resto è A: di Windows, nascosto)
   hdd = {
-    dati = "dati"; # ext4, solo NixOS: giochi Steam e Docker → /mnt/dati (modules/hdd.nix)
+    dati = "dati"; # la sua etichetta (ext4, la crei con GParted)
+    cartella = "/mnt/dati"; # dove si apre: giochi Steam, Docker, download, emulatori Android
   };
 
   # --- Lingua e tastiera ---
@@ -64,4 +64,20 @@ rec {
 
   # --- Luce notturna (6500 = neutra, 4500 = calda, 3500 = molto calda) ---
   temperaturaLuceNotturna = 4500;
+
+  # --- Luminosità dei monitor: quanto cambia a ogni scatto della rotella (%) ---
+  passoLuminosita = 10;
+
+  # --- Schermo: minuti senza usare il PC prima di... ---
+  schermo = {
+    salvaschermo = 5; # resta solo lo sfondo che si muove
+    blocco = 10; # schermo bloccato
+    spegnimento = 15; # monitor spenti
+  };
+
+  # --- Aggiornamenti (home/aggiornamenti.nix) ---
+  aggiornamenti = {
+    promemoria = 14; # giorni senza aggiornare prima del promemoria
+    versioni = 5; # versioni del sistema tenute per tornare indietro
+  };
 }

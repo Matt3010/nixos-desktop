@@ -1,4 +1,4 @@
-{ ... }:
+{ imp, ... }:
 
 {
   # Docker (l'utente è già nel gruppo "docker", niente sudo).
@@ -7,7 +7,7 @@
     enable = true;
     # Immagini e volumi sulla parte Linux dell'HDD, non sull'SSD
     daemon.settings = {
-      data-root = "/mnt/dati/docker";
+      data-root = "${imp.hdd.cartella}/docker";
       # Le porte dei container si aprono solo sul PC. Attenzione: scrivere
       # "0.0.0.0:8000:8000" nel docker-compose.yml le aprirebbe a tutti
       # anche col firewall chiuso (Docker lo scavalca): non farlo.
@@ -22,7 +22,7 @@
     };
   };
   # Docker parte solo con l'HDD montato: altrimenti scriverebbe sull'SSD
-  systemd.services.docker.unitConfig.RequiresMountsFor = [ "/mnt/dati" ];
+  systemd.services.docker.unitConfig.RequiresMountsFor = [ imp.hdd.cartella ];
 
   # Nessuna porta aperta verso la rete: i server di sviluppo si aprono solo
   # dal PC (http://localhost:8000). Per provarne uno dal telefono, togli il

@@ -7,7 +7,7 @@
 # Senza .envrc:  nix develop ~/nixos-desktop#node
 #
 # Per aggiungere uno strumento a un ambiente aggiungilo alla sua lista.
-{ pkgs }:
+{ pkgs, imp }:
 
 let
   # SDK Android per le app Android (compileSdk 36, AGP 8.7 → build-tools 34)
@@ -30,7 +30,7 @@ let
     ANDROID_SDK_ROOT = sdk;
     JAVA_HOME = pkgs.jdk17.home;
     # emulatori (6-10 GB l'uno) sull'HDD, non sull'SSD
-    ANDROID_AVD_HOME = "/mnt/dati/Android/avd";
+    ANDROID_AVD_HOME = "${imp.hdd.cartella}/Android/avd";
     # aapt2 scaricato da Gradle non gira su NixOS: usa quello dell'SDK
     GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdk}/build-tools/34.0.0/aapt2";
   };

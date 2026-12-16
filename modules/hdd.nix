@@ -1,14 +1,17 @@
 { imp, ... }:
 
 # Parte ext4 dell'HDD da 2 TB (solo NixOS), montata all'avvio in
-# /mnt/dati: giochi Steam (/mnt/dati/Giochi), Docker (modules/sviluppo.nix),
-# download (/mnt/dati/Scaricati, home/cartelle.nix) ed emulatori Android
-# (/mnt/dati/Android/avd, ambienti.nix): le cose grandi, non sull'SSD.
+# /mnt/dati (impostazioni.nix, hdd.cartella): giochi Steam (Giochi), Docker
+# (docker, modules/sviluppo.nix), download (Scaricati, home/cartelle.nix) ed
+# emulatori Android (Android/avd, ambienti.nix): le cose grandi, non sull'SSD.
 # La parte NTFS è di Windows e resta nascosta (modules/windows.nix).
 # L'etichetta è in impostazioni.nix (hdd).
 # "nofail": se l'HDD manca il PC si avvia lo stesso, senza aspettarlo.
+let
+  hdd = imp.hdd.cartella;
+in
 {
-  fileSystems."/mnt/dati" = {
+  fileSystems.${hdd} = {
     device = "/dev/disk/by-label/${imp.hdd.dati}";
     fsType = "ext4";
     options = [ "nofail" ];
@@ -20,14 +23,14 @@
     description = "Cartelle dell'utente sull'HDD";
     wantedBy = [ "multi-user.target" ];
     unitConfig = {
-      RequiresMountsFor = [ "/mnt/dati" ];
-      ConditionPathIsMountPoint = "/mnt/dati";
+      RequiresMountsFor = [ hdd ];
+      ConditionPathIsMountPoint = hdd;
     };
     serviceConfig.Type = "oneshot";
     script = ''
       for d in Giochi Scaricati Android Android/avd; do
-        mkdir -p "/mnt/dati/$d"
-        chown ${imp.utente}:users "/mnt/dati/$d"
+        mkdir -p "${hdd}/$d"
+        chown ${imp.utente}:users "${hdd}/$d"
       done
     '';
   };

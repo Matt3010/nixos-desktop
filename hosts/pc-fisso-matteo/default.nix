@@ -59,7 +59,7 @@
   # senza rallentare ogni rebuild)
   nix.optimise.automatic = true;
 
-  # Pulizia settimanale: tiene le ultime 5 versioni del sistema (per tornare
+  # Pulizia settimanale: tiene le ultime 5 versioni del sistema (impostazioni.nix; per tornare
   # indietro dal menu di avvio) e cancella il resto che non serve più; poi
   # rifà il menu di avvio, così non mostra versioni cancellate
   nix.gc = {
@@ -67,7 +67,7 @@
     dates = "weekly";
   };
   systemd.services.nix-gc.serviceConfig = {
-    ExecStartPre = "${config.nix.package}/bin/nix-env -p /nix/var/nix/profiles/system --delete-generations +5";
+    ExecStartPre = "${config.nix.package}/bin/nix-env -p /nix/var/nix/profiles/system --delete-generations +${toString imp.aggiornamenti.versioni}";
     ExecStartPost = "/nix/var/nix/profiles/system/bin/switch-to-configuration boot";
   };
 

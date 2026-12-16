@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, imp, ... }:
 
 # Cartelle fisse e ordine
 #   ~/Progetti           tutti i progetti, sull'SSD (veloce); ognuno può
@@ -13,12 +13,12 @@
 
   xdg.userDirs = {
     enable = true;
-    download = "/mnt/dati/Scaricati";
+    download = "${imp.hdd.cartella}/Scaricati";
   };
 
   gtk.gtk3.bookmarks = [
     "file://${config.home.homeDirectory}/Progetti Progetti"
-    "file:///mnt/dati/Scaricati Scaricati"
+    "file://${imp.hdd.cartella}/Scaricati Scaricati"
   ];
 
   # Cache: quello che in ~/.cache non viene usato da 30 giorni si cancella
