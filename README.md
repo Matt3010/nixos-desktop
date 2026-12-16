@@ -93,7 +93,7 @@ home/                           utente (Home Manager)
 Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi B:, diventerà tutto NixOS) e **HDD WD 2 TB** (A:).
 
 1. **Salva il contenuto di B:** altrove: il Crucial verrà cancellato tutto.
-2. **Fai spazio sull'HDD**: Gestione disco → clic destro su A: → Riduci volume di circa 512000 MB. Lascia lo spazio "Non allocato".
+2. **Fai spazio sull'HDD**: Gestione disco → clic destro su A: → Riduci volume di circa 921600 MB (900 GB per NixOS). Lascia lo spazio "Non allocato".
 3. **Spegni l'avvio rapido**: apri il terminale come amministratore e lancia `powercfg /h off`.
 4. **Prepara la chiavetta** (almeno 8 GB, verrà cancellata): da nixos.org scarica la **Graphical ISO image** di NixOS 26.11 (file `nixos-graphical-26.11…-x86_64-linux.iso`, circa 4 GB) e scrivila con Rufus: alla domanda sull'immagine ISOHybrid scegli **Scrivi in modalità immagine DD**.
 5. **BIOS** (all'accensione tieni premuto Canc): Secure Boot **disattivato** (il driver NVIDIA non è firmato). Di solito: F7 (modalità avanzata) → Settings → Advanced → Windows OS Configuration → Secure Boot → **Disabled**, poi F10 per salvare (i nomi possono cambiare un po'). Il menu di avvio si apre con **F11**.
