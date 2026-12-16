@@ -150,6 +150,7 @@ Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi
    git -C ~/nixos-desktop push
    ```
    Se un giorno reinstalli, rifai i passi 5-7 dell'installazione: il file nuovo sostituisce questo (i dischi riformattati cambiano identificativi).
+5. **Steam**: aprilo, accedi, poi Impostazioni → Archiviazione → aggiungi la cartella **/mnt/dati/Giochi** e rendila predefinita (⋯ → Rendi predefinita): così i giochi vanno sull'HDD e non riempiono l'SSD.
 
 ## Dopo il primo avvio
 

@@ -29,6 +29,8 @@ let
     ANDROID_HOME = sdk;
     ANDROID_SDK_ROOT = sdk;
     JAVA_HOME = pkgs.jdk17.home;
+    # emulatori (6-10 GB l'uno) sull'HDD, non sull'SSD
+    ANDROID_AVD_HOME = "/mnt/dati/Android/avd";
     # aapt2 scaricato da Gradle non gira su NixOS: usa quello dell'SDK
     GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdk}/build-tools/34.0.0/aapt2";
   };

@@ -1,7 +1,9 @@
 { imp, ... }:
 
 # Parte ext4 dell'HDD da 2 TB (solo NixOS), montata all'avvio in
-# /mnt/dati: giochi Steam (/mnt/dati/Giochi) e Docker (modules/sviluppo.nix).
+# /mnt/dati: giochi Steam (/mnt/dati/Giochi), Docker (modules/sviluppo.nix),
+# download (/mnt/dati/Scaricati, home/cartelle.nix) ed emulatori Android
+# (/mnt/dati/Android/avd, ambienti.nix): le cose grandi, non sull'SSD.
 # La parte NTFS è di Windows e resta nascosta (modules/windows.nix).
 # L'etichetta è in impostazioni.nix (hdd).
 # "nofail": se l'HDD manca il PC si avvia lo stesso, senza aspettarlo.
@@ -12,7 +14,7 @@
     options = [ "nofail" ];
   };
 
-  # Cartella dei giochi sulla parte Linux, di proprietà del tuo utente
+  # Cartelle sulla parte Linux, di proprietà del tuo utente
   # (in Steam: Impostazioni → Archiviazione → aggiungi /mnt/dati/Giochi)
   systemd.services.cartelle-hdd = {
     description = "Cartelle dell'utente sull'HDD";
@@ -23,8 +25,10 @@
     };
     serviceConfig.Type = "oneshot";
     script = ''
-      mkdir -p /mnt/dati/Giochi
-      chown ${imp.utente}:users /mnt/dati/Giochi
+      for d in Giochi Scaricati Android Android/avd; do
+        mkdir -p "/mnt/dati/$d"
+        chown ${imp.utente}:users "/mnt/dati/$d"
+      done
     '';
   };
 }
