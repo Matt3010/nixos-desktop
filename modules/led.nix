@@ -15,7 +15,8 @@
     description = "Spegne i LED RGB";
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
-      Type = "oneshot";
+      # "simple": il login non lo aspetta
+      Type = "simple";
       # qualche secondo per far comparire i dispositivi USB
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 5";
       ExecStart = "${pkgs.openrgb}/bin/openrgb --noautoconnect --mode static --color 000000";

@@ -3,6 +3,10 @@
 # Luminosità dei monitor dalla barra: rotella del mouse sull'icona 󰃠,
 # un passo (10%, impostazioni.nix) su tutti e due i monitor insieme (via DDC/CI, il cavo
 # del monitor: ci mette circa un secondo).
+# Se non funziona (col driver NVIDIA a volte DDC/CI non risponde), in
+# modules/nvidia.nix aggiungere:
+#   boot.extraModprobeConfig = "options nvidia NVreg_RegistryDwords=RMUseSwI2c=0x01;RMI2cSpeed=100";
+# Prova a mano:  ddcutil detect
 let
   luminosita = pkgs.writeShellApplication {
     name = "luminosita";

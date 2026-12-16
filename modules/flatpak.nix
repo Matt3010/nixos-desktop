@@ -19,7 +19,8 @@
       flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     '';
     serviceConfig = {
-      Type = "oneshot";
+      # "simple": il login non lo aspetta
+      Type = "simple";
       # se all'avvio la rete non c'è ancora, riprova
       Restart = "on-failure";
       RestartSec = 30;
