@@ -10,7 +10,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Barra in alto | Waybar: app, workspace, finestre ridotte di app fuori dal dock (solo se ce ne sono), statistiche (CPU e RAM; temperature passando col mouse, nella barra solo se critiche; clic per btop), icone, volume, orologio, spegnimento |
 | Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, col colore d'accento attiva; clic apre o passa all'app, clic destro apre una finestra nuova |
 | Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
-| Barre del titolo | hyprbars: riduci (come su Windows: la finestra torna col clic sulla sua app nel dock), ingrandisci, chiudi; trascina per spostare |
+| Barre del titolo | hyprbars: riduci (come su Windows: la finestra torna col clic sulla sua app nel dock), ingrandisci, chiudi; trascina per spostare. Su tutte le finestre: le app GNOME, Chrome e VS Code non mostrano i loro pulsanti (home/pulsanti-app.nix) |
 | Login | ReGreet dentro un piccolo Hyprland, con lo sfondo animato a puntini |
 | Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
 | Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |

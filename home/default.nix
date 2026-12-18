@@ -16,6 +16,7 @@
     ./luminosita.nix
     ./ricerca.nix
     ./tema.nix
+    ./pulsanti-app.nix
     ./sfondo
     ./notifiche.nix
     ./salvaschermo.nix
