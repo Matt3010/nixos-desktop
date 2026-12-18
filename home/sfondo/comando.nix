@@ -70,18 +70,23 @@ pkgs.writeShellApplication {
         "#define INK $(colore ${c.testo})" \
         "#define BG $(colore ${c.sfondoScuro})"
       if [ -n "''${5:-}" ]; then
-        read -r ox oy tw th <<<"$5"
-        printf '%s\n' "#define OFF vec2($ox.0, $oy.0)" "#define TOT vec2($tw.0, $th.0)"
+        read -r ox oy tw th cx cy pw ph <<<"$5"
+        printf '%s\n' "#define OFF vec2($ox.0, $oy.0)" "#define TOT vec2($tw.0, $th.0)" \
+          "#define CEN (vec2($cx.0, $cy.0) / TOT.y)" "#define MA ($pw.0 / $ph.0)"
       fi
       cat ${./puntini.frag}
     }
-    # monitori: "nome x y larghezza altezza" per riga. x e y: il monitor nel
-    # desktop (dal basso a sinistra, come lo shader); poi la grandezza di
-    # tutto il desktop. Così i monitor disegnano pezzi di un unico sfondo.
+    # monitori: una riga per monitor, "nome x y L A cx cy l a":
+    # x e y del monitor nel desktop (dal basso a sinistra, come lo shader),
+    # L e A la grandezza di tutto il desktop, cx cy il centro del monitor
+    # principale (${s.monitor}, o il primo se manca), l e a la sua
+    # grandezza. Così i monitor disegnano pezzi di un unico sfondo.
     monitori() {
-      hyprctl monitors -j | jq -r '(map(.x) | min) as $x0 | (map(.y) | min) as $y0
+      hyprctl monitors -j | jq -r --arg p "${s.monitor}" '(map(.x) | min) as $x0 | (map(.y) | min) as $y0
         | (map(.x + .width) | max) as $x1 | (map(.y + .height) | max) as $y1
-        | .[] | "\(.name) \(.x - $x0) \($y1 - .y - .height) \($x1 - $x0) \($y1 - $y0)"'
+        | ((map(select(.name == $p)) | first) // .[0]) as $m
+        | ((($m.x - $x0) + $m.width / 2) | floor) as $cx | (($y1 - $m.y - $m.height / 2) | floor) as $cy
+        | .[] | "\(.name) \(.x - $x0) \($y1 - .y - .height) \($x1 - $x0) \($y1 - $y0) \($cx) \($cy) \($m.width) \($m.height)"'
     }
     # glpaper lo lancia Hyprland, così non dipende da chi ha dato il comando
     # disegna <livello> <monitor> <shader>

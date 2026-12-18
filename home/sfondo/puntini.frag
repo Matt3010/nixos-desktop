@@ -19,6 +19,13 @@ uniform vec2 resolution;
 #define TOT resolution
 #endif
 #define R TOT
+// CEN: centro del monitor principale (impostazioni.nix, sfondo.monitor), nelle
+// unita' di asp(); MA: sua larghezza / altezza. I temi con un centro
+// (vortice, tunnel...) stanno li', non a cavallo tra due monitor.
+#ifndef CEN
+#define CEN vec2(.5 * R.x / R.y, .5)
+#define MA (R.x / R.y)
+#endif
 #define T ((time + T0) * VEL)
 
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -61,7 +68,7 @@ float cerchi(vec2 uv) {
   float t = T * .5, l = 0.;
   for (int i = 0; i < 3; i++) {
     float f = float(i);
-    vec2 c = vec2(.5 + .7 * sin(t * .13 + f * 2.1) * R.x / R.y * .5 + f * .25, .5 + .3 * cos(t * .17 + f * 1.3));
+    vec2 c = vec2(CEN.x - .5 * MA + .5 + .35 * MA * sin(t * .13 + f * 2.1) + f * .25, .5 + .3 * cos(t * .17 + f * 1.3));
     float d = length(p - c);
     l += (.5 + .5 * sin(d * 38. - t * 2.5 - f)) * exp(-d * 2.2);
   }
@@ -86,7 +93,7 @@ float dune(vec2 uv) {
   return pow(.5 + .5 * sin(p.y * 40. + v * 16. + p.x * 3. - t), 4.) * (.3 + .9 * v) + .05 * v;
 }
 float vortice(vec2 uv) {
-  vec2 c = asp(uv) - vec2(.5 * R.x / R.y, .5);
+  vec2 c = asp(uv) - CEN;
   float a = atan(c.y, c.x), r = length(c), t = T * .25;
   float br = pow(.5 + .5 * sin(a * 3. + log(r + .002) * 5. - t), 3.) * (.7 + .6 * fbm(c * 6. + t * .2));
   return br * smoothstep(.8, .04, r) + exp(-r * 14.) * .8;
@@ -125,7 +132,7 @@ float gocce(vec2 uv) {
 }
 float tunnel(vec2 uv) {
   // tubo visto da dentro: anelli che vengono verso di te e linee verso il centro
-  vec2 c = asp(uv) - vec2(.5 * R.x / R.y, .5);
+  vec2 c = asp(uv) - CEN;
   float r = length(c), a = atan(c.y, c.x);
   float u = .9 / max(r, .02) + T * .8 + .2 * sin(a * 3. + T * .3);
   float anelli = smoothstep(.8, .97, .5 + .5 * sin(u * 6.2831)) * min(1., r * 3.);
@@ -134,7 +141,7 @@ float tunnel(vec2 uv) {
 }
 float corsa(vec2 uv) {
   // stelle che arrivano dal centro e passano oltre, su sei piani
-  vec2 c = asp(uv) - vec2(.5 * R.x / R.y, .5);
+  vec2 c = asp(uv) - CEN;
   float l = 0.;
   for (int i = 0; i < 6; i++) {
     float f = float(i), z = fract(T * .1 + f / 6.), sc = mix(10., .5, z);
@@ -148,7 +155,7 @@ float corsa(vec2 uv) {
 }
 float pianeta(vec2 uv) {
   // sfera illuminata di lato che gira piano, con una luna attorno
-  vec2 p = asp(uv), c = vec2(.58 * R.x / R.y, .5);
+  vec2 p = asp(uv), c = CEN + vec2(.08 * MA, 0.);
   float r0 = .28, t = T * .08, l = 0.;
   vec2 lp = c + vec2(cos(t * 3.) * .5, sin(t * 3.) * .1);
   float dietro = sin(t * 3.);
@@ -184,9 +191,9 @@ float pioggia(vec2 uv) {
 float moire(vec2 uv) {
   // due trame di cerchi che si muovono una sull'altra
   vec2 p = asp(uv);
-  float t = T * .15, a = R.x / R.y;
-  vec2 c1 = vec2(.5 * a + .35 * sin(t), .5 + .2 * cos(t * 1.3));
-  vec2 c2 = vec2(.5 * a + .35 * sin(t * .8 + 2.), .5 + .2 * cos(t + 1.));
+  float t = T * .15;
+  vec2 c1 = vec2(CEN.x + .35 * sin(t), .5 + .2 * cos(t * 1.3));
+  vec2 c2 = vec2(CEN.x + .35 * sin(t * .8 + 2.), .5 + .2 * cos(t + 1.));
   return .5 + .5 * sin(length(p - c1) * 70.) * sin(length(p - c2) * 70.);
 }
 

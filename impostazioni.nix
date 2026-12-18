@@ -27,6 +27,9 @@ rec {
     durata = 600; # casuale: secondi di ogni tema (600 = 10 minuti)
     transizione = 8; # casuale: secondi del passaggio da un tema all'altro
     fps = 30; # fotogrammi al secondo: bastano per un movimento lento
+    # i temi con un centro (vortice, tunnel, pianeta...) stanno al centro di
+    # questo monitor, non a cavallo tra i due (nomi: hyprctl monitors)
+    monitor = "HDMI-A-2";
   };
 
   # HDD da 2 TB: la partizione di NixOS (il resto è A: di Windows, nascosto)

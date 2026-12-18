@@ -1,4 +1,4 @@
-{ imp, ... }:
+{ imp, lib, ... }:
 
 # Barra di ricerca stile Spotlight (Vicinae): SUPER + Spazio
 # App, calcolatrice, file, emoji, comandi di sistema.
@@ -52,6 +52,15 @@ in
       font.normal.family = imp.font.mono;
       launcher_window.rounding = imp.aspetto.arrotondamento;
       tray.enabled = false; # niente icona nel tray: si apre dalla lente nella barra
+      # Niente comandi che con un Invio di troppo spengono il PC o
+      # cancellano qualcosa: spegnere e riavviare si fa dal pulsante ⏻
+      # nella barra. Restano Blocca e Sospendi.
+      providers = {
+        power.entrypoints = lib.genAttrs [ "power-off" "reboot" "soft-reboot" "logout" "hibernate" ]
+          (_: { enabled = false; });
+        clipboard.entrypoints = lib.genAttrs [ "clear" "clear-history" ] (_: { enabled = false; });
+        browser-extension.entrypoints.clear-history.enabled = false;
+      };
       theme = {
         dark.name = "desktop";
         light.name = "desktop";
