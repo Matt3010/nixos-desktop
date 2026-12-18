@@ -32,7 +32,7 @@ in
       modules-right = [ "tray" "custom/luminosita" "custom/notturna" "pulseaudio" "clock" "custom/power" ];
 
       "custom/launcher" = {
-        format = "";
+        format = "󰍉";
         on-click = "vicinae toggle";
         tooltip-format = "Cerca app (SUPER + Spazio)";
       };
@@ -52,6 +52,7 @@ in
 
       "custom/notturna" = {
         exec = "luce-notturna stato";
+        return-type = "json";
         signal = 9; # mandato da luce-notturna quando cambia
         interval = "once";
         on-click = "luce-notturna";
@@ -65,8 +66,8 @@ in
 
       pulseaudio = {
         format = "{icon}";
-        format-muted = "󰝟";
-        format-icons.default = [ "󰕿" "󰖀" "󰕾" ];
+        format-muted = "󰖁";
+        format-icons.default = [ "󰕾" ];
         tooltip-format = "Volume {volume}%";
         on-click = "apri pavucontrol";
         on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";

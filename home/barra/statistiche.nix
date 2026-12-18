@@ -33,7 +33,7 @@ in
 
     cpu = {
       interval = 3;
-      format = " {usage}%";
+      format = "󰻠 {usage}%";
       states = { warning = 70; critical = 90; };
       on-click = btop;
       tooltip-format = "CPU {usage}%";
@@ -54,8 +54,8 @@ in
       hwmon-path-abs = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
       input-filename = "temp1_input";
       critical-threshold = 90;
-      format = " {temperatureC}°";
-      format-critical = " {temperatureC}°";
+      format = "󰔏 {temperatureC}°";
+      format-critical = "󰔏 {temperatureC}°";
       on-click = btop;
       tooltip-format = "CPU {temperatureC} °C";
     };

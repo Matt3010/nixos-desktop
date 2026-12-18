@@ -1,6 +1,6 @@
 { pkgs, imp, ... }:
 
-# Luminosità dei monitor dalla barra: clic sull'icona 󰃠 per portarli tutti
+# Luminosità dei monitor dalla barra: clic sull'icona 󰖨 per portarli tutti
 # allo stesso livello (30, 60, 100% a giro), rotella per cambiarla di
 # un passo (10%, impostazioni.nix) su tutti e due i monitor insieme (via DDC/CI, il cavo
 # del monitor: ci mette circa un secondo).
@@ -52,7 +52,7 @@ in
   home.packages = [ luminosita pkgs.ddcutil ];
 
   programs.waybar.settings.mainBar."custom/luminosita" = {
-    format = "󰃠";
+    format = "󰖨";
     on-scroll-up = "luminosita +";
     on-scroll-down = "luminosita -";
     on-click = "luminosita giro";

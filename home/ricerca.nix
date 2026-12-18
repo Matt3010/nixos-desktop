@@ -51,6 +51,7 @@ in
     settings = {
       font.normal.family = imp.font.mono;
       launcher_window.rounding = imp.aspetto.arrotondamento;
+      tray.enabled = false; # niente icona nel tray: si apre dalla lente nella barra
       theme = {
         dark.name = "desktop";
         light.name = "desktop";

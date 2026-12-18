@@ -1,7 +1,7 @@
 { pkgs, imp, ... }:
 
 # Luce notturna sempre accesa: schermo più caldo, meno luce blu.
-# Pulsante 󰖔/󰖨 nella barra per spegnerla al volo (es. per valutare i
+# Pulsante 󰖔 nella barra (grigio quando è spenta) per spegnerla al volo (es. per valutare i
 # colori di un sito); al prossimo login torna accesa.
 # L'intensità si cambia in impostazioni.nix (temperaturaLuceNotturna).
 let
@@ -11,7 +11,8 @@ let
     spenta=$(hyprctl hyprsunset identity get 2>/dev/null)
 
     if [ "$1" = "stato" ]; then
-      if [ "$spenta" = "true" ]; then echo "󰖨"; else echo "󰖔"; fi
+      if [ "$spenta" = "true" ]; then c=spenta; else c=accesa; fi
+      printf '{"text": "󰖔", "class": "%s"}\n' "$c"
       exit 0
     fi
 

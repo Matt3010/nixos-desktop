@@ -53,6 +53,9 @@ window#waybar {
 #pulseaudio:hover,
 #custom-power:hover { background: @superficie; }
 
+/* luce notturna spenta: luna grigia */
+#custom-notturna.spenta { color: @spento; }
+
 #custom-power {
   color: @rosso;
   padding: 0 10px;

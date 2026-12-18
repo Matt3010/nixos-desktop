@@ -11,13 +11,13 @@
 # Hyprland avvisa la barra con il segnale 10 (hyprland/30-avvio.lua).
 let
   app = [
-    { id = "terminale"; classe = "kitty"; comando = "kitty"; simbolo = ""; }
-    { id = "file"; classe = "org.gnome.Nautilus"; comando = "nautilus"; simbolo = ""; }
-    { id = "chrome"; classe = "google-chrome"; comando = "google-chrome-stable"; simbolo = ""; }
+    { id = "terminale"; classe = "kitty"; comando = "kitty"; simbolo = "󰆍"; }
+    { id = "file"; classe = "org.gnome.Nautilus"; comando = "nautilus"; simbolo = "󰉋"; }
+    { id = "chrome"; classe = "google-chrome"; comando = "google-chrome-stable"; simbolo = "󰊯"; }
     { id = "code"; classe = "code"; comando = "code"; simbolo = "󰨞"; }
     { id = "discord"; classe = "discord"; comando = "discord"; simbolo = "󰙯"; }
-    { id = "spotify"; classe = "spotify"; comando = "spotify"; simbolo = ""; }
-    { id = "steam"; classe = "steam"; comando = "steam"; simbolo = ""; }
+    { id = "spotify"; classe = "spotify"; comando = "spotify"; simbolo = "󰓇"; }
+    { id = "steam"; classe = "steam"; comando = "steam"; simbolo = "󰓓"; }
   ];
 
   # segnale per la barra, mandato da hyprland/30-avvio.lua
