@@ -1,7 +1,8 @@
 { pkgs, lib, ... }:
 
 # Dock a caratteri al centro della barra, in stile terminale.
-# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta (anche ridotta),
+# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, giallo (come il
+# pallino riduci) se tutte le sue finestre sono ridotte,
 # col colore d'accento se è la finestra attiva.
 # Clic: apre l'app; se è aperta passa alla sua finestra; se è ridotta la
 # riporta dov'era, come su Windows. Clic destro: apre sempre una finestra
@@ -36,7 +37,7 @@ let
     name = "dock";
     runtimeInputs = with pkgs; [ jq coreutils gnugrep ];
     text = ''
-      # dock stato <classe> <simbolo> <nome>  → icona per la barra (JSON)
+      # dock stato <classe> <simbolo> <suggerimento> <nome>  → icona (JSON)
       # dock apri  <classe> <comando>         → apre, passa o riporta l'app
       # dock riduci                           → nasconde la finestra attiva
       # dock ridotte                          → icona delle altre ridotte (JSON)
@@ -62,13 +63,20 @@ let
         stato)
           # confronto senza distinguere maiuscole (es. Spotify si chiama "Spotify")
           attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // "" | ascii_downcase')
-          stato=""
+          # finestre dell'app: visibili e ridotte
+          read -r visibili ridotte < <(finestre | jq -r --arg c "$c" \
+            '[.[] | select((.class | ascii_downcase) == $c)] |
+             "\(map(select(.workspace.name | startswith("special:") | not)) | length) \(map(select(.workspace.name == "special:ridotte")) | length)"')
+          stato="" tip="$4"
           if [ "$attiva" = "$c" ]; then
             stato="attiva"
-          elif finestre | jq -e --arg c "$c" 'any(.[]; (.class | ascii_downcase) == $c)' >/dev/null; then
+          elif [ "$visibili" -gt 0 ]; then
             stato="aperta"
+          elif [ "$ridotte" -gt 0 ]; then
+            # tutte ridotte: del colore del pallino riduci
+            stato="ridotta"; tip="$5: ridotta, clic per riportarla"
           fi
-          jq -cn --arg t "$3" --arg c "$stato" --arg tip "$4" '{text: $t, class: ["dock", $c], tooltip: $tip}' ;;
+          jq -cn --arg t "$3" --arg c "$stato" --arg tip "$tip" '{text: $t, class: ["dock", $c], tooltip: $tip}' ;;
         apri)
           tutte=$(finestre | jq -c --arg c "$c" '[.[] | select((.class | ascii_downcase) == $c)]')
           visibile=$(jq -r 'map(select(.workspace.name | startswith("special:") | not)) | sort_by(.focusHistoryID) | .[0].address // ""' <<<"$tutte")
@@ -104,7 +112,7 @@ let
   };
 
   modulo = a: lib.nameValuePair "custom/dock-${a.id}" {
-    exec = "dock stato ${a.classe} '${a.simbolo}' '${a.id} (clic destro: nuova finestra)'";
+    exec = "dock stato ${a.classe} '${a.simbolo}' '${a.id} (clic destro: nuova finestra)' '${a.id}'";
     return-type = "json";
     interval = "once";
     signal = segnale;

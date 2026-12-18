@@ -81,10 +81,12 @@ window#waybar {
 #custom-statistiche.warning { color: @giallo; }
 #custom-statistiche.critical { color: @rosso; }
 
-/* dock (home/barra/dock.nix): spenta chiusa, tenue aperta, accento attiva */
+/* dock (home/barra/dock.nix): spenta chiusa, tenue aperta, accento attiva,
+   colore del pallino riduci se ridotta */
 .dock { padding: 0 9px; font-size: 16px; color: @spento; }
 .dock.aperta { color: @testoTenue; }
 .dock.attiva { color: @accento; }
+.dock.ridotta { color: @pulsanteRiduci; }
 .dock:hover { background: @superficie; }
 
 tooltip {
