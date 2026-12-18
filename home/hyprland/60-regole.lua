@@ -10,6 +10,14 @@ hl.window_rule({
   float = true,
   center = true,
 })
+-- Le finestre di impostazioni si aprirebbero piccolissime (500x400), con
+-- schede e scritte tagliate: grandi quasi metà schermo (la richiesta della
+-- password resta piccola)
+hl.window_rule({
+  name = "impostazioni-grandi",
+  match = { class = ".*(pavucontrol|blueman-manager|nwg-displays).*" },
+  size = "monitor_w*0.45 monitor_h*0.6",
+})
 
 ---------------------------------------------------------------
 -- Niente salvaschermo né blocco mentre un video o un gioco è a schermo
