@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, osConfig, ... }:
 
 # Dock a caratteri al centro della barra, in stile terminale.
 # Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, giallo (come il
@@ -10,21 +10,14 @@
 # Riduci (pallino giallo nella barra del titolo): la finestra si nasconde.
 # Le finestre ridotte di app che non sono nel dock si vedono a sinistra
 # nella barra (󰖰 e il numero), solo quando ce ne sono: clic per riportarle.
-# Per aggiungere un'app, aggiungi una riga alla lista "app"
-# (il simbolo si cerca su https://www.nerdfonts.com/cheat-sheet).
+# Le app del dock si scelgono in app.nix (app.dock). Un'app che non è
+# installata non compare.
 # Colori e spaziature: sezione "dock" in stile.css.
 # Le icone si aggiornano solo quando apri, chiudi o cambi finestra:
 # Hyprland avvisa la barra con il segnale 10 (hyprland/30-avvio.lua).
 let
-  app = [
-    { id = "terminale"; nome = "Terminale"; classe = "kitty"; comando = "kitty"; simbolo = "󰆍"; }
-    { id = "file"; nome = "File"; classe = "org.gnome.Nautilus"; comando = "nautilus"; simbolo = "󰉋"; }
-    { id = "chrome"; nome = "Google Chrome"; classe = "google-chrome"; comando = "google-chrome-stable"; simbolo = "󰊯"; }
-    { id = "code"; nome = "Visual Studio Code"; classe = "code"; comando = "code"; simbolo = "󰨞"; }
-    { id = "discord"; nome = "Discord"; classe = "discord"; comando = "discord"; simbolo = "󰙯"; }
-    { id = "spotify"; nome = "Spotify"; classe = "spotify"; comando = "spotify"; simbolo = "󰓇"; }
-    { id = "steam"; nome = "Steam"; classe = "steam"; comando = "steam"; simbolo = "󰓓"; }
-  ];
+  # le app di app.nix, numerate; la classe, se manca, è il comando
+  app = lib.imap1 (i: a: a // { id = toString i; classe = a.classe or a.comando; }) osConfig.app.dock;
 
   # segnale per la barra, mandato da hyprland/30-avvio.lua
   # (il 9 è della luce notturna)
@@ -37,7 +30,7 @@ let
     name = "dock";
     runtimeInputs = with pkgs; [ jq coreutils gnugrep ];
     text = ''
-      # dock stato <classe> <simbolo> <tooltip> <nome>  → icona (JSON)
+      # dock stato <classe> <simbolo> <tooltip> <nome> <comando>  → icona (JSON)
       # dock apri  <classe> <comando>         → apre, passa o riporta l'app
       # dock riduci                           → nasconde la finestra attiva
       # dock ridotte                          → icona delle altre ridotte (JSON)
@@ -61,6 +54,8 @@ let
 
       case "$azione" in
         stato)
+          # app non installata: niente icona
+          if [ -n "''${6:-}" ] && ! command -v "$6" >/dev/null; then echo '{"text": ""}'; exit 0; fi
           # confronto senza distinguere maiuscole (es. Spotify si chiama "Spotify")
           attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // "" | ascii_downcase')
           # finestre dell'app: visibili e ridotte
@@ -112,7 +107,7 @@ let
   };
 
   modulo = a: lib.nameValuePair "custom/dock-${a.id}" {
-    exec = "dock stato ${a.classe} '${a.simbolo}' '${a.nome}' '${a.nome}'";
+    exec = "dock stato ${a.classe} '${a.simbolo}' '${a.nome}' '${a.nome}' '${a.comando}'";
     return-type = "json";
     interval = "once";
     signal = segnale;

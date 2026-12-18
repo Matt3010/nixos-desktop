@@ -63,7 +63,7 @@ Dopo ogni modifica lancia **`applica`** nel terminale (o SUPER + Spazio → "App
 | Togliere un programma | cancella la sua riga in `app.nix` → `applica` |
 | Un programma che c'è solo su Flathub | `cerca-app nome` → il suo ID (es. `com.obsproject.Studio`) nella lista `flathub` in fondo ad `app.nix` → `applica` (si installa in sottofondo, in un paio di minuti) |
 | Un programma distribuito come AppImage | scaricalo, `chmod +x file.AppImage` e aprilo: non va scritto in nessun file |
-| Un'icona nel dock | una riga nella lista in `desktop/barra/dock.nix` (le altre righe fanno da esempio) |
+| Un'icona nel dock | una riga nella lista `dock` in fondo ad `app.nix` (le altre righe fanno da esempio). Togliendo un programma, la sua icona sparisce da sola |
 | Una scorciatoia da tastiera | `desktop/hyprland/70-scorciatoie.lua` (le altre righe fanno da esempio) |
 | Cambiare colori, font, angoli, spazi | `impostazioni.nix` (e `colori.nix` per le palette) |
 | Cambiare dove vanno giochi, download, screenshot… | `impostazioni.nix`, sezione `posti`. Le cartelle nuove si creano da sole; i file già salvati vanno spostati a mano |

@@ -13,7 +13,7 @@
 #  "flathub" in fondo. Le AppImage invece si scaricano e si aprono e basta
 #  (README, "Come fare per").
 #
-#  Icona nel dock:          desktop/barra/dock.nix
+#  Icona nel dock:          lista "dock", qui in fondo
 #  Scorciatoia da tastiera: desktop/hyprland/70-scorciatoie.lua
 # ===================================================================
 
@@ -108,6 +108,22 @@ in
   # GameMode e la pausa dello sfondo mentre giochi: sistema/giochi.nix
   programs.steam.enable = true;
   # Docker: sviluppo/docker.nix
+
+  # --- Il dock (al centro della barra), da sinistra a destra ---
+  # nome:    quello che compare passando col mouse
+  # simbolo: si copia da https://www.nerdfonts.com/cheat-sheet (cerca il nome)
+  # comando: quello che apre il programma; se non è installato l'icona non c'è
+  # classe:  solo se diversa dal comando: come Hyprland chiama le sue
+  #          finestre (aprilo e lancia  hyprctl clients | grep class )
+  app.dock = [
+    { nome = "Terminale"; simbolo = "󰆍"; comando = "kitty"; }
+    { nome = "File"; simbolo = "󰉋"; comando = "nautilus"; classe = "org.gnome.Nautilus"; }
+    { nome = "Google Chrome"; simbolo = "󰊯"; comando = "google-chrome-stable"; classe = "google-chrome"; }
+    { nome = "Visual Studio Code"; simbolo = "󰨞"; comando = "code"; }
+    { nome = "Discord"; simbolo = "󰙯"; comando = "discord"; }
+    { nome = "Spotify"; simbolo = "󰓇"; comando = "spotify"; }
+    { nome = "Steam"; simbolo = "󰓓"; comando = "steam"; }
+  ];
 
   # --- Da Flathub (solo se non c'è tra i pacchetti) ---
   # il nome è quello che mostra cerca-app, es. "com.obsproject.Studio".

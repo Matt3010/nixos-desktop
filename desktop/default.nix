@@ -1,4 +1,4 @@
-{ imp, ... }:
+{ lib, imp, ... }:
 
 # ===================================================================
 #  IL DESKTOP: tutto quello che vedi sullo schermo
@@ -32,8 +32,14 @@
     ./font.nix
   ];
 
+  # la lista del dock si scrive in app.nix (app.dock): qui si dichiara
+  options.app.dock = lib.mkOption {
+    type = lib.types.listOf lib.types.attrs;
+    default = [ ];
+  };
+
   # parte del tuo utente
-  home-manager.users.${imp.utente}.imports = [
+  config.home-manager.users.${imp.utente}.imports = [
     ./hyprland
     ./barra
     ./sfondo
