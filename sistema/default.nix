@@ -10,7 +10,7 @@
 #    nix.nix         pulizia automatica e versioni precedenti
 #    aggiornamenti.nix  "Aggiorna il sistema" e promemoria
 #    comandi.nix     i comandi  applica  e  cerca-app
-#    nvidia.nix  cpu.nix  memoria.nix  priorita.nix   hardware e prestazioni
+#    scheda-video.nix  cpu.nix  memoria.nix  priorita.nix   hardware
 #    audio.nix  bluetooth.nix  mouse.nix  led.nix
 #    hdd.nix         il disco dati (/mnt/dati) e le sue cartelle
 #    cartelle.nix    le cartelle della home (posti: impostazioni.nix)
@@ -29,7 +29,7 @@
     ./lingua.nix
     ./utente.nix
     ./nix.nix
-    ./nvidia.nix
+    ./scheda-video.nix
     ./cpu.nix
     ./memoria.nix
     ./priorita.nix

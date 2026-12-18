@@ -20,15 +20,18 @@ let
       read -r ram usata totale < <(awk '/^MemTotal/ { t = $2 } /^MemAvailable/ { a = $2 }
         END { printf "%d %.1f %.1f\n", 100 * (t - a) / t, (t - a) / 1048576, t / 1048576 }' /proc/meminfo)
 
-      # temperatura della CPU (Ryzen: sensore k10temp)
-      tcpu=""
+      # temperature dai sensori: CPU (k10temp sui Ryzen, coretemp sugli
+      # Intel) e scheda video AMD (amdgpu); NVIDIA con nvidia-smi
+      tcpu="" tgpu=""
       for h in /sys/class/hwmon/hwmon*; do
-        if [ "$(cat "$h/name" 2>/dev/null)" = k10temp ]; then
-          tcpu=$(( $(cat "$h/temp1_input") / 1000 )); break
-        fi
+        case "$(cat "$h/name" 2>/dev/null)" in
+          k10temp|coretemp) [ -n "$tcpu" ] || tcpu=$(( $(cat "$h/temp1_input") / 1000 )) ;;
+          amdgpu) [ -n "$tgpu" ] || tgpu=$(( $(cat "$h/temp1_input") / 1000 )) ;;
+        esac
       done
-      # temperatura della GPU (NVIDIA)
-      tgpu=$(/run/current-system/sw/bin/nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 || true)
+      if [ -z "$tgpu" ] && [ -x /run/current-system/sw/bin/nvidia-smi ]; then
+        tgpu=$(/run/current-system/sw/bin/nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 || true)
+      fi
 
       testo="cpu $uso%  ram $ram%"
       classe=""

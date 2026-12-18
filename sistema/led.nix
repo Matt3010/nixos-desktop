@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, imp, ... }:
 
 # LED RGB sempre spenti: all'avvio e dopo ogni sospensione OpenRGB mette
 # tutto a nero (RAM, dissipatore Corsair, scheda madre, scheda video,
@@ -8,7 +8,8 @@
   # bus i2c: servono a OpenRGB (RAM, scheda madre) e a ddcutil (luminosità
   # dei monitor, desktop/luminosita.nix)
   hardware.i2c.enable = true;
-  boot.kernelModules = [ "i2c-piix4" ]; # il bus SMBus delle schede madri AMD
+  # il bus SMBus della scheda madre (impostazioni.nix, processore)
+  boot.kernelModules = [ (if imp.processore == "amd" then "i2c-piix4" else "i2c-i801") ];
   services.udev.packages = [ pkgs.openrgb ];
 
   systemd.services.led-spenti = {

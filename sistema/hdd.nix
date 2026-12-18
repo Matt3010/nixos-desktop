@@ -1,4 +1,4 @@
-{ imp, ... }:
+{ lib, imp, ... }:
 
 # Parte ext4 dell'HDD da 2 TB (solo NixOS), montata all'avvio in
 # /mnt/dati (impostazioni.nix, hdd.cartella): giochi Steam (Giochi), Docker
@@ -13,7 +13,9 @@ let
 in
 {
   fileSystems.${hdd} = {
-    device = "/dev/disk/by-label/${imp.hdd.dati}";
+    # vale questa anche se pc/hardware-configuration.nix, rigenerato, ha
+    # la stessa cartella
+    device = lib.mkForce "/dev/disk/by-label/${imp.hdd.dati}";
     fsType = "ext4";
     options = [ "nofail" ];
   };

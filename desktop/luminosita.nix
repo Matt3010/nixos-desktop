@@ -5,7 +5,7 @@
 # un passo (10%, impostazioni.nix) su tutti e due i monitor insieme (via DDC/CI, il cavo
 # del monitor: ci mette circa un secondo).
 # Se non funziona (col driver NVIDIA a volte DDC/CI non risponde), in
-# sistema/nvidia.nix aggiungere:
+# sistema/scheda-video.nix aggiungere:
 #   boot.extraModprobeConfig = "options nvidia NVreg_RegistryDwords=RMUseSwI2c=0x01;RMI2cSpeed=100";
 # Prova a mano:  ddcutil detect
 let

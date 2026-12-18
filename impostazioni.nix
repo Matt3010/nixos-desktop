@@ -9,6 +9,14 @@ rec {
   # NON cambiarlo: lascia il valore che NixOS ha scritto in /etc/nixos/configuration.nix
   stateVersion = "26.11";
 
+  # --- Hardware ---
+  # Se cambi scheda video o processore, scrivilo qui e lancia  applica :
+  # driver, decodifica dei video e temperature nella barra si adattano.
+  schedaVideo = "nvidia-gtx10"; # nvidia-gtx10 (GTX 9xx e 10xx), nvidia (RTX 20xx e successive), amd, intel
+  processore = "amd"; # amd (Ryzen) o intel
+  # Con un processore nuovo cambia anche la scheda madre: rigenera pure il
+  # file dell'hardware (README, "Come fare per…").
+
   # --- Dischi ---
   # Il PC ha tre dischi:
   #
