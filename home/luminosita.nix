@@ -1,6 +1,7 @@
 { pkgs, imp, ... }:
 
-# Luminosità dei monitor dalla barra: rotella del mouse sull'icona 󰃠,
+# Luminosità dei monitor dalla barra: clic sull'icona 󰃠 per portarli tutti
+# allo stesso livello (30, 60, 100% a giro), rotella per cambiarla di
 # un passo (10%, impostazioni.nix) su tutti e due i monitor insieme (via DDC/CI, il cavo
 # del monitor: ci mette circa un secondo).
 # Se non funziona (col driver NVIDIA a volte DDC/CI non risponde), in
@@ -26,12 +27,18 @@ let
           d && /I2C bus:/ { sub(/.*\/dev\/i2c-/, ""); print $1 }' > "$elenco"
       fi
       case "''${1:-}" in
-        +) segno="+" ;;
-        -) segno="-" ;;
-        *) echo "uso: luminosita + | -" >&2; exit 1 ;;
+        +) valore=("+" ${toString imp.passoLuminosita}) ;;
+        -) valore=("-" ${toString imp.passoLuminosita}) ;;
+        # clic: tutti i monitor allo stesso livello, a giro 30 → 60 → 100
+        giro)
+          livello=$(cat "$run/luminosita.livello" 2>/dev/null || echo 100)
+          case "$livello" in 30) livello=60 ;; 60) livello=100 ;; *) livello=30 ;; esac
+          echo "$livello" > "$run/luminosita.livello"
+          valore=("$livello") ;;
+        *) echo "uso: luminosita + | - | giro" >&2; exit 1 ;;
       esac
       while read -r bus; do
-        ddcutil --bus "$bus" --noverify setvcp 10 "$segno" ${toString imp.passoLuminosita} &
+        ddcutil --bus "$bus" --noverify setvcp 10 "''${valore[@]}" &
       done < "$elenco"
       # se un monitor non ha risposto (spento, scollegato) la prossima
       # volta si ricercano
@@ -48,6 +55,7 @@ in
     format = "󰃠";
     on-scroll-up = "luminosita +";
     on-scroll-down = "luminosita -";
-    tooltip-format = "Luminosità dei monitor: usa la rotella";
+    on-click = "luminosita giro";
+    tooltip-format = "Luminosità dei monitor: rotella per cambiarla, clic per 30 / 60 / 100%";
   };
 }

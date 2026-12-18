@@ -6,10 +6,37 @@ let
   apri = pkgs.writeShellScriptBin "apri" ''
     exec hyprctl dispatch "hl.dsp.exec_cmd(\"$*\")" >/dev/null
   '';
+
+  # adatta-flottante: se la finestra attiva è flottante e non sta nello
+  # spazio libero del suo monitor (sotto la barra), la rimpicciolisce
+  # all'80% se serve e la centra. Lanciato da 30-avvio.lua.
+  adattaFlottante = pkgs.writeShellApplication {
+    name = "adatta-flottante";
+    runtimeInputs = [ pkgs.jq ];
+    text = ''
+      f=$(hyprctl activewindow -j)
+      [ "$(jq -r '.floating // false' <<<"$f")" = true ] || exit 0
+      [ "$(jq -r '.fullscreen // 0' <<<"$f")" = 0 ] || exit 0
+      read -r a x y w h mon < <(jq -r '"\(.address) \(.at[0]) \(.at[1]) \(.size[0]) \(.size[1]) \(.monitor)"' <<<"$f")
+      # reserved: sinistra, sopra, destra, sotto (la barra)
+      read -r mx my mw mh rl rt rr rb < <(hyprctl monitors -j | jq -r --argjson id "$mon" \
+        '.[] | select(.id == $id) | "\(.x) \(.y) \(.width) \(.height) \(.reserved[0]) \(.reserved[1]) \(.reserved[2]) \(.reserved[3])"')
+      # spazio libero: il monitor meno la barra e la barra del titolo (24 px)
+      lx=$((mx + rl)); ly=$((my + rt + 24)); lw=$((mw - rl - rr)); lh=$((mh - rt - rb - 24))
+      if [ "$x" -ge "$lx" ] && [ "$y" -ge "$ly" ] \
+        && [ $((x + w)) -le $((lx + lw)) ] && [ $((y + h)) -le $((ly + lh)) ]; then
+        exit 0
+      fi
+      [ "$w" -le $((lw * 9 / 10)) ] || w=$((lw * 8 / 10))
+      [ "$h" -le $((lh * 9 / 10)) ] || h=$((lh * 8 / 10))
+      hyprctl dispatch "hl.dsp.window.resize({ x = $w, y = $h, window = \"address:$a\" })" >/dev/null
+      hyprctl dispatch "hl.dsp.window.center({ window = \"address:$a\" })" >/dev/null
+    '';
+  };
 in
 
 {
-  home.packages = [ apri ];
+  home.packages = [ apri adattaFlottante ];
 
   wayland.windowManager.hyprland = {
     enable = true;

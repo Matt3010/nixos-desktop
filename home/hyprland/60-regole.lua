@@ -3,9 +3,10 @@
 ---------------------------------------------------------------
 hl.window_rule({
   name = "impostazioni-flottanti",
-  -- senza ^ e $: su NixOS alcune app hanno la classe con un prefisso o un
-  -- suffisso (es. ".blueman-manager-wrapped")
-  match = { class = "(pavucontrol|blueman-manager|nwg-displays|hyprpolkitagent)" },
+  -- la classe deve combaciare tutta: .* davanti e dietro perché alcune app
+  -- hanno un prefisso o un suffisso (es. "org.pulseaudio.pavucontrol",
+  -- ".blueman-manager-wrapped")
+  match = { class = ".*(pavucontrol|blueman-manager|nwg-displays|hyprpolkitagent).*" },
   float = true,
   center = true,
 })

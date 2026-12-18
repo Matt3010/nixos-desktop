@@ -3,7 +3,8 @@
 # Dock a caratteri al centro della barra, in stile terminale.
 # Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, col colore
 # d'accento se è la finestra attiva. Clic: apre l'app, o passa alla sua finestra se è
-# già aperta. Per aggiungere un'app, aggiungi una riga alla lista "app"
+# già aperta; clic destro: apre sempre una finestra nuova (es. un altro terminale).
+# Per aggiungere un'app, aggiungi una riga alla lista "app"
 # (il simbolo si cerca su https://www.nerdfonts.com/cheat-sheet).
 # Colori e spaziature: sezione "dock" in stile.css.
 # Le icone si aggiornano solo quando apri, chiudi o cambi finestra:
@@ -27,7 +28,7 @@ let
     name = "dock";
     runtimeInputs = [ pkgs.jq ];
     text = ''
-      # dock stato <classe> <simbolo>   → icona per la barra (JSON)
+      # dock stato <classe> <simbolo> <nome>  → icona per la barra (JSON)
       # dock apri  <classe> <comando>   → apre o passa all'app
       azione="$1"; classe="''${2:-}"
       if [ "$azione" = "stato" ]; then
@@ -39,7 +40,7 @@ let
         elif hyprctl clients -j 2>/dev/null | jq -e --arg c "''${classe,,}" 'any(.[]; (.class | ascii_downcase) == $c)' >/dev/null; then
           stato="aperta"
         fi
-        jq -cn --arg t "$3" --arg c "$stato" --arg tip "$classe" '{text: $t, class: ["dock", $c], tooltip: $tip}'
+        jq -cn --arg t "$3" --arg c "$stato" --arg tip "$4" '{text: $t, class: ["dock", $c], tooltip: $tip}'
       else
         if hyprctl clients -j | jq -e --arg c "''${classe,,}" 'any(.[]; (.class | ascii_downcase) == $c)' >/dev/null; then
           hyprctl dispatch "hl.dsp.focus({ window = \"class:(?i)^($classe)\$\" })"
@@ -52,11 +53,12 @@ let
   };
 
   modulo = a: lib.nameValuePair "custom/dock-${a.id}" {
-    exec = "dock stato ${a.classe} '${a.simbolo}'";
+    exec = "dock stato ${a.classe} '${a.simbolo}' '${a.id} (clic destro: nuova finestra)'";
     return-type = "json";
     interval = "once";
     signal = segnale;
     on-click = "dock apri ${a.classe} '${a.comando}'";
+    on-click-right = "apri ${a.comando}";
   };
 in
 {

@@ -8,9 +8,23 @@ hl.on("hyprland.start", function()
   avviato = true
   hl.exec_cmd("sfondo")
 end)
--- monitor riacceso o collegato dopo l'avvio: lo sfondo riparte anche su quello
-hl.on("monitor.added", function()
-  if avviato then hl.exec_cmd("sfondo") end
+-- monitor riacceso o collegato dopo l'avvio, o cambiati risoluzione e
+-- posizione (nwg-displays): lo sfondo riparte, altrimenti resterebbe
+-- disegnato alla grandezza di prima
+for _, evento in ipairs({ "monitor.added", "monitor.layout_changed" }) do
+  hl.on(evento, function()
+    if avviato then hl.exec_cmd("sfondo") end
+  end)
+end
+
+-- finestra resa flottante (SUPER + V) o aperta flottante più grande dello
+-- spazio libero: rimpicciolita e centrata, così non finisce sotto la barra
+-- (adatta-flottante, in hyprland/default.nix)
+hl.on("window.update_state", function(_, cambi)
+  if cambi and cambi.float then hl.exec_cmd("sleep 0.1; adatta-flottante") end
+end)
+hl.on("window.open", function()
+  hl.exec_cmd("sleep 0.2; adatta-flottante")
 end)
 
 local function finestreCambiate()

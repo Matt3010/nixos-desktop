@@ -73,7 +73,7 @@ in
       };
 
       clock = {
-        format = "{:%a %d %b  %H:%M}";
+        format = "{:L%a %d %b  %H:%M}"; # L: giorni e mesi in italiano
         tooltip-format = "<tt>{calendar}</tt>";
         locale = imp.lingua;
       };
