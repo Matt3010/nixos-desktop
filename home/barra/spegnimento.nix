@@ -9,12 +9,13 @@ in
   programs.wlogout = {
     enable = true;
     layout = [
-      { label = "lock"; action = "loginctl lock-session"; text = "Blocca"; keybind = "l"; }
-      { label = "logout"; action = "hyprctl dispatch 'hl.dsp.exit()'"; text = "Esci"; keybind = "e"; }
-      { label = "reboot"; action = "systemctl reboot"; text = "Riavvia"; keybind = "r"; }
-      { label = "shutdown"; action = "systemctl poweroff"; text = "Spegni"; keybind = "s"; }
+      { label = "lock"; action = "loginctl lock-session"; text = "󰌾  Blocca"; keybind = "l"; }
+      { label = "logout"; action = "hyprctl dispatch 'hl.dsp.exit()'"; text = "󰍃  Esci"; keybind = "e"; }
+      { label = "reboot"; action = "systemctl reboot"; text = "󰜉  Riavvia"; keybind = "r"; }
+      { label = "shutdown"; action = "systemctl poweroff"; text = "󰐥  Spegni"; keybind = "s"; }
     ];
-    # Pulsanti di solo testo, monospace
+    # Pulsanti compatti al centro: icona e nome, monospace. Si evidenzia
+    # solo quello sotto il mouse; Esc chiude
     style = ''
       * {
         font-family: "${imp.font.mono}";
@@ -28,10 +29,11 @@ in
         border-radius: ${toString imp.aspetto.arrotondamento}px;
         background-color: #${c.sfondo};
         color: #${c.testo};
-        font-size: 22px;
+        font-size: 18px;
       }
-      button:hover,
-      button:focus {
+      /* evidenziato solo quello sotto il mouse */
+      button:focus { border-color: #${c.bordo}; color: #${c.testo}; }
+      button:hover {
         border-color: #${c.accento};
         color: #${c.accento};
         background-color: #${c.sfondo};

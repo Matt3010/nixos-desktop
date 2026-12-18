@@ -8,10 +8,17 @@
 //   INIZIO primo tema del casuale, INK e BG colori dei puntini e del fondo.
 // Solo caratteri ASCII, anche nei commenti (lo chiede GLSL ES).
 // glpaper passa solo "time" (secondi dall'avvio) e "resolution".
+// Con piu' monitor "sfondo" aggiunge OFF (posizione di questo monitor nel
+// desktop, in pixel, dal basso a sinistra) e TOT (grandezza del desktop):
+// i monitor disegnano pezzi di un unico sfondo, che combacia ai bordi.
 uniform float time;
 uniform vec2 resolution;
 
-#define R resolution
+#ifndef OFF
+#define OFF vec2(0.)
+#define TOT resolution
+#endif
+#define R TOT
 #define T ((time + T0) * VEL)
 
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -210,7 +217,7 @@ float tema(float m, vec2 uv, vec2 cel) {
 }
 
 void main() {
-  vec2 fc = gl_FragCoord.xy, cel = floor(fc / PX), uv = (cel + .5) * PX / R;
+  vec2 fc = gl_FragCoord.xy + OFF, cel = floor(fc / PX), uv = (cel + .5) * PX / R;
   float l;
   if (TEMA < -.5) {
     // casuale: i temi si susseguono in un ordine che li tocca tutti;

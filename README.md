@@ -18,7 +18,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | LED RGB | Sempre spenti (OpenRGB, all'avvio e dopo la sospensione) |
 | Salvaschermo | Dopo 5 minuti barra e finestre spariscono e resta lo sfondo animato; blocco dopo 10, monitor spenti dopo 15; niente salvaschermo con un video o un gioco a schermo intero |
 | Blocco schermo | hyprlock con orologio, sopra l'ultimo fotogramma dello sfondo |
-| Sfondo | Animato a puntini, senza immagini (glpaper): 16 temi astratti o "casuale" che passa da uno all'altro; si ferma dove le finestre lo coprono, mentre giochi, a schermo bloccato o spento |
+| Sfondo | Animato a puntini, senza immagini (glpaper): 16 temi astratti o "casuale" che passa da uno all'altro; un unico sfondo su tutti e due i monitor, che combacia al bordo; si ferma quando le finestre coprono tutti e due i monitor, mentre giochi, a schermo bloccato o spento |
 | Tema | Stile terminale: palette Monocromo (o Catppuccin), angoli di 6 px e font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
 | Avvio | GRUB con NixOS e Windows |
 | Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio; priorità automatica ai programmi (ananicy-cpp) |

@@ -78,7 +78,8 @@ in
 
       "custom/power" = {
         format = "⏻";
-        on-click = "wlogout -b 4";
+        # 4 pulsanti piccoli al centro (margini in pixel)
+        on-click = "wlogout -b 4 -T 450 -B 450 -L 560 -R 560";
         tooltip-format = "Spegni, riavvia, blocca";
       };
     };

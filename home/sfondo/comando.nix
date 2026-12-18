@@ -52,8 +52,9 @@ pkgs.writeShellApplication {
         'BEGIN { printf "vec3(%.3f,%.3f,%.3f)", r/255, g/255, b/255 }'
     }
     # shader <tema> <stile> [secondi già trascorsi] [primo tema del casuale]
+    #        ["x y larghezza altezza": posto del monitor nel desktop intero]
     shader() {
-      local stile=1
+      local stile=1 ox oy tw th
       [ "$2" = ordinato ] && stile=0
       printf '%s\n' "precision highp float;" \
         "#define TEMA $(numero "$1").0" \
@@ -68,25 +69,38 @@ pkgs.writeShellApplication {
         "#define INIZIO ''${4:-0}.0" \
         "#define INK $(colore ${c.testo})" \
         "#define BG $(colore ${c.sfondoScuro})"
+      if [ -n "''${5:-}" ]; then
+        read -r ox oy tw th <<<"$5"
+        printf '%s\n' "#define OFF vec2($ox.0, $oy.0)" "#define TOT vec2($tw.0, $th.0)"
+      fi
       cat ${./puntini.frag}
     }
+    # monitori: "nome x y larghezza altezza" per riga. x e y: il monitor nel
+    # desktop (dal basso a sinistra, come lo shader); poi la grandezza di
+    # tutto il desktop. Così i monitor disegnano pezzi di un unico sfondo.
+    monitori() {
+      hyprctl monitors -j | jq -r '(map(.x) | min) as $x0 | (map(.y) | min) as $y0
+        | (map(.x + .width) | max) as $x1 | (map(.y + .height) | max) as $y1
+        | .[] | "\(.name) \(.x - $x0) \($y1 - .y - .height) \($x1 - $x0) \($y1 - $y0)"'
+    }
     # glpaper lo lancia Hyprland, così non dipende da chi ha dato il comando
-    monitori() { hyprctl monitors -j | jq -r '.[].name'; }
     # disegna <livello> <monitor> <shader>
     disegna() {
       hyprctl dispatch "hl.dsp.exec_cmd(\"${glpaper}/bin/glpaper -f ${toString s.fps} -l $1 $2 $3\")" >/dev/null
     }
-    # Ferma piano lo sfondo dei monitor che hanno almeno una finestra
-    # affiancata (o a schermo intero) nel workspace visibile: lì non si
-    # vede; fa ripartire piano gli altri. Non fa niente durante il
-    # salvaschermo o la pausa.
+    # Ferma piano lo sfondo quando tutti i monitor hanno almeno una finestra
+    # affiancata (o a schermo intero) nel workspace visibile: non si vede;
+    # altrimenti lo fa ripartire piano. Tutti i monitor insieme, così i
+    # pezzi dello sfondo restano allo stesso punto e combaciano. Non fa
+    # niente durante il salvaschermo o la pausa.
     finestre() {
       pgrep -f "glpaper .*$run/riposo" >/dev/null && return 0
       [ -e "$run/fermo" ] && return 0
-      hyprctl -j monitors | jq -r --argjson c "$(hyprctl -j clients)" -f ${./coperti.jq} |
-      while read -r segnale monitor; do
-        pkill -"$segnale" -f "glpaper .* $monitor $run/sfondo.frag" || true
-      done || true
+      local segnale=USR1
+      if hyprctl -j monitors | jq -r --argjson c "$(hyprctl -j clients)" -f ${./coperti.jq} | grep -q '^USR2'; then
+        segnale=USR2
+      fi
+      pkill -"$segnale" -f "glpaper .*$run/sfondo-" || true
     }
     # chiude i glpaper che disegnano un file; CONT perché uno fermato da
     # "pausa" non si chiuderebbe finché non riparte
@@ -118,29 +132,34 @@ pkgs.writeShellApplication {
         chiudi "$run/"
         rm -f "$run"/*.tempo
         echo $((RANDOM % ${toString (lib.length temi)})) > "$run/primo"
-        shader "$tema" "$stile" 0.0 "$(cat "$run/primo")" > "$run/sfondo.frag"
-        for m in $(monitori); do disegna background "$m" "$run/sfondo.frag"; done
+        # un file per monitor: stesso tema e stesso tempo, ognuno col suo
+        # pezzo del desktop
+        monitori | while read -r m posto; do
+          shader "$tema" "$stile" 0.0 "$(cat "$run/primo")" "$posto" > "$run/sfondo-$m.frag"
+          disegna background "$m" "$run/sfondo-$m.frag"
+        done
         sleep 0.5
         # schermo bloccato o spento (es. dopo la sospensione): fermo subito
         if [ -e "$run/fermo" ]; then
-          pkill -STOP -f "glpaper .*$run/sfondo.frag" || true
+          pkill -STOP -f "glpaper .*$run/sfondo-" || true
         else
           finestre
         fi ;;
       riposo)
         pgrep -f "glpaper .*$run/riposo" >/dev/null && exit 0
-        for m in $(monitori); do
-          # riparte dal punto in cui è lo sfondo di quel monitor (glpaper
-          # lo scrive nel file .tempo), così il passaggio non si vede
-          trascorsi=$(grep -Exs '[0-9]+\.[0-9]+' "$run/sfondo.frag.$m.tempo" || echo 0.0)
-          shader "$tema" "$stile" "$trascorsi" "$(cat "$run/primo")" > "$run/riposo-$m.frag"
+        # riparte dal punto in cui è lo sfondo (glpaper lo scrive nel file
+        # .tempo; i monitor sono allo stesso punto), così il passaggio non
+        # si vede
+        trascorsi=$(cat "$run"/sfondo-*.tempo 2>/dev/null | grep -Ex '[0-9]+\.[0-9]+' | sort -g | tail -n1 || true)
+        monitori | while read -r m posto; do
+          shader "$tema" "$stile" "''${trascorsi:-0.0}" "$(cat "$run/primo")" "$posto" > "$run/riposo-$m.frag"
           disegna overlay "$m" "$run/riposo-$m.frag"
         done
         # lo sfondo sotto non si vede: si ferma finché non torni
-        pkill -STOP -f "glpaper .*$run/sfondo.frag" || true ;;
+        pkill -STOP -f "glpaper .*$run/sfondo-" || true ;;
       sveglia)
         chiudi "$run/riposo"
-        pkill -CONT -f "glpaper .*$run/sfondo.frag" || true
+        pkill -CONT -f "glpaper .*$run/sfondo-" || true
         finestre ;;
       pausa) touch "$run/fermo"; pkill -STOP -x glpaper || true ;;
       riprendi)

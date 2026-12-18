@@ -37,7 +37,7 @@ window#waybar {
 
 /* workspace attivo "acceso", come una selezione nel terminale */
 #workspaces button {
-  color: @spento;
+  color: @testoTenue;
   background: transparent;
   padding: 0 7px;
 }
@@ -45,6 +45,8 @@ window#waybar {
   color: @sfondo;
   background: @accento;
 }
+/* workspace vuoto: grigio scuro; con finestre: grigio chiaro */
+#workspaces button.empty:not(.active) { color: @spento; }
 /* visibile sull'altro monitor: solo il numero più chiaro */
 #workspaces button.visible:not(.active) { color: @testo; }
 #workspaces button:hover { background: @superficie; }
