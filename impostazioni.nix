@@ -74,8 +74,8 @@ rec {
   # --- Schermo: minuti senza usare il PC prima di... ---
   schermo = {
     salvaschermo = 5; # resta solo lo sfondo che si muove
-    blocco = 10; # schermo bloccato
-    spegnimento = 15; # monitor spenti
+    blocco = 30; # schermo bloccato
+    spegnimento = 45; # monitor spenti
   };
 
   # --- Aggiornamenti (home/aggiornamenti.nix) ---

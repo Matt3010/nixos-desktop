@@ -4,8 +4,8 @@
 #    5 min → salvaschermo: barra e finestre spariscono, resta solo lo
 #            sfondo che si muove (home/sfondo); torna tutto appena muovi
 #            il mouse o premi un tasto
-#   10 min → blocco schermo
-#   15 min → monitor spenti
+#   30 min → blocco schermo
+#   45 min → monitor spenti
 # Lo sfondo si ferma piano anche sui monitor coperti dalle finestre
 # (home/sfondo) e riparte piano quando si scoprono.
 # Con lo schermo bloccato o spento lo sfondo si ferma (non consuma la

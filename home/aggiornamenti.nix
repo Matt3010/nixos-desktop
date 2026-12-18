@@ -119,6 +119,9 @@ let
         fine "Installazione non riuscita (vedere l'errore sopra). Il sistema precedente è ancora in uso."
       fi
       riuscito=1
+      # se l'installazione ha riavviato polkit, l'agente delle password resta
+      # collegato a quello vecchio e la finestra della password non compare più
+      systemctl --user restart hyprpolkitagent 2>/dev/null || true
       segna
       salva
 
