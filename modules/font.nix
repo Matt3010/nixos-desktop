@@ -2,7 +2,8 @@
 
 {
   fonts.packages = with pkgs; [
-    nerd-fonts.${imp.font.pacchettoMono} # terminale e icone della barra
+    nerd-fonts.${imp.font.pacchettoMono} # terminale
+    nerd-fonts.symbols-only # icone della barra: tutte della stessa grandezza
     inter # interfaccia
     noto-fonts
     noto-fonts-color-emoji
