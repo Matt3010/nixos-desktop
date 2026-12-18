@@ -28,3 +28,16 @@ hl.window_rule({
   match = { class = ".*" },
   idle_inhibit = "fullscreen",
 })
+
+---------------------------------------------------------------
+-- Workspace: 8 in tutto, 4 per monitor (come nella barra):
+-- 1-4 sul monitor sinistro (KB272HL), 5-8 su quello destro (QG271).
+-- All'accesso il sinistro parte dall'1, il destro dal 5.
+---------------------------------------------------------------
+for i = 1, 8 do
+  hl.workspace_rule({
+    workspace = tostring(i),
+    monitor = (i <= 4) and "HDMI-A-1" or "HDMI-A-2",
+    default = (i == 1 or i == 5),
+  })
+end

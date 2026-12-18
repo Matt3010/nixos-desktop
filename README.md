@@ -218,7 +218,7 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | SUPER + V | Finestra flottante |
 | SUPER + M | Mostra le finestre ridotte |
 | SUPER + L | Blocca lo schermo |
-| SUPER + 1…9 | Vai al workspace |
+| SUPER + 1…8 | Vai al workspace (1-4 monitor sinistro, 5-8 destro) |
 | SUPER + trascina | Sposta (sinistro) o ridimensiona (destro) la finestra |
 | Stamp o SUPER + SHIFT + S | Screenshot: trascina per un'area o clicca su una finestra, poi editor (frecce, testo, sfocatura) |
 | SUPER + Stamp | Screenshot di tutto il monitor, con editor |

@@ -18,7 +18,15 @@ window#waybar {
 
 .modules-left,
 .modules-right {
-  padding: 0 4px;
+  padding: 0 6px;
+}
+
+/* ogni elemento staccato dai bordi della barra: la casella accesa e
+   quella sotto il mouse non toccano il bordo */
+#workspaces button, #custom-launcher, #custom-ridotte, #custom-statistiche,
+#custom-luminosita, #custom-notturna, #tray, #pulseaudio, #clock,
+#custom-power, .dock {
+  margin: 4px 1px;
 }
 
 #custom-launcher {
@@ -37,11 +45,8 @@ window#waybar {
   color: @sfondo;
   background: @accento;
 }
-/* visibile sull'altro monitor */
-#workspaces button.visible:not(.active) {
-  color: @testo;
-  box-shadow: inset 0 -2px @testoTenue;
-}
+/* visibile sull'altro monitor: solo il numero più chiaro */
+#workspaces button.visible:not(.active) { color: @testo; }
 #workspaces button:hover { background: @superficie; }
 
 #custom-ridotte,

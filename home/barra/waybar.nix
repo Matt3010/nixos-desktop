@@ -39,9 +39,10 @@ in
 
       "hyprland/workspaces" = {
         format = "{name}";
-        # solo i workspace in uso, gli stessi su tutti e due i monitor
-        # (quello del monitor col mouse acceso, quello dell'altro sottolineato)
-        all-outputs = true;
+        # 8 workspace in tutto, 4 per monitor: 1-4 a sinistra, 5-8 a destra
+        # (legati ai monitor in hyprland/60-regole.lua). Acceso quello del
+        # monitor col mouse, più chiaro quello visibile sull'altro.
+        persistent-workspaces."*" = 4;
         on-scroll-up = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'";
         on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";
       };
