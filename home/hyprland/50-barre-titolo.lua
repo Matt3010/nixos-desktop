@@ -30,5 +30,5 @@ hl.plugin.hyprbars.add_button({
 })
 hl.plugin.hyprbars.add_button({
   bg_color = imp.colori.pulsanteRiduci, fg_color = imp.colori.sfondo, size = 13, icon = "",
-  action = "hyprctl dispatch 'hl.dsp.window.move({ workspace = \"special:ridotte\", follow = false })'",
+  action = "dock riduci", -- nasconde la finestra: torna col clic sul dock (home/barra/dock.nix)
 })

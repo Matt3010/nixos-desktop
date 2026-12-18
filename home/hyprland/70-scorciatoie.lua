@@ -16,7 +16,6 @@ hl.bind(mod .. " + Q",      hl.dsp.window.close())
 hl.bind(mod .. " + F",      hl.dsp.window.fullscreen())
 hl.bind(mod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
-hl.bind(mod .. " + M",      hl.dsp.workspace.toggle_special("ridotte"))
 -- Screenshot (home/screenshot.nix): trascina per un'area o clicca su una finestra
 hl.bind("Print",                   hl.dsp.exec_cmd("screenshot"))          -- area o finestra, con editor
 hl.bind(mod .. " + SHIFT + S",     hl.dsp.exec_cmd("screenshot"))          -- lo stesso, come su Windows

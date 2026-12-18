@@ -47,12 +47,6 @@ in
         on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";
       };
 
-      "custom/ridotte" = {
-        format = "󰖰";
-        on-click = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"ridotte\")'";
-        tooltip-format = "Finestre ridotte";
-      };
-
       "custom/notturna" = {
         exec = "luce-notturna stato";
         return-type = "json";

@@ -1,9 +1,14 @@
 { pkgs, lib, ... }:
 
 # Dock a caratteri al centro della barra, in stile terminale.
-# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, col colore
-# d'accento se è la finestra attiva. Clic: apre l'app, o passa alla sua finestra se è
-# già aperta; clic destro: apre sempre una finestra nuova (es. un altro terminale).
+# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta (anche ridotta),
+# col colore d'accento se è la finestra attiva.
+# Clic: apre l'app; se è aperta passa alla sua finestra; se è ridotta la
+# riporta dov'era, come su Windows. Clic destro: apre sempre una finestra
+# nuova (es. un altro terminale).
+# Riduci (pallino giallo nella barra del titolo): la finestra si nasconde.
+# Le finestre ridotte di app che non sono nel dock si vedono a sinistra
+# nella barra (󰖰 e il numero), solo quando ce ne sono: clic per riportarle.
 # Per aggiungere un'app, aggiungi una riga alla lista "app"
 # (il simbolo si cerca su https://www.nerdfonts.com/cheat-sheet).
 # Colori e spaziature: sezione "dock" in stile.css.
@@ -24,31 +29,77 @@ let
   # (il 9 è della luce notturna)
   segnale = 10;
 
+  # le classi del dock, in minuscolo, per riconoscere le altre app
+  classiDock = builtins.toJSON (map (a: lib.toLower a.classe) app);
+
   dock = pkgs.writeShellApplication {
     name = "dock";
-    runtimeInputs = [ pkgs.jq ];
+    runtimeInputs = with pkgs; [ jq coreutils gnugrep ];
     text = ''
       # dock stato <classe> <simbolo> <nome>  → icona per la barra (JSON)
-      # dock apri  <classe> <comando>   → apre o passa all'app
-      azione="$1"; classe="''${2:-}"
-      if [ "$azione" = "stato" ]; then
-        # confronto senza distinguere maiuscole (es. Spotify si chiama "Spotify")
-        attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // "" | ascii_downcase')
-        stato=""
-        if [ "$attiva" = "''${classe,,}" ]; then
-          stato="attiva"
-        elif hyprctl clients -j 2>/dev/null | jq -e --arg c "''${classe,,}" 'any(.[]; (.class | ascii_downcase) == $c)' >/dev/null; then
-          stato="aperta"
-        fi
-        jq -cn --arg t "$3" --arg c "$stato" --arg tip "$4" '{text: $t, class: ["dock", $c], tooltip: $tip}'
-      else
-        if hyprctl clients -j | jq -e --arg c "''${classe,,}" 'any(.[]; (.class | ascii_downcase) == $c)' >/dev/null; then
-          hyprctl dispatch "hl.dsp.focus({ window = \"class:(?i)^($classe)\$\" })"
-        else
-          # la apre Hyprland: se la barra si riavvia l'app resta aperta
-          apri "$3"
-        fi
-      fi
+      # dock apri  <classe> <comando>         → apre, passa o riporta l'app
+      # dock riduci                           → nasconde la finestra attiva
+      # dock ridotte                          → icona delle altre ridotte (JSON)
+      # dock riporta                          → riporta l'ultima delle altre
+      run="''${XDG_RUNTIME_DIR:-/tmp}"
+      # dove erano le finestre ridotte: "indirizzo workspace" per riga
+      elenco="$run/ridotte"
+      azione="$1"; classe="''${2:-}"; c="''${classe,,}"
+      finestre() { hyprctl clients -j 2>/dev/null; }
+
+      # riporta <indirizzo>: la rimette nel workspace di prima e la attiva
+      riporta() {
+        local ws
+        ws=$(grep -m1 "^$1 " "$elenco" 2>/dev/null | cut -d' ' -f2 || true)
+        [ -n "$ws" ] || ws=$(hyprctl activeworkspace -j | jq -r '.id')
+        hyprctl dispatch "hl.dsp.window.move({ workspace = \"$ws\", window = \"address:$1\" })" >/dev/null
+        hyprctl dispatch "hl.dsp.focus({ window = \"address:$1\" })" >/dev/null
+        grep -v "^$1 " "$elenco" > "$elenco.nuovo" 2>/dev/null || true
+        mv -f "$elenco.nuovo" "$elenco"
+      }
+
+      case "$azione" in
+        stato)
+          # confronto senza distinguere maiuscole (es. Spotify si chiama "Spotify")
+          attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // "" | ascii_downcase')
+          stato=""
+          if [ "$attiva" = "$c" ]; then
+            stato="attiva"
+          elif finestre | jq -e --arg c "$c" 'any(.[]; (.class | ascii_downcase) == $c)' >/dev/null; then
+            stato="aperta"
+          fi
+          jq -cn --arg t "$3" --arg c "$stato" --arg tip "$4" '{text: $t, class: ["dock", $c], tooltip: $tip}' ;;
+        apri)
+          tutte=$(finestre | jq -c --arg c "$c" '[.[] | select((.class | ascii_downcase) == $c)]')
+          visibile=$(jq -r 'map(select(.workspace.name | startswith("special:") | not)) | sort_by(.focusHistoryID) | .[0].address // ""' <<<"$tutte")
+          ridotta=$(jq -r 'map(select(.workspace.name == "special:ridotte")) | sort_by(.focusHistoryID) | .[0].address // ""' <<<"$tutte")
+          if [ -n "$visibile" ]; then
+            hyprctl dispatch "hl.dsp.focus({ window = \"address:$visibile\" })" >/dev/null
+          elif [ -n "$ridotta" ]; then
+            riporta "$ridotta"
+          else
+            # la apre Hyprland: se la barra si riavvia l'app resta aperta
+            apri "$3"
+          fi ;;
+        riduci)
+          f=$(hyprctl activewindow -j)
+          a=$(jq -r '.address // ""' <<<"$f")
+          [ -n "$a" ] || exit 0
+          echo "$a $(jq -r '.workspace.id' <<<"$f")" >> "$elenco"
+          hyprctl dispatch "hl.dsp.window.move({ workspace = \"special:ridotte\", window = \"address:$a\", follow = false })" >/dev/null
+          pkill -RTMIN+${toString segnale} waybar || true ;;
+        ridotte|riporta)
+          altre=$(finestre | jq -c --argjson dock '${classiDock}' \
+            '[.[] | select(.workspace.name == "special:ridotte" and ((.class | ascii_downcase) as $k | $dock | index($k) | not))] | sort_by(.focusHistoryID)')
+          if [ "$azione" = ridotte ]; then
+            # nessuna: testo vuoto, l'icona sparisce
+            jq -c 'if length == 0 then {text: ""} else
+              {text: "󰖰 \(length)", tooltip: ("Finestre ridotte (clic per riportarle):\n" + (map(.title) | join("\n")))} end' <<<"$altre"
+          else
+            a=$(jq -r '.[0].address // ""' <<<"$altre")
+            [ -z "$a" ] || riporta "$a"
+          fi ;;
+      esac
     '';
   };
 
@@ -65,6 +116,17 @@ in
   home.packages = [ dock ];
 
   programs.waybar.settings.mainBar =
-    { modules-center = map (a: "custom/dock-${a.id}") app; }
+    {
+      modules-center = map (a: "custom/dock-${a.id}") app;
+
+      # finestre ridotte di app che non sono nel dock: solo quando ce ne sono
+      "custom/ridotte" = {
+        exec = "dock ridotte";
+        return-type = "json";
+        interval = "once";
+        signal = segnale;
+        on-click = "dock riporta";
+      };
+    }
     // lib.listToAttrs (map modulo app);
 }
