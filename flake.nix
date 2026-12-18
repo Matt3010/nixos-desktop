@@ -20,7 +20,7 @@
     imp = import ./impostazioni.nix;
     system = "x86_64-linux";
 
-    # App prese dalla versione unstable (vedi home/apps/sviluppo.nix)
+    # App prese dalla versione unstable (vedi app.nix, es. Claude Code)
     unstable = import inputs.nixpkgs-unstable {
       inherit system;
       config.allowUnfree = true;
@@ -37,9 +37,15 @@
     };
   in {
     nixosConfigurations.${imp.hostname} = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs imp; };
+      specialArgs = { inherit inputs imp unstable; };
+      # Le parti della configurazione (ogni cartella ha un default.nix che
+      # spiega cosa contiene)
       modules = [
-        ./hosts/pc-fisso-matteo
+        ./pc/hardware-configuration.nix # generato dall'installazione: non si tocca
+        ./sistema
+        ./desktop
+        ./sviluppo
+        ./app.nix
 
         home-manager.nixosModules.home-manager
         {
@@ -50,18 +56,17 @@
           # vecchio .backup si sostituisce invece di bloccare il rebuild
           home-manager.overwriteBackup = true;
           home-manager.extraSpecialArgs = { inherit inputs imp unstable; };
-          home-manager.users.${imp.utente} = import ./home;
         }
       ];
     };
 
     # Il comando dello sfondo, compilato anche dal controllo su GitHub
-    packages.${system}.sfondo = import ./home/sfondo/comando.nix {
+    packages.${system}.sfondo = import ./desktop/sfondo/comando.nix {
       pkgs = pkgsSviluppo;
       inherit imp;
     };
 
-    # Ambienti di sviluppo: nix develop ~/nixos-desktop#<nome> (vedi ambienti.nix)
-    devShells.${system} = import ./ambienti.nix { pkgs = pkgsSviluppo; inherit imp; };
+    # Ambienti di sviluppo: nix develop ~/nixos-desktop#<nome> (vedi sviluppo/ambienti.nix)
+    devShells.${system} = import ./sviluppo/ambienti.nix { pkgs = pkgsSviluppo; inherit imp; };
   };
 }

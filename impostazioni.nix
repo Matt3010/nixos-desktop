@@ -11,15 +11,15 @@ rec {
 
   # --- Dischi ---
   # Le parti di Windows sono nascoste: NixOS non le mostra e non le apre
-  # mai, così non le può rovinare (modules/windows.nix). Si riconoscono dal
+  # mai, così non le può rovinare (sistema/windows.nix). Si riconoscono dal
   # numero di serie del disco, che non cambia mai:
   discoWindows = "50026B7782FD7C96"; # Kingston: tutto il disco
   discoHdd = "WD-WCC4M4LR9625"; # HDD: tutto tranne la partizione dati
 
-  # Sfondo animato a puntini (home/sfondo): tema e stile di partenza (poi si
+  # Sfondo animato a puntini (desktop/sfondo): tema e stile di partenza (poi si
   # cambiano dalla ricerca, "Sfondo: ..."), e i valori fissi
   sfondo = {
-    tema = "casuale"; # un nome da home/sfondo/temi.nix (onde, nuvole...) o casuale
+    tema = "casuale"; # un nome da desktop/sfondo/temi.nix (onde, nuvole...) o casuale
     stile = "grana"; # grana (puntini sparsi) o ordinato (griglia)
     puntini = 4; # grandezza dei puntini, in pixel
     velocita = 1.0; # 0.5 metà, 2.0 il doppio
@@ -35,7 +35,28 @@ rec {
   # HDD da 2 TB: la partizione di NixOS (il resto è A: di Windows, nascosto)
   hdd = {
     dati = "dati"; # la sua etichetta (ext4, la crei con GParted)
-    cartella = "/mnt/dati"; # dove si apre: giochi Steam, Docker, download, emulatori Android
+    cartella = "/mnt/dati"; # dove si apre
+  };
+
+  # --- Posti: dove finisce ogni cosa ---
+  # Le cose grandi sull'HDD, il resto sull'SSD (nella tua home, veloce).
+  # Cambi un percorso, lanci  applica , e tutto segue: le cartelle nuove si
+  # creano da sole, ma i file già salvati non si spostano (spostali tu).
+  # I dati dei programmi (impostazioni, chat, cache) restano in ~/.config,
+  # ~/.local/share e ~/.cache: sono piccoli e sull'SSD le app sono veloci.
+  posti = {
+    # sull'HDD
+    giochi = "${hdd.cartella}/Giochi"; # Steam: va scelta una volta in Steam (README)
+    docker = "${hdd.cartella}/docker"; # immagini e volumi di Docker
+    scaricati = "${hdd.cartella}/Scaricati"; # i download di Chrome e delle altre app
+    android = "${hdd.cartella}/Android"; # emulatori Android
+    # sull'SSD, nella home
+    progetti = "/home/${utente}/Progetti";
+    documenti = "/home/${utente}/Documenti";
+    immagini = "/home/${utente}/Immagini";
+    screenshot = "/home/${utente}/Immagini/Screenshot";
+    video = "/home/${utente}/Video";
+    musica = "/home/${utente}/Musica";
   };
 
   # --- Lingua e tastiera ---
@@ -78,7 +99,7 @@ rec {
     spegnimento = 45; # monitor spenti
   };
 
-  # --- Aggiornamenti (home/aggiornamenti.nix) ---
+  # --- Aggiornamenti (sistema/aggiornamenti.nix) ---
   aggiornamenti = {
     promemoria = 14; # giorni senza aggiornare prima del promemoria
     versioni = 5; # versioni del sistema tenute per tornare indietro

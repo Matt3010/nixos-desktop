@@ -1,0 +1,55 @@
+---------------------------------------------------------------
+-- Scorciatoie (facoltative: tutto si fa anche col mouse)
+---------------------------------------------------------------
+hl.config({
+  input = {
+    kb_layout = imp.tastiera, -- impostazioni.nix
+    follow_mouse = 1,
+    numlock_by_default = true, -- tastierino numerico acceso, come su Windows
+  },
+})
+
+local mod = "SUPER"
+hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("kitty"))
+hl.bind(mod .. " + SPACE",  hl.dsp.exec_cmd("vicinae toggle"))  -- barra di ricerca stile Spotlight
+hl.bind(mod .. " + E",      hl.dsp.exec_cmd("nautilus"))
+hl.bind(mod .. " + Q",      hl.dsp.window.close())
+hl.bind(mod .. " + F",      hl.dsp.window.fullscreen())
+-- Come su Windows: SUPER+V appunti, SUPER+. emoji, ALT+TAB finestre aperte
+hl.bind(mod .. " + V",      hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
+hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
+hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-windows"))
+hl.bind(mod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" })) -- finestra libera / affiancata
+hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
+hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
+-- Screenshot (desktop/screenshot.nix): trascina per un'area o clicca su una finestra
+hl.bind("Print",                   hl.dsp.exec_cmd("screenshot"))          -- area o finestra, con editor
+hl.bind(mod .. " + SHIFT + S",     hl.dsp.exec_cmd("screenshot"))          -- lo stesso, come su Windows
+hl.bind("SHIFT + Print",           hl.dsp.exec_cmd("screenshot appunti"))  -- area o finestra, subito negli appunti
+hl.bind(mod .. " + Print",         hl.dsp.exec_cmd("screenshot schermo"))  -- tutto il monitor, con editor
+
+hl.bind(mod .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mod .. " + up",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+for i = 1, 8 do -- 8 workspace, come nella barra
+  hl.bind(mod .. " + " .. i,         hl.dsp.focus({ workspace = i }))
+  hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+end
+
+-- SUPER + trascina: sposta / ridimensiona da qualsiasi punto della finestra
+hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+-- SUPER + rotella: cambia workspace
+hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
+-- Tasti multimediali: Spotify, Chrome, VLC...
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })

@@ -7,7 +7,7 @@ host=$(nix eval --raw --impure --expr '(import ./impostazioni.nix).hostname')
 
 # Prima dell'installazione il repository non ha ancora la configurazione
 # hardware del PC: ne usa una d'esempio solo per il controllo.
-hw="hosts/$host/hardware-configuration.nix"
+hw="pc/hardware-configuration.nix"
 if [ ! -f "$hw" ]; then
   cat > "$hw" <<'FINE'
 { lib, ... }: {
@@ -32,11 +32,11 @@ done
 
 echo "== File Lua di Hyprland"
 # stessa versione di Lua di Hyprland, presa dal flake.lock
-nix shell --inputs-from . nixpkgs#lua5_5 -c sh -c 'for f in home/hyprland/*.lua; do luac -p "$f" || exit 1; done'
+nix shell --inputs-from . nixpkgs#lua5_5 -c sh -c 'for f in desktop/hyprland/*.lua; do luac -p "$f" || exit 1; done'
 
 echo "== Sfondo a puntini"
 # lo shader deve avere solo caratteri ASCII, anche nei commenti
-if LC_ALL=C grep -n '[^ -~	]' home/sfondo/puntini.frag; then
+if LC_ALL=C grep -n '[^ -~	]' desktop/sfondo/puntini.frag; then
   echo "puntini.frag: caratteri non ASCII (accenti?) nelle righe sopra"; exit 1
 fi
 # compila il comando (controlla lo script e la modifica a glpaper) e
@@ -54,7 +54,7 @@ nix shell --inputs-from . nixpkgs#glslang -c bash -c '
 echo "$(echo "$temi" | wc -l) temi × 2 stili"
 # quali monitor sono coperti dalle finestre: DP-1 ha una finestra
 # affiancata, HDMI-A-1 solo una fluttuante, DP-2 una tra le ridotte aperte
-risultato=$(nix shell --inputs-from . nixpkgs#jq -c jq -r -f home/sfondo/coperti.jq --argjson c '[
+risultato=$(nix shell --inputs-from . nixpkgs#jq -c jq -r -f desktop/sfondo/coperti.jq --argjson c '[
   {"mapped":true,"hidden":false,"floating":false,"fullscreen":0,"workspace":{"address":"0xa"}},
   {"mapped":true,"hidden":false,"floating":true,"fullscreen":0,"workspace":{"address":"0xb"}},
   {"mapped":true,"hidden":false,"floating":false,"fullscreen":0,"workspace":{"address":"0xs"}},
@@ -72,12 +72,12 @@ USR1 DP-2"
 [ "$risultato" = "$atteso" ] || { echo "coperti.jq sbagliato:"; echo "$risultato"; exit 1; }
 echo "monitor coperti dalle finestre: ok"
 echo "== Script"
-# compila i comandi scritti qui (aggiorna-sistema, dock...): controlla anche
+# compila i comandi scritti qui (aggiorna-sistema, dock, applica...): controlla anche
 # lo script con shellcheck
 utente=$(nix eval --raw --impure --expr '(import ./impostazioni.nix).utente')
 nix build --no-link --impure --expr "
   let hm = (builtins.getFlake \"git+file://$(pwd)\").nixosConfigurations.$host.config.home-manager.users.$utente;
-      l = builtins.filter (p: builtins.elem (p.name or \"\") [ \"aggiorna-sistema\" \"promemoria-aggiornamenti\" \"dock\" \"temp-gpu\" \"luminosita\" ]) hm.home.packages;
-  in assert builtins.length l == 5; l"
-echo "aggiorna-sistema, promemoria-aggiornamenti, dock, temp-gpu, luminosita"
+      l = builtins.filter (p: builtins.elem (p.name or \"\") [ \"aggiorna-sistema\" \"promemoria-aggiornamenti\" \"dock\" \"statistiche\" \"luminosita\" \"applica\" \"cerca-app\" \"salva-config\" ]) hm.home.packages;
+  in assert builtins.length l == 8; l"
+echo "aggiorna-sistema, promemoria-aggiornamenti, dock, statistiche, luminosita, applica, cerca-app, salva-config"
 echo "tutto a posto"

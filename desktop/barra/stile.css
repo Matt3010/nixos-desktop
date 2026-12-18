@@ -1,0 +1,108 @@
+/* Barra in stile terminale: un'unica striscia, font monospace.
+   I colori (@sfondo, @accento, ...) vengono da colori.nix; font e
+   arrotondamento da impostazioni.nix, inseriti da waybar.nix al posto
+   dei segnaposto tra chiocciole. */
+* {
+  font-family: "@FONT@";
+  font-size: 13px;
+  border: none;
+  border-radius: @ARROTONDAMENTO@px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: @sfondo;
+  border: 1px solid @bordo;
+  color: @testo;
+}
+
+.modules-left,
+.modules-right {
+  padding: 0 6px;
+}
+
+/* ogni elemento staccato dai bordi della barra: la casella accesa e
+   quella sotto il mouse non toccano il bordo */
+#workspaces button, #custom-launcher, #custom-ridotte, #custom-statistiche,
+#custom-luminosita, #custom-notturna, #tray, #pulseaudio, #clock,
+#custom-power, .dock {
+  margin: 4px 1px;
+}
+
+#custom-launcher {
+  color: @accento;
+  padding: 0 12px 0 10px; /* stessa distanza dal bordo del pulsante ⏻ a destra */
+}
+
+/* workspace attivo "acceso", come una selezione nel terminale */
+#workspaces button {
+  color: @testoTenue;
+  background: transparent;
+  padding: 0 7px;
+}
+#workspaces button.active {
+  color: @sfondo;
+  background: @accento;
+}
+/* workspace vuoto: grigio scuro; con finestre: grigio chiaro */
+#workspaces button.empty:not(.active) { color: @spento; }
+/* visibile sull'altro monitor: solo il numero più chiaro */
+#workspaces button.visible:not(.active) { color: @testo; }
+#workspaces button:hover { background: @superficie; }
+
+#custom-ridotte,
+#custom-luminosita,
+#custom-notturna,
+#tray,
+#pulseaudio,
+#clock {
+  padding: 0 10px;
+}
+#custom-ridotte:hover,
+#custom-luminosita:hover,
+#custom-notturna:hover,
+#pulseaudio:hover,
+#custom-power:hover { background: @superficie; }
+
+/* luce notturna spenta: luna grigia */
+#custom-notturna.spenta { color: @spento; }
+
+#custom-power {
+  color: @rosso;
+  padding: 0 10px;
+}
+
+/* statistiche (desktop/barra/statistiche.nix) */
+#custom-separatore { color: @bordo; padding: 0 6px; }
+#custom-statistiche {
+  color: @testoTenue;
+  padding: 0 8px;
+}
+#custom-statistiche:hover { background: @superficie; }
+#custom-statistiche.warning { color: @giallo; }
+#custom-statistiche.critical { color: @rosso; }
+
+/* dock (desktop/barra/dock.nix): spenta chiusa, tenue aperta, accento attiva,
+   colore del pallino riduci se ridotta */
+.dock { padding: 0 9px; color: @spento; }
+.dock.aperta { color: @testoTenue; }
+.dock.attiva { color: @accento; }
+.dock.ridotta { color: @pulsanteRiduci; }
+.dock:hover { background: @superficie; }
+
+/* icone: font di soli simboli, così hanno tutte la stessa grandezza e
+   stanno sulla stessa linea (nel font Mono alcune sono rimpicciolite per
+   stare in una casella). I numeri accanto (es. 󰖰 2) restano nel font
+   normale. */
+#custom-launcher, .dock, #custom-ridotte, #custom-luminosita,
+#custom-notturna, #pulseaudio, #custom-power {
+  font-family: "Symbols Nerd Font", "@FONT@";
+  font-size: 15px;
+  /* i simboli stanno 1 px più in alto del testo: li si abbassa */
+  padding-top: 2px;
+}
+
+tooltip {
+  background: @sfondo;
+  border: 1px solid @bordo;
+}

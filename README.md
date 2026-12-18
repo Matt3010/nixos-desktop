@@ -10,13 +10,13 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Barra in alto | Waybar: app, workspace, finestre ridotte di app fuori dal dock (solo se ce ne sono), statistiche (CPU e RAM; temperature passando col mouse, nella barra solo se critiche; clic per btop), icone, volume, orologio, spegnimento |
 | Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, col colore d'accento attiva; clic apre o passa all'app, clic destro apre una finestra nuova |
 | Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
-| Barre del titolo | hyprbars: riduci (come su Windows: la finestra torna col clic sulla sua app nel dock), ingrandisci, chiudi; trascina per spostare. Su tutte le finestre: le app GNOME, Chrome e VS Code non mostrano i loro pulsanti (home/pulsanti-app.nix) |
+| Barre del titolo | hyprbars: riduci (come su Windows: la finestra torna col clic sulla sua app nel dock), ingrandisci, chiudi; trascina per spostare. Su tutte le finestre: le app GNOME, Chrome e VS Code non mostrano i loro pulsanti (desktop/pulsanti-app.nix) |
 | Login | ReGreet dentro un piccolo Hyprland, con lo sfondo animato a puntini |
 | Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
 | Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
 | Luminosità | Icona 󰖨 nella barra: rotella per cambiarla, clic per portare tutti e due i monitor a 30, 60 o 100% (ddcutil) |
 | LED RGB | Sempre spenti (OpenRGB, all'avvio e dopo la sospensione) |
-| Salvaschermo | Dopo 5 minuti barra e finestre spariscono e resta lo sfondo animato; blocco dopo 10, monitor spenti dopo 15; niente salvaschermo con un video o un gioco a schermo intero |
+| Salvaschermo | Dopo 5 minuti barra e finestre spariscono e resta lo sfondo animato; blocco dopo 30, monitor spenti dopo 45; niente salvaschermo con un video o un gioco a schermo intero |
 | Blocco schermo | hyprlock con orologio, sopra l'ultimo fotogramma dello sfondo |
 | Sfondo | Animato a puntini, senza immagini (glpaper): 16 temi astratti o "casuale" che passa da uno all'altro; un unico sfondo su tutti e due i monitor, che combacia al bordo; si ferma quando le finestre coprono tutti e due i monitor, mentre giochi, a schermo bloccato o spento |
 | Tema | Stile terminale: palette Monocromo (o Catppuccin), angoli di 6 px e font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
@@ -28,67 +28,52 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Giochi | Steam, GameMode |
 | App | Chrome, Discord, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
-| Dischi | Parte ext4 dell'HDD montata all'avvio in `/mnt/dati` (giochi e Docker); chiavette montate in automatico (udiskie); dischi di Windows nascosti, nessun disco condiviso |
+| Dischi | Parte ext4 dell'HDD montata all'avvio in `/mnt/dati` (giochi, Docker, download, emulatori Android: `posti` in `impostazioni.nix`); chiavette montate in automatico (udiskie); dischi di Windows nascosti, nessun disco condiviso |
 | Salute dei dischi | smartd controlla SSD e HDD, test brevi ogni giorno e lunghi ogni settimana, notifica se un disco peggiora |
 | Aggiornamenti | A mano, quando vuoi: "Aggiorna il sistema" ti mostra prima le modifiche nuove su GitHub e i programmi che cambiano versione, e installa solo se confermi; se qualcosa va storto il sistema resta com'era. Promemoria dopo 2 settimane senza aggiornare |
 | Ordine | Progetti in `~/Progetti`; ogni settimana si cancellano le versioni del sistema oltre le ultime 5 e le immagini Docker inutili; le cache non usate da 30 giorni si cancellano da sole |
 | Aprire i file | Loupe (immagini), Papers (PDF), File Roller (archivi) |
-| Programmi esterni | AppImage (per la Craft App Suite) e Flatpak con GNOME Software |
+| Programmi esterni | AppImage (per la Craft App Suite) e Flathub, scelti in `app.nix` |
 
 ## Struttura
 
-Un file per componente: per cambiare qualcosa apri il file con il suo nome. I valori usati in più punti stanno in due file soli:
-
-- **`impostazioni.nix`**: utente, email, tastiera, font, arrotondamento degli angoli, bordi e spazi, altezza della barra, luce notturna, palette in uso.
-- **`colori.nix`**: le palette (Monocromo, Catppuccin). Per cambiare colori a tutto il desktop basta cambiare `palette = "..."` in `impostazioni.nix`.
+Cinque posti, e in ognuno il file `default.nix` spiega cosa c'è dentro:
 
 ```
-impostazioni.nix                valori condivisi da tutto il desktop
-colori.nix                      palette di colori
-flake.nix                       ingressi (NixOS 26.11, Home Manager, unstable per poche app), host e ambienti
-ambienti.nix                    ambienti di sviluppo (node, rust, android...)
-hosts/pc-fisso-matteo/          avvio dual boot, rete, lingua, utente
-modules/                        sistema
-  hyprland.nix                  Hyprland e servizi del desktop
-  login.nix                     login grafico ReGreet, in Hyprland con lo sfondo animato
-  audio.nix  bluetooth.nix  font.nix
-  mouse.nix                     Piper per il G502
-  memoria.nix                   swap compresso in RAM (zram)
-  priorita.nix                  priorità automatica ai programmi (ananicy-cpp)
-  portachiavi.nix               gnome-keyring per password e accessi
-  cpu.nix                       Ryzen 7 5800X: amd-pstate, profili energetici
-  nvidia.nix                    driver GTX 1060
-  giochi.nix                    Steam e GameMode
-  sviluppo.nix                  Docker (con docker compose) e nix-ld
-  appimage.nix                  esecuzione delle AppImage
-  flatpak.nix                   Flathub e GNOME Software
-  windows.nix                   dischi NTFS e partizione di Windows nascosta
-  hdd.nix                       HDD: /mnt/dati (ext4)
-  salute-dischi.nix             smartd: controllo dei dischi con notifica
-home/                           utente (Home Manager)
-  hyprland/                     Hyprland in Lua, un file per sezione
-    10-monitor.lua  30-avvio.lua  40-aspetto.lua
-    50-barre-titolo.lua  60-regole.lua  70-scorciatoie.lua
-  barra/                        barra in alto
-    waybar.nix  stile.css       barra unica (lati)
-    dock.nix                    dock a caratteri al centro della barra
-    statistiche.nix             CPU, RAM, temperature e disco
-    icone.nix                   Bluetooth
-    spegnimento.nix             menu ⏻
-  apps/                         browser, sviluppo, comunicazione, multimedia, sistema, file
-  ambienti.nix                  direnv: accende l'ambiente giusto nei progetti
-  git.nix                       identità Git e agente SSH
-  dischi.nix                    montaggio automatico di dischi e chiavette
-  cartelle.nix                  ~/Progetti, pulizia della cache
-  screenshot.nix                editor degli screenshot (Satty)
-  luce-notturna.nix             luce notturna sempre accesa
-  ricerca.nix                   ricerca stile Spotlight (Vicinae)
-  terminale.nix  tema.nix  notifiche.nix
-  sfondo/                       sfondo animato: shader (puntini.frag), temi (temi.nix) e comando "sfondo"
-  salvaschermo.nix  blocco.nix
-  permessi.nix                  richiesta della password per le app grafiche
-  aggiornamenti.nix             "Aggiorna il sistema" e promemoria
+impostazioni.nix    valori usati ovunque: utente, colori, font, spazi, sfondo,
+                    tempi dello schermo, posti (dove finiscono giochi, download...)
+colori.nix          le palette di colori
+app.nix             TUTTI i programmi installati, anche quelli di Flathub
+desktop/            tutto quello che vedi: finestre, barra e dock, sfondo, login,
+                    blocco, notifiche, screenshot, ricerca, tema
+sistema/            il PC: avvio, driver, dischi, audio, rete, aggiornamenti,
+                    comandi (applica, cerca-app, salva-config)
+sviluppo/           Docker, Git e gli ambienti di sviluppo (node, rust, android...)
+pc/                 hardware-configuration.nix: generato dall'installazione, non si tocca
+flake.nix           da dove arrivano i pacchetti (NixOS 26.11, Home Manager); non serve toccarlo
 ```
+
+## Come fare per…
+
+Dopo ogni modifica lancia **`applica`** nel terminale (o SUPER + Spazio → "Applica le modifiche"). Se c'è un errore il sistema resta com'era, e `applica` dice in che file e riga guardare. Quando va tutto bene, **`salva-config "cosa hai cambiato"`** salva le modifiche su GitHub.
+
+| Voglio… | Cosa fare |
+| --- | --- |
+| Installare un programma | `cerca-app nome` → copia il nome trovato in una lista di **`app.nix`** → `applica` |
+| Togliere un programma | cancella la sua riga in `app.nix` → `applica` |
+| Un programma che c'è solo su Flathub | `cerca-app nome` → il suo ID (es. `com.obsproject.Studio`) nella lista `flathub` in fondo ad `app.nix` → `applica` (si installa in sottofondo, in un paio di minuti) |
+| Un programma distribuito come AppImage | scaricalo, `chmod +x file.AppImage` e aprilo: non va scritto in nessun file |
+| Un'icona nel dock | una riga nella lista in `desktop/barra/dock.nix` (le altre righe fanno da esempio) |
+| Una scorciatoia da tastiera | `desktop/hyprland/70-scorciatoie.lua` (le altre righe fanno da esempio) |
+| Cambiare colori, font, angoli, spazi | `impostazioni.nix` (e `colori.nix` per le palette) |
+| Cambiare dove vanno giochi, download, screenshot… | `impostazioni.nix`, sezione `posti`. Le cartelle nuove si creano da sole; i file già salvati vanno spostati a mano |
+| Cambiare i tempi di salvaschermo, blocco, spegnimento | `impostazioni.nix`, sezione `schermo` |
+| Cambiare lo sfondo | SUPER + Spazio → "Sfondo"; i valori fissi in `impostazioni.nix`, sezione `sfondo` |
+| Un ambiente di sviluppo in un progetto | nella cartella del progetto crea `.envrc` con `use flake ~/nixos-desktop#node` (o `rust`, `android`, `go`, `python`, `flutter`, `laravel`) e lancia una volta `direnv allow` |
+| Annullare modifiche non ancora salvate | `git -C ~/nixos-desktop restore .` e poi `applica` |
+| Trovare un file della configurazione | il file ha il nome della cosa (`notifiche.nix`, `audio.nix`…); altrimenti `grep -ril parola ~/nixos-desktop` |
+
+**Dove finiscono le cose**: i programmi in `/nix/store` (sull'SSD, gestito da NixOS: non si tocca a mano); i loro dati e impostazioni in `~/.config`, `~/.local/share` e `~/.cache` (sull'SSD, veloce); le cose grandi sull'HDD in `/mnt/dati` (giochi, Docker, download, emulatori Android). Tutti i percorsi sono in `impostazioni.nix` → `posti`.
 
 ## Prima di installare (su Windows)
 
@@ -119,8 +104,8 @@ Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi
    ```
 5. Aggiungi la configurazione hardware di questo PC (un flake vede solo i file aggiunti a git):
    ```
-   cp /etc/nixos/hardware-configuration.nix hosts/pc-fisso-matteo/
-   git add hosts/pc-fisso-matteo/hardware-configuration.nix
+   cp /etc/nixos/hardware-configuration.nix pc/
+   git add pc/hardware-configuration.nix
    ```
 6. Controlla la versione: `grep stateVersion /etc/nixos/configuration.nix`. Se non dice `26.11`, scrivi quel valore in `impostazioni.nix` (`stateVersion`).
 7. Applica la tua configurazione (dura 20-60 minuti: scarica diversi GB e compila il driver NVIDIA, è normale; l'avviso "Git tree … is dirty" è normale):
@@ -146,36 +131,22 @@ Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi
    (alla domanda rispondi `yes`).
 4. Salva la configurazione hardware su GitHub (finché non lo fai, l'aggiornamento te lo ricorda come modifica non salvata):
    ```
-   git -C ~/nixos-desktop commit -m "Configurazione hardware"
-   git -C ~/nixos-desktop push
+   salva-config "Configurazione hardware"
    ```
    Se un giorno reinstalli, rifai i passi 5-7 dell'installazione: il file nuovo sostituisce questo (i dischi riformattati cambiano identificativi).
 5. **Steam**: aprilo, accedi, poi Impostazioni → Archiviazione → aggiungi la cartella **/mnt/dati/Giochi** e rendila predefinita (⋯ → Rendi predefinita): così i giochi vanno sull'HDD e non riempiono l'SSD.
 
 ## Dopo il primo avvio
 
-- **Giochi sull'HDD**: in Steam, Impostazioni → Archiviazione → aggiungi la cartella `/mnt/dati/Giochi`.
-- **Ambienti di sviluppo**: nella cartella di un progetto crea `.envrc` con la riga `use flake ~/nixos-desktop#node` (o `rust`, `android`, `go`, `python`, `flutter`, `laravel`) e lancia una volta `direnv allow`. Da lì l'ambiente si accende entrando nella cartella. La prima volta scarica gli strumenti; l'ambiente `android` contiene anche l'SDK e l'emulatore, ed è il più pesante.
 - **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva (Apply): la scelta finisce in `~/.config/hypr/monitors.conf` e vale anche ai prossimi accessi.
-- **Dock**: le app si aggiungono o tolgono nella lista in `home/barra/dock.nix`.
-- **Colori, font, angoli**: in `impostazioni.nix` e `colori.nix`; tema delle app, icone e cursore in `home/tema.nix`.
-- **Sfondo**: SUPER + Spazio → scrivi "Sfondo" e scegli un tema (Onde, Nuvole, Casuale...) o lo stile dei puntini (Grana, Ordinato). Grandezza, velocità, contrasto e durata dei temi in `impostazioni.nix`, sezione `sfondo`.
-
-## App installate a mano
-
-Le app di nixpkgs si aggiungono nei file di `home/apps/`. Per quelle che non ci sono:
-
-- **AppImage**: scarica il file dal sito del programma, `chmod +x` e aprilo.
-- **Flatpak**: apri "Software" (SUPER + Spazio) e installa da Flathub, oppure `flatpak install flathub <nome>`.
-
-Restano installate a ogni rebuild, ma non sono salvate nel repository: dopo una reinstallazione da zero vanno rimesse a mano.
+- Per tutto il resto (programmi, dock, colori, ambienti di sviluppo…) vedi **Come fare per…** qui sopra.
 
 ## Craft App Suite
 
 Non è in nixpkgs, si installa con il suo launcher:
 
 1. Scarica `craft-launcher` in formato **AppImage** dalle release di [github.com/storytold](https://github.com/storytold).
-2. Rendilo eseguibile: `chmod +x /mnt/dati/Scaricati/craft-launcher*.AppImage`
+2. Rendilo eseguibile: `chmod +x /mnt/dati/Scaricati/craft-launcher*.AppImage` (la cartella Scaricati, in `posti`)
 3. Aprilo e installa le app che ti servono: finiscono in `~/Applications`.
 
 I pacchetti .deb e .rpm non funzionano su NixOS: usa sempre le AppImage.
@@ -188,9 +159,9 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 
 | Operazione | Comando |
 | --- | --- |
-| Applicare una modifica | `sudo nixos-rebuild switch --flake ~/nixos-desktop#pc-fisso-matteo` |
-| Salvare una modifica su GitHub | `git -C ~/nixos-desktop commit -am "cosa hai cambiato"` e poi `git -C ~/nixos-desktop push` |
-| Aggiungere un file nuovo | `git -C ~/nixos-desktop add percorso/del/file.nix` prima di applicare (un file non aggiunto a git per NixOS non esiste) |
+| Applicare una modifica | `applica` (o SUPER + Spazio → "Applica le modifiche") |
+| Salvare le modifiche su GitHub | `salva-config "cosa hai cambiato"` |
+| Cercare un programma da installare | `cerca-app nome` |
 | Aggiornare tutto | SUPER + Spazio → "Aggiorna il sistema" (o clic sul promemoria): mostra cosa cambia e chiede prima di installare |
 | Tornare alla versione precedente | vedi "Se il PC non parte dopo un aggiornamento" qui sotto |
 
