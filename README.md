@@ -220,5 +220,6 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | SUPER + L | Blocca lo schermo |
 | SUPER + 1…9 | Vai al workspace |
 | SUPER + trascina | Sposta (sinistro) o ridimensiona (destro) la finestra |
-| Stamp | Screenshot di un'area con editor (frecce, testo, sfocatura) |
-| SHIFT + Stamp | Screenshot di un'area subito negli appunti |
+| Stamp o SUPER + SHIFT + S | Screenshot: trascina per un'area o clicca su una finestra, poi editor (frecce, testo, sfocatura) |
+| SUPER + Stamp | Screenshot di tutto il monitor, con editor |
+| SHIFT + Stamp | Screenshot di un'area o finestra subito negli appunti |

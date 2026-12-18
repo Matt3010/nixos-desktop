@@ -17,8 +17,11 @@ hl.bind(mod .. " + F",      hl.dsp.window.fullscreen())
 hl.bind(mod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mod .. " + M",      hl.dsp.workspace.toggle_special("ridotte"))
-hl.bind("Print",           hl.dsp.exec_cmd("grim -g \"$(slurp)\" -t ppm - | satty --filename -"))  -- screenshot con editor
-hl.bind("SHIFT + Print",   hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))                     -- screenshot diretto negli appunti
+-- Screenshot (home/screenshot.nix): trascina per un'area o clicca su una finestra
+hl.bind("Print",                   hl.dsp.exec_cmd("screenshot"))          -- area o finestra, con editor
+hl.bind(mod .. " + SHIFT + S",     hl.dsp.exec_cmd("screenshot"))          -- lo stesso, come su Windows
+hl.bind("SHIFT + Print",           hl.dsp.exec_cmd("screenshot appunti"))  -- area o finestra, subito negli appunti
+hl.bind(mod .. " + Print",         hl.dsp.exec_cmd("screenshot schermo"))  -- tutto il monitor, con editor
 
 hl.bind(mod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
