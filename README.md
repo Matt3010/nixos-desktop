@@ -156,7 +156,7 @@ Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi
 
 - **Giochi sull'HDD**: in Steam, Impostazioni → Archiviazione → aggiungi la cartella `/mnt/dati/Giochi`.
 - **Ambienti di sviluppo**: nella cartella di un progetto crea `.envrc` con la riga `use flake ~/nixos-desktop#node` (o `rust`, `android`, `go`, `python`, `flutter`, `laravel`) e lancia una volta `direnv allow`. Da lì l'ambiente si accende entrando nella cartella. La prima volta scarica gli strumenti; l'ambiente `android` contiene anche l'SDK e l'emulatore, ed è il più pesante.
-- **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva.
+- **Monitor**: apri `nwg-displays` (SUPER + Spazio, scrivi "nwg-displays"), trascina i monitor nella posizione reale e salva (Apply): la scelta finisce in `~/.config/hypr/monitors.conf` e vale anche ai prossimi accessi.
 - **Dock**: le app si aggiungono o tolgono nella lista in `home/barra/dock.nix`.
 - **Colori, font, angoli**: in `impostazioni.nix` e `colori.nix`; tema delle app, icone e cursore in `home/tema.nix`.
 - **Sfondo**: SUPER + Spazio → scrivi "Sfondo" e scegli un tema (Onde, Nuvole, Casuale...) o lo stile dei puntini (Grana, Ordinato). Grandezza, velocità, contrasto e durata dei temi in `impostazioni.nix`, sezione `sfondo`.
