@@ -36,7 +36,7 @@ let
 in
 
 {
-  home.packages = [ apri adattaFlottante ];
+  home.packages = [ apri adattaFlottante pkgs.playerctl pkgs.hyprpicker ];
 
   wayland.windowManager.hyprland = {
     enable = true;

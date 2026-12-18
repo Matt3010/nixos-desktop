@@ -12,7 +12,7 @@ let
     ${pkgs.util-linux}/bin/runuser -u ${imp.utente} -- \
       ${pkgs.coreutils}/bin/env DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
       ${pkgs.libnotify}/bin/notify-send -u critical -a "Salute dei dischi" \
-        "Disco $SMARTD_DEVICESTRING: possibile guasto" "$SMARTD_MESSAGE"
+        "Possibile guasto del disco $SMARTD_DEVICESTRING" "$SMARTD_MESSAGE"
   '';
 in
 {

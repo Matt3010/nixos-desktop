@@ -215,7 +215,12 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | SUPER + E | File manager |
 | SUPER + Q | Chiudi finestra |
 | SUPER + F | Schermo intero |
-| SUPER + V | Finestra flottante |
+| SUPER + V | Cronologia degli appunti (come su Windows) |
+| SUPER + . | Emoji |
+| ALT + Tab | Elenco delle finestre aperte, per passare da una all'altra |
+| SUPER + SHIFT + V | Finestra libera / affiancata |
+| SUPER + SHIFT + C | Prendi un colore dallo schermo (codice negli appunti) |
+| Play, Avanti, Indietro | Musica e video (Spotify, Chrome, VLC...) |
 | SUPER + L | Blocca lo schermo |
 | SUPER + 1…8 | Vai al workspace (1-4 monitor sinistro, 5-8 destro) |
 | SUPER + trascina | Sposta (sinistro) o ridimensiona (destro) la finestra |

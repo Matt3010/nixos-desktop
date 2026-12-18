@@ -17,7 +17,7 @@ for _, evento in ipairs({ "monitor.added", "monitor.layout_changed" }) do
   end)
 end
 
--- finestra resa flottante (SUPER + V) o aperta flottante più grande dello
+-- finestra resa flottante (SUPER + SHIFT + V) o aperta flottante più grande dello
 -- spazio libero: rimpicciolita e centrata, così non finisce sotto la barra
 -- (adatta-flottante, in hyprland/default.nix)
 hl.on("window.update_state", function(_, cambi)

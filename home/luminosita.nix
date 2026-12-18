@@ -27,8 +27,16 @@ let
           d && /I2C bus:/ { sub(/.*\/dev\/i2c-/, ""); print $1 }' > "$elenco"
       fi
       case "''${1:-}" in
-        +) valore=("+" ${toString imp.passoLuminosita}) ;;
-        -) valore=("-" ${toString imp.passoLuminosita}) ;;
+        # rotella: si parte dal primo monitor e si portano tutti allo stesso
+        # valore, così restano uguali anche se prima non lo erano
+        +|-)
+          ora=$(ddcutil --bus "$(head -1 "$elenco")" getvcp 10 --brief 2>/dev/null | awk '{print $4}')
+          ora=''${ora:-100}
+          if [ "$1" = + ]; then ora=$((ora + ${toString imp.passoLuminosita})); else ora=$((ora - ${toString imp.passoLuminosita})); fi
+          [ "$ora" -gt 100 ] && ora=100
+          [ "$ora" -lt 0 ] && ora=0
+          echo "$ora" > "$run/luminosita.livello"
+          valore=("$ora") ;;
         # clic: tutti i monitor allo stesso livello, a giro 30 → 60 → 100
         giro)
           livello=$(cat "$run/luminosita.livello" 2>/dev/null || echo 100)
@@ -56,6 +64,6 @@ in
     on-scroll-up = "luminosita +";
     on-scroll-down = "luminosita -";
     on-click = "luminosita giro";
-    tooltip-format = "Luminosità dei monitor: rotella per cambiarla, clic per 30 / 60 / 100%";
+    tooltip-format = "Luminosità";
   };
 }

@@ -8,15 +8,15 @@ let
   hyprland = config.programs.hyprland.package;
   hm = config.home-manager.users.${imp.utente};
   sfondo = import ../home/sfondo/comando.nix { inherit pkgs imp; };
-  shader = pkgs.runCommand "sfondo-login.frag" { } ''
-    ${sfondo}/bin/sfondo shader ${imp.sfondo.tema} ${imp.sfondo.stile} > $out
-  '';
-
   # sfondo su ogni monitor, poi ReGreet; dopo l'accesso Hyprland si chiude
-  # e greetd avvia la sessione
+  # e greetd avvia la sessione. Come sul desktop ogni monitor disegna il
+  # suo pezzo di un unico sfondo (sfondo monitori), che combacia al bordo.
   avvio = pkgs.writeShellScript "login-avvio" ''
-    for monitor in $(${hyprland}/bin/hyprctl monitors -j | ${pkgs.jq}/bin/jq -r '.[].name'); do
-      ${pkgs.glpaper}/bin/glpaper -f ${toString imp.sfondo.fps} "$monitor" ${shader} &
+    export PATH=${hyprland}/bin:$PATH HOME="''${HOME:-/var/empty}"
+    dir=$(mktemp -d)
+    ${sfondo}/bin/sfondo monitori | while read -r monitor posto; do
+      ${sfondo}/bin/sfondo shader ${imp.sfondo.tema} ${imp.sfondo.stile} "$posto" > "$dir/$monitor.frag"
+      ${pkgs.glpaper}/bin/glpaper -f ${toString imp.sfondo.fps} "$monitor" "$dir/$monitor.frag" &
     done
     ${lib.getExe config.services.displayManager.regreet.package}
     ${hyprland}/bin/hyprctl dispatch 'hl.dsp.exit()'

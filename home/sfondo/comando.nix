@@ -13,7 +13,8 @@
 #   sfondo finestre            ferma lo sfondo dei monitor coperti dalle
 #                              finestre, fa ripartire gli altri
 #                              (hyprland/30-avvio.lua, quando cambiano)
-#   sfondo shader <tema> <stile>   stampa lo shader (login e controllo)
+#   sfondo shader <tema> <stile> [posto]  stampa lo shader (login e controllo)
+#   sfondo monitori                una riga per monitor: nome e posto nello sfondo
 # Valori fissi (grandezza, velocità...): impostazioni.nix, sezione "sfondo".
 let
   inherit (pkgs) lib;
@@ -118,7 +119,8 @@ pkgs.writeShellApplication {
 
     azione="''${1:-avvia}"
     case "$azione" in
-      shader) shader "''${2:-${s.tema}}" "''${3:-${s.stile}}"; exit 0 ;;
+      shader) shader "''${2:-${s.tema}}" "''${3:-${s.stile}}" "" "" "''${4:-}"; exit 0 ;;
+      monitori) monitori; exit 0 ;;
       temi) printf '%s\n' ${lib.concatStringsSep " " temi} casuale; exit 0 ;;
     esac
 

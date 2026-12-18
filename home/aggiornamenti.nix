@@ -22,7 +22,7 @@ let
       cd "${cartella}"
       # niente domande di git (es. nome utente per GitHub) né pager
       export GIT_TERMINAL_PROMPT=0 GIT_PAGER=cat
-      fine() { echo; echo "$1"; echo "Premi Invio per chiudere"; read -r _ || true; exit 0; }
+      fine() { echo; echo "$1"; echo "Premere Invio per chiudere."; read -r _ || true; exit 0; }
       chiedi() { local r=""; read -rp "$1 [s/N] " r || true; [ "$r" = s ] || [ "$r" = S ]; }
       giallo() { printf '\e[33m%s\e[0m\n' "$1"; }
       # testo che arriva da GitHub, senza caratteri di controllo (che
@@ -35,7 +35,7 @@ let
           git commit -qm "Aggiornamento pacchetti $(date +%F)" -- flake.lock
         fi
         git push -q 2>/dev/null \
-          || giallo "Non sono riuscito a salvare su GitHub (manca la chiave SSH?): riproverà al prossimo aggiornamento."
+          || giallo "Impossibile inviare flake.lock a GitHub: verificare la chiave SSH. Nuovo tentativo al prossimo aggiornamento."
       }
 
       # Se la finestra si chiude o qualcosa va storto prima della fine,
@@ -55,49 +55,49 @@ let
       trap 'exit 1' HUP INT TERM
 
       # --- 1. modifiche alla configurazione arrivate su GitHub
-      echo "Controllo GitHub..."
-      git fetch -q origin || fine "Non riesco a raggiungere GitHub (rete?): non ho cambiato niente."
+      echo "Verifica della configurazione su GitHub…"
+      git fetch -q origin || fine "Impossibile contattare GitHub. Verificare la connessione di rete. Nessuna modifica applicata."
       # da qui si usa solo questa versione, anche se su GitHub ne arriva un'altra
       remoto=$(git rev-parse '@{u}')
       if [ -n "$(git status --porcelain)" ]; then
-        giallo "Hai modifiche non salvate nella cartella: verranno applicate anche quelle."
+        giallo "La cartella della configurazione contiene modifiche locali, che verranno incluse nell'aggiornamento."
         git status --short
         echo
       fi
       if [ -n "$(git log --oneline "HEAD..$remoto")" ]; then
-        echo "Modifiche nuove su GitHub:"
+        echo "Nuove modifiche su GitHub:"
         git log --format='  %h  %s  (%ar)' "HEAD..$remoto" | pulito
         echo
-        echo "File cambiati:"
+        echo "File modificati:"
         git diff --stat=72 "HEAD...$remoto" | pulito | sed 's/^/ /'
         echo
         if git diff --name-only "HEAD...$remoto" | grep -qv '^flake\.lock$'; then
-          giallo "⚠ Cambia la configurazione, non solo le versioni dei pacchetti."
+          giallo "Attenzione: le modifiche riguardano la configurazione, non solo le versioni dei pacchetti."
         else
-          giallo "⚠ Cambiano solo le versioni dei pacchetti (flake.lock)."
+          giallo "Le modifiche riguardano solo le versioni dei pacchetti (flake.lock)."
         fi
-        giallo "  Se non hai fatto tu queste modifiche, rispondi n e controlla su GitHub."
+        giallo "Se le modifiche non sono riconosciute, rispondere n e verificarle su GitHub."
         echo
-        chiedi "Applicare queste modifiche?" || fine "Non ho cambiato niente."
+        chiedi "Applicare queste modifiche?" || fine "Operazione annullata. Nessuna modifica applicata."
         git rebase -q --autostash "$remoto" \
-          || { git rebase --abort 2>/dev/null || true; fine "Le modifiche di GitHub vanno in conflitto con le tue: non ho cambiato niente."; }
+          || { git rebase --abort 2>/dev/null || true; fine "Le modifiche su GitHub sono in conflitto con le modifiche locali. Nessuna modifica applicata."; }
       fi
 
       # --- 2. versioni nuove dei pacchetti e sistema nuovo (non installato)
       cp flake.lock "$tmp/flake.lock"
       salvato=1
       prepara() { (cd "$tmp" && nixos-rebuild build --flake "${cartella}#${imp.hostname}"); }
-      echo "Scarico le versioni nuove dei pacchetti..."
-      nix flake update || fine "Non riesco a scaricare le versioni nuove: il sistema non è cambiato."
-      echo "Preparo il sistema nuovo (la prima volta può volerci un po')..."
+      echo "Download delle nuove versioni dei pacchetti…"
+      nix flake update || fine "Impossibile scaricare le nuove versioni. Il sistema non è stato modificato."
+      echo "Preparazione del nuovo sistema. L'operazione può richiedere alcuni minuti…"
       if ! prepara; then
         # se si è rotto solo nixpkgs-unstable (da cui arriva Claude Code),
         # il resto si aggiorna lo stesso
         echo
-        giallo "Riprovo aggiornando tutto tranne Claude Code..."
+        giallo "Nuovo tentativo escludendo Claude Code…"
         cp "$tmp/flake.lock" flake.lock
-        nix flake update nixpkgs home-manager || fine "Non riesco a scaricare le versioni nuove: il sistema non è cambiato."
-        prepara || fine "Il sistema nuovo non si prepara (errore qui sopra): il sistema non è cambiato. Riprova tra qualche giorno."
+        nix flake update nixpkgs home-manager || fine "Impossibile scaricare le nuove versioni. Il sistema non è stato modificato."
+        prepara || fine "Impossibile preparare il nuovo sistema (vedere l'errore sopra). Il sistema non è stato modificato. Riprovare più tardi."
       fi
       nuovoSistema=$(readlink -f "$tmp/result")
       if [ "$nuovoSistema" = "$(readlink -f /run/current-system)" ]; then
@@ -107,16 +107,16 @@ let
       echo
       nvd diff /run/current-system "$nuovoSistema"
       echo
-      chiedi "Installare?" || fine "Non ho installato niente."
+      chiedi "Installare l'aggiornamento?" || fine "Installazione annullata."
 
       # --- 3. installa esattamente il sistema mostrato, e salva
-      echo "Installo (serve la password)..."
+      echo "Installazione in corso (è richiesta la password)…"
       if ! sudo nixos-rebuild switch --store-path "$nuovoSistema"; then
         if [ "$(readlink -f /run/current-system)" = "$nuovoSistema" ]; then
           riuscito=1; salva; segna
-          fine "Installato, ma qualche servizio non è ripartito (errore qui sopra). Se qualcosa non va, riavvia il PC."
+          fine "Aggiornamento installato, ma alcuni servizi non sono stati riavviati (vedere l'errore sopra). In caso di problemi, riavviare il computer."
         fi
-        fine "Installazione non riuscita (errore qui sopra): il sistema in uso è quello di prima."
+        fine "Installazione non riuscita (vedere l'errore sopra). Il sistema precedente è ancora in uso."
       fi
       riuscito=1
       segna
@@ -125,11 +125,11 @@ let
       # kernel o driver nuovi: valgono solo dopo il riavvio
       for f in kernel kernel-modules; do
         if [ "$(readlink -f "/run/booted-system/$f")" != "$(readlink -f "/run/current-system/$f")" ]; then
-          echo; giallo "Riavvia il PC per completare l'aggiornamento (kernel o driver nuovi)."
+          echo; giallo "Riavviare il computer per completare l'aggiornamento del kernel e dei driver."
           break
         fi
       done
-      fine "Fatto."
+      fine "Aggiornamento completato."
     '';
   };
 
@@ -144,8 +144,8 @@ let
       giorni=$(( ($(date +%s) - $(cat "${ultimo}")) / 86400 ))
       [ "$giorni" -ge ${toString imp.aggiornamenti.promemoria} ] || exit 0
       # il clic sulla notifica esegue l'azione "default" (mako)
-      scelta=$(timeout 6h notify-send -a "Aggiornamenti" -t 0 -A default="Aggiorna ora" \
-        "È ora di aggiornare" "Ultimo aggiornamento $giorni giorni fa. Clicca per aggiornare." || true)
+      scelta=$(timeout 6h notify-send -a "Aggiornamenti" -t 0 -A default="Aggiorna" \
+        "Aggiornamenti di sistema" "Ultimo aggiornamento: $giorni giorni fa." || true)
       if [ "$scelta" = "default" ]; then
         hyprctl dispatch "hl.dsp.exec_cmd(\"kitty -e aggiorna-sistema\")"
       fi
@@ -176,7 +176,7 @@ in
   # "Aggiorna il sistema" nella ricerca (SUPER + Spazio)
   xdg.desktopEntries.aggiorna-sistema = {
     name = "Aggiorna il sistema";
-    comment = "Scarica le versioni nuove, ti mostra cosa cambia e aggiorna";
+    comment = "Scarica e installa gli aggiornamenti del sistema";
     exec = "kitty -e aggiorna-sistema";
     icon = "system-software-update";
     terminal = false;

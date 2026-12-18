@@ -34,7 +34,7 @@ in
       "custom/launcher" = {
         format = "󰍉";
         on-click = "vicinae toggle";
-        tooltip-format = "Cerca app (SUPER + Spazio)";
+        tooltip-format = "Cerca";
       };
 
       "hyprland/workspaces" = {
@@ -53,7 +53,6 @@ in
         signal = 9; # mandato da luce-notturna quando cambia
         interval = "once";
         on-click = "luce-notturna";
-        tooltip-format = "Luce notturna";
       };
 
       tray = {
@@ -65,7 +64,7 @@ in
         format = "{icon}";
         format-muted = "󰖁";
         format-icons.default = [ "󰕾" ];
-        tooltip-format = "Volume {volume}%";
+        tooltip-format = "Volume: {volume}%";
         on-click = "apri pavucontrol";
         on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
       };
@@ -80,7 +79,7 @@ in
         format = "⏻";
         # 4 pulsanti piccoli al centro (margini in pixel)
         on-click = "wlogout -b 4 -T 450 -B 450 -L 560 -R 560";
-        tooltip-format = "Spegni, riavvia, blocca";
+        tooltip-format = "Alimentazione";
       };
     };
 

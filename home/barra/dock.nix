@@ -17,13 +17,13 @@
 # Hyprland avvisa la barra con il segnale 10 (hyprland/30-avvio.lua).
 let
   app = [
-    { id = "terminale"; classe = "kitty"; comando = "kitty"; simbolo = "󰆍"; }
-    { id = "file"; classe = "org.gnome.Nautilus"; comando = "nautilus"; simbolo = "󰉋"; }
-    { id = "chrome"; classe = "google-chrome"; comando = "google-chrome-stable"; simbolo = "󰊯"; }
-    { id = "code"; classe = "code"; comando = "code"; simbolo = "󰨞"; }
-    { id = "discord"; classe = "discord"; comando = "discord"; simbolo = "󰙯"; }
-    { id = "spotify"; classe = "spotify"; comando = "spotify"; simbolo = "󰓇"; }
-    { id = "steam"; classe = "steam"; comando = "steam"; simbolo = "󰓓"; }
+    { id = "terminale"; nome = "Terminale"; classe = "kitty"; comando = "kitty"; simbolo = "󰆍"; }
+    { id = "file"; nome = "File"; classe = "org.gnome.Nautilus"; comando = "nautilus"; simbolo = "󰉋"; }
+    { id = "chrome"; nome = "Google Chrome"; classe = "google-chrome"; comando = "google-chrome-stable"; simbolo = "󰊯"; }
+    { id = "code"; nome = "Visual Studio Code"; classe = "code"; comando = "code"; simbolo = "󰨞"; }
+    { id = "discord"; nome = "Discord"; classe = "discord"; comando = "discord"; simbolo = "󰙯"; }
+    { id = "spotify"; nome = "Spotify"; classe = "spotify"; comando = "spotify"; simbolo = "󰓇"; }
+    { id = "steam"; nome = "Steam"; classe = "steam"; comando = "steam"; simbolo = "󰓓"; }
   ];
 
   # segnale per la barra, mandato da hyprland/30-avvio.lua
@@ -37,7 +37,7 @@ let
     name = "dock";
     runtimeInputs = with pkgs; [ jq coreutils gnugrep ];
     text = ''
-      # dock stato <classe> <simbolo> <suggerimento> <nome>  → icona (JSON)
+      # dock stato <classe> <simbolo> <tooltip> <nome>  → icona (JSON)
       # dock apri  <classe> <comando>         → apre, passa o riporta l'app
       # dock riduci                           → nasconde la finestra attiva
       # dock ridotte                          → icona delle altre ridotte (JSON)
@@ -74,7 +74,7 @@ let
             stato="aperta"
           elif [ "$ridotte" -gt 0 ]; then
             # tutte ridotte: del colore del pallino riduci
-            stato="ridotta"; tip="$5: ridotta, clic per riportarla"
+            stato="ridotta"; tip="$5 (ridotta a icona)"
           fi
           jq -cn --arg t "$3" --arg c "$stato" --arg tip "$tip" '{text: $t, class: ["dock", $c], tooltip: $tip}' ;;
         apri)
@@ -102,7 +102,7 @@ let
           if [ "$azione" = ridotte ]; then
             # nessuna: testo vuoto, l'icona sparisce
             jq -c 'if length == 0 then {text: ""} else
-              {text: "󰖰 \(length)", tooltip: ("Finestre ridotte (clic per riportarle):\n" + (map(.title) | join("\n")))} end' <<<"$altre"
+              {text: "󰖰 \(length)", tooltip: ("Finestre ridotte a icona\n" + (map(.title) | join("\n")))} end' <<<"$altre"
           else
             a=$(jq -r '.[0].address // ""' <<<"$altre")
             [ -z "$a" ] || riporta "$a"
@@ -112,7 +112,7 @@ let
   };
 
   modulo = a: lib.nameValuePair "custom/dock-${a.id}" {
-    exec = "dock stato ${a.classe} '${a.simbolo}' '${a.id} (clic destro: nuova finestra)' '${a.id}'";
+    exec = "dock stato ${a.classe} '${a.simbolo}' '${a.nome}' '${a.nome}'";
     return-type = "json";
     interval = "once";
     signal = segnale;

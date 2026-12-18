@@ -5,6 +5,7 @@ hl.config({
   input = {
     kb_layout = imp.tastiera, -- impostazioni.nix
     follow_mouse = 1,
+    numlock_by_default = true, -- tastierino numerico acceso, come su Windows
   },
 })
 
@@ -14,7 +15,12 @@ hl.bind(mod .. " + SPACE",  hl.dsp.exec_cmd("vicinae toggle"))  -- barra di rice
 hl.bind(mod .. " + E",      hl.dsp.exec_cmd("nautilus"))
 hl.bind(mod .. " + Q",      hl.dsp.window.close())
 hl.bind(mod .. " + F",      hl.dsp.window.fullscreen())
-hl.bind(mod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
+-- Come su Windows: SUPER+V appunti, SUPER+. emoji, ALT+TAB finestre aperte
+hl.bind(mod .. " + V",      hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
+hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
+hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-windows"))
+hl.bind(mod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" })) -- finestra libera / affiancata
+hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
 -- Screenshot (home/screenshot.nix): trascina per un'area o clicca su una finestra
 hl.bind("Print",                   hl.dsp.exec_cmd("screenshot"))          -- area o finestra, con editor
@@ -42,3 +48,8 @@ hl.bind(mod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
+-- Tasti multimediali: Spotify, Chrome, VLC...
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })

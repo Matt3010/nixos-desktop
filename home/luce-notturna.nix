@@ -11,8 +11,8 @@ let
     spenta=$(hyprctl hyprsunset identity get 2>/dev/null)
 
     if [ "$1" = "stato" ]; then
-      if [ "$spenta" = "true" ]; then c=spenta; else c=accesa; fi
-      printf '{"text": "󰖔", "class": "%s"}\n' "$c"
+      if [ "$spenta" = "true" ]; then c=spenta t=disattivata; else c=accesa t=attiva; fi
+      printf '{"text": "󰖔", "class": "%s", "tooltip": "Luce notturna: %s"}\n' "$c" "$t"
       exit 0
     fi
 

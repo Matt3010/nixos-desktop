@@ -37,10 +37,9 @@ let
       if [ -n "$tgpu" ] && [ "$tgpu" -ge 85 ]; then testo="$testo  gpu $tgpu°"; classe="critical"; fi
 
       jq -cn --arg testo "$testo" --arg classe "$classe" \
-        --arg tip "CPU $uso%  ''${tcpu:-?} °C
-      GPU ''${tgpu:-?} °C
-      RAM $usata / $totale GB
-      Clic: tutti i dettagli (btop)" \
+        --arg tip "Processore: $uso% · ''${tcpu:-–} °C
+      Scheda video: ''${tgpu:-–} °C
+      Memoria: $usata GB di $totale GB" \
         '{text: $testo, class: $classe, tooltip: ($tip | gsub("\n +"; "\n"))}'
     '';
   };
