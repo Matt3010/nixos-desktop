@@ -16,9 +16,6 @@
     giallo = "e5c07b"; # valori alti
     verde = "98c379";
     # pulsanti delle barre del titolo
-    pulsanteChiudi = "f38ba8";
-    pulsanteIngrandisci = "a6e3a1";
-    pulsanteRiduci = "f9e2af";
     # colori del terminale (nero, rosso, verde, giallo, blu, magenta, ciano, bianco; poi le versioni chiare)
     terminale = [
       "161616" "c98a8a" "a3b59a" "cbbd8f" "9fb0c6" "b8a3bd" "9fbdbd" "c8c8c8"
@@ -38,9 +35,6 @@
     rosso = "f38ba8";
     giallo = "f9e2af";
     verde = "a6e3a1";
-    pulsanteChiudi = "f38ba8";
-    pulsanteIngrandisci = "a6e3a1";
-    pulsanteRiduci = "f9e2af";
     terminale = [
       "45475a" "f38ba8" "a6e3a1" "f9e2af" "89b4fa" "f5c2e7" "94e2d5" "bac2de"
       "585b70" "f38ba8" "a6e3a1" "f9e2af" "89b4fa" "f5c2e7" "94e2d5" "a6adc8"

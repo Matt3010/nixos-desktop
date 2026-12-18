@@ -1,6 +1,7 @@
 ---------------------------------------------------------------
 -- Barre del titolo (plugin hyprbars)
--- Pulsanti della barra del titolo (da destra): chiudi, ingrandisci, riduci
+-- Pulsanti della barra del titolo, come su Windows: –  □  ✕
+-- (riduci, ingrandisci, chiudi; definiti da destra a sinistra)
 -- Trascina la barra per spostare la finestra, doppio clic per ingrandirla
 ---------------------------------------------------------------
 hl.config({
@@ -21,14 +22,14 @@ hl.config({
 })
 
 hl.plugin.hyprbars.add_button({
-  bg_color = imp.colori.pulsanteChiudi, fg_color = imp.colori.sfondo, size = 13, icon = "",
+  bg_color = imp.colori.sfondoScuro, fg_color = imp.colori.rosso, size = 18, icon = "✕",
   action = "hyprctl dispatch 'hl.dsp.window.close()'",
 })
 hl.plugin.hyprbars.add_button({
-  bg_color = imp.colori.pulsanteIngrandisci, fg_color = imp.colori.sfondo, size = 13, icon = "",
+  bg_color = imp.colori.sfondoScuro, fg_color = imp.colori.testo, size = 18, icon = "□",
   action = "hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = \"maximized\" })'",
 })
 hl.plugin.hyprbars.add_button({
-  bg_color = imp.colori.pulsanteRiduci, fg_color = imp.colori.sfondo, size = 13, icon = "",
+  bg_color = imp.colori.sfondoScuro, fg_color = imp.colori.testo, size = 18, icon = "–",
   action = "dock riduci", -- nasconde la finestra: torna col clic sul dock (home/barra/dock.nix)
 })
