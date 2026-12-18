@@ -23,7 +23,7 @@ let
   '';
 
   configurazione = pkgs.writeText "login-hyprland.lua" ''
-    hl.monitor({ output = "", mode = "highrr", position = "auto", scale = 1 })
+    hl.monitor({ output = "", mode = "highres", position = "auto", scale = 1 })
     hl.config({
       -- disable_watchdog_warning: niente avviso "senza start-hyprland"
       misc = {
