@@ -1,29 +1,52 @@
 { pkgs, ... }:
 
-# Statistiche nella barra, a sinistra dopo i workspace:
-# CPU, RAM, temperatura CPU (AMD, sensore k10temp), temperatura GPU
-# (NVIDIA) e spazio libero del disco di sistema.
-# Gialle sopra 70 (% o °C), rosse sopra 90 (85 °C per la GPU).
-# Clic: apre btop.
+# Statistiche nella barra, a sinistra dopo i workspace: un solo blocco
+# "cpu 3%  ram 7%". Passandoci sopra col mouse: CPU, temperature di CPU e
+# GPU e RAM. Le temperature compaiono nella barra solo quando sono
+# critiche (CPU da 90 °C, GPU da 85 °C), in rosso; CPU o RAM sopra il 90%
+# in giallo. Il disco si vede in btop.
+# Clic: apre btop con tutti i dettagli.
 let
-  # Temperatura della GTX 1060 letta con nvidia-smi (installato col driver)
-  tempGpu = pkgs.writeShellApplication {
-    name = "temp-gpu";
+  sistema = pkgs.writeShellApplication {
+    name = "statistiche";
+    runtimeInputs = with pkgs; [ coreutils gawk jq ];
     text = ''
-      t=$(/run/current-system/sw/bin/nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 || true)
-      if [ -z "$t" ]; then
-        echo '{"text": "󰢮 --", "tooltip": "GPU non leggibile"}'
-        exit 0
-      fi
-      stato=""
-      if [ "$t" -ge 85 ]; then stato="critical"; elif [ "$t" -ge 70 ]; then stato="warning"; fi
-      printf '{"text": "󰢮 %s°", "class": "%s", "tooltip": "GPU %s °C"}\n' "$t" "$stato" "$t"
+      # CPU: uso nell'ultimo secondo, da /proc/stat
+      cpu() { awk '/^cpu / { print $2+$3+$4+$5+$6+$7+$8+$9, $5+$6 }' /proc/stat; }
+      read -r t1 i1 < <(cpu); sleep 1; read -r t2 i2 < <(cpu)
+      uso=$(( t2 > t1 ? 100 * ((t2 - t1) - (i2 - i1)) / (t2 - t1) : 0 ))
+
+      # RAM
+      read -r ram usata totale < <(awk '/^MemTotal/ { t = $2 } /^MemAvailable/ { a = $2 }
+        END { printf "%d %.1f %.1f\n", 100 * (t - a) / t, (t - a) / 1048576, t / 1048576 }' /proc/meminfo)
+
+      # temperatura della CPU (Ryzen: sensore k10temp)
+      tcpu=""
+      for h in /sys/class/hwmon/hwmon*; do
+        if [ "$(cat "$h/name" 2>/dev/null)" = k10temp ]; then
+          tcpu=$(( $(cat "$h/temp1_input") / 1000 )); break
+        fi
+      done
+      # temperatura della GPU (NVIDIA)
+      tgpu=$(/run/current-system/sw/bin/nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 || true)
+
+      testo="cpu $uso%  ram $ram%"
+      classe=""
+      if [ "$uso" -ge 90 ] || [ "$ram" -ge 90 ]; then classe="warning"; fi
+      if [ -n "$tcpu" ] && [ "$tcpu" -ge 90 ]; then testo="$testo  cpu $tcpu°"; classe="critical"; fi
+      if [ -n "$tgpu" ] && [ "$tgpu" -ge 85 ]; then testo="$testo  gpu $tgpu°"; classe="critical"; fi
+
+      jq -cn --arg testo "$testo" --arg classe "$classe" \
+        --arg tip "CPU $uso%  ''${tcpu:-?} °C
+      GPU ''${tgpu:-?} °C
+      RAM $usata / $totale GB
+      Clic: tutti i dettagli (btop)" \
+        '{text: $testo, class: $classe, tooltip: ($tip | gsub("\n +"; "\n"))}'
     '';
   };
-  btop = "apri kitty -e btop";
 in
 {
-  home.packages = [ tempGpu ];
+  home.packages = [ sistema ];
 
   programs.waybar.settings.mainBar = {
     "custom/separatore" = {
@@ -31,49 +54,11 @@ in
       tooltip = false;
     };
 
-    cpu = {
-      interval = 3;
-      format = "󰻠 {usage}%";
-      states = { warning = 70; critical = 90; };
-      on-click = btop;
-      tooltip-format = "CPU {usage}%";
-    };
-
-    memory = {
-      interval = 3;
-      format = "󰍛 {percentage}%";
-      states = { warning = 70; critical = 90; };
-      on-click = btop;
-      tooltip-format = "RAM {used:0.1f} / {total:0.1f} GB";
-    };
-
-    temperature = {
-      interval = 3;
-      # Ryzen 7 5800X: sensore k10temp, valore Tctl (= temperatura reale).
-      # Sotto carico arriva normalmente a 85-90 °C, quindi rosso da 90.
-      hwmon-path-abs = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
-      input-filename = "temp1_input";
-      critical-threshold = 90;
-      format = "󰔏 {temperatureC}°";
-      format-critical = "󰔏 {temperatureC}°";
-      on-click = btop;
-      tooltip-format = "CPU {temperatureC} °C";
-    };
-
-    "custom/temp-gpu" = {
-      exec = "temp-gpu";
+    "custom/statistiche" = {
+      exec = "statistiche";
       return-type = "json";
-      interval = 5;
-      on-click = btop;
-    };
-
-    disk = {
-      interval = 60;
-      path = "/";
-      format = "󰋊 {percentage_free}%";
-      states = { warning = 80; critical = 90; };
-      tooltip-format = "Disco: {free} liberi su {total}";
-      on-click = btop;
+      interval = 3;
+      on-click = "apri kitty -e btop";
     };
   };
 }

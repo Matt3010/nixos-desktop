@@ -37,6 +37,11 @@ window#waybar {
   color: @sfondo;
   background: @accento;
 }
+/* visibile sull'altro monitor */
+#workspaces button.visible:not(.active) {
+  color: @testo;
+  box-shadow: inset 0 -2px @testoTenue;
+}
 #workspaces button:hover { background: @superficie; }
 
 #custom-ridotte,
@@ -63,13 +68,13 @@ window#waybar {
 
 /* statistiche (home/barra/statistiche.nix) */
 #custom-separatore { color: @bordo; padding: 0 6px; }
-#cpu, #memory, #temperature, #custom-temp-gpu, #disk {
+#custom-statistiche {
   color: @testoTenue;
   padding: 0 8px;
 }
-#cpu:hover, #memory:hover, #temperature:hover, #custom-temp-gpu:hover, #disk:hover { background: @superficie; }
-#cpu.warning, #memory.warning, #custom-temp-gpu.warning, #disk.warning { color: @giallo; }
-#cpu.critical, #memory.critical, #temperature.critical, #custom-temp-gpu.critical, #disk.critical { color: @rosso; }
+#custom-statistiche:hover { background: @superficie; }
+#custom-statistiche.warning { color: @giallo; }
+#custom-statistiche.critical { color: @rosso; }
 
 /* dock (home/barra/dock.nix): spenta chiusa, tenue aperta, accento attiva */
 .dock { padding: 0 9px; font-size: 16px; color: @spento; }

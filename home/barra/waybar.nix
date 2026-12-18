@@ -26,7 +26,7 @@ in
 
       modules-left = [
         "custom/launcher" "hyprland/workspaces" "custom/ridotte"
-        "custom/separatore" "cpu" "memory" "temperature" "custom/temp-gpu" "disk"
+        "custom/separatore" "custom/statistiche"
       ];
       # modules-center: il dock, in dock.nix
       modules-right = [ "tray" "custom/luminosita" "custom/notturna" "pulseaudio" "clock" "custom/power" ];
@@ -39,7 +39,9 @@ in
 
       "hyprland/workspaces" = {
         format = "{name}";
-        persistent-workspaces."*" = 4;
+        # solo i workspace in uso, gli stessi su tutti e due i monitor
+        # (quello del monitor col mouse acceso, quello dell'altro sottolineato)
+        all-outputs = true;
         on-scroll-up = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'";
         on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";
       };
