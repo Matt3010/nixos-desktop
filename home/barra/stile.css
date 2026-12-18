@@ -31,7 +31,7 @@ window#waybar {
 
 #custom-launcher {
   color: @accento;
-  padding: 0 12px 0 8px;
+  padding: 0 12px 0 10px; /* stessa distanza dal bordo del pulsante ⏻ a destra */
 }
 
 /* workspace attivo "acceso", come una selezione nel terminale */
@@ -98,6 +98,8 @@ window#waybar {
 #custom-notturna, #pulseaudio, #custom-power {
   font-family: "Symbols Nerd Font", "@FONT@";
   font-size: 15px;
+  /* i simboli stanno 1 px più in alto del testo: li si abbassa */
+  padding-top: 2px;
 }
 
 tooltip {
