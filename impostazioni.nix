@@ -10,11 +10,33 @@ rec {
   stateVersion = "26.11";
 
   # --- Dischi ---
+  # Il PC ha tre dischi:
+  #
+  #   SSD Crucial 240 GB   NixOS: sistema, programmi, la tua home
+  #                        (pc/hardware-configuration.nix, scritto
+  #                        dall'installazione: non si tocca)
+  #   SSD Kingston 480 GB  Windows (C:): tutto il disco
+  #   HDD WD 2 TB          963 GB per Windows (A:, NTFS)
+  #                        900 GB per NixOS: la partizione "dati" (ext4),
+  #                        aperta in /mnt/dati, per le cose grandi (posti)
+  #
+  # Avvio: il menu all'accensione fa scegliere tra NixOS e Windows
+  # (sistema/avvio.nix); Windows lo trova da solo, non serve scrivere nulla.
+  #
   # Le parti di Windows sono nascoste: NixOS non le mostra e non le apre
   # mai, così non le può rovinare (sistema/windows.nix). Si riconoscono dal
-  # numero di serie del disco, che non cambia mai:
+  # numero di serie del disco, che non cambia mai, nemmeno spostando i
+  # cavi (lo vedi con:  lsblk -o NAME,SIZE,MODEL,SERIAL ).
+  # Se cambi un disco, scrivi qui il numero di serie di quello nuovo.
   discoWindows = "50026B7782FD7C96"; # Kingston: tutto il disco
   discoHdd = "WD-WCC4M4LR9625"; # HDD: tutto tranne la partizione dati
+
+  # La partizione dati dell'HDD si riconosce dall'etichetta (si dà quando
+  # la crei, con GParted) e si apre in questa cartella
+  hdd = {
+    dati = "dati";
+    cartella = "/mnt/dati";
+  };
 
   # Sfondo animato a puntini (desktop/sfondo): tema e stile di partenza (poi si
   # cambiano dalla ricerca, "Sfondo: ..."), e i valori fissi
@@ -30,12 +52,6 @@ rec {
     # i temi con un centro (vortice, tunnel, pianeta...) stanno al centro di
     # questo monitor, non a cavallo tra i due (nomi: hyprctl monitors)
     monitor = "HDMI-A-2";
-  };
-
-  # HDD da 2 TB: la partizione di NixOS (il resto è A: di Windows, nascosto)
-  hdd = {
-    dati = "dati"; # la sua etichetta (ext4, la crei con GParted)
-    cartella = "/mnt/dati"; # dove si apre
   };
 
   # --- Posti: dove finisce ogni cosa ---

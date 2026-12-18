@@ -9,6 +9,9 @@
   boot.supportedFilesystems = [ "ntfs" ];
   services.udisks2.enable = true;
 
+  # Due regole, una per disco (i numeri di serie sono in impostazioni.nix):
+  #   1. il disco con il seriale di Windows: nascosto tutto
+  #   2. l'HDD: nascosto tutto quello che NON ha l'etichetta "dati"
   services.udev.extraRules = ''
     ENV{ID_SERIAL_SHORT}=="${imp.discoWindows}", ENV{UDISKS_IGNORE}="1"
     ENV{ID_SERIAL_SHORT}=="${imp.discoHdd}", ENV{ID_FS_LABEL}!="${imp.hdd.dati}", ENV{UDISKS_IGNORE}="1"
