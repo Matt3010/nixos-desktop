@@ -30,16 +30,10 @@ in
           border = "#${c.bordo}";
           accent = "#${c.accento}";
         };
-        accents = {
-          blue = "#${c.accento}";
-          green = "#${c.verde}";
-          magenta = "#${c.testoTenue}";
-          orange = "#${c.giallo}";
-          purple = "#${c.testoTenue}";
-          red = "#${c.rosso}";
-          yellow = "#${c.giallo}";
-          cyan = "#${c.testoTenue}";
-        };
+        # icone dei comandi tutte grigie, come il resto del desktop
+        accents = lib.genAttrs
+          [ "blue" "green" "magenta" "orange" "purple" "red" "yellow" "cyan" ]
+          (_: "#${c.spento}");
         list.item.selection = {
           background = "#${c.superficie}";
           secondary_background = "#${c.superficie}";
