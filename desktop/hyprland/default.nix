@@ -57,7 +57,7 @@ in
       # come imp.colori.accento, imp.aspetto.bordo, ecc.
       # (tutti i colori della palette, tranne quelli del terminale)
       "00-impostazioni" = "imp = " + lib.generators.toLua { } {
-        inherit (imp) tastiera aspetto;
+        inherit (imp) tastiera aspetto monitor;
         font = imp.font.mono;
         dimensioneFont = imp.font.dimensione;
         colori = lib.mapAttrs (_: v: "rgb(${v})") (removeAttrs imp.colori [ "terminale" ]);

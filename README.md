@@ -67,6 +67,9 @@ Dopo ogni modifica lancia **`applica`** nel terminale (o SUPER + Spazio → "App
 | Una scorciatoia da tastiera | `desktop/hyprland/70-scorciatoie.lua` (le altre righe fanno da esempio) |
 | Cambiare colori, font, angoli, spazi | `impostazioni.nix` (e `colori.nix` per le palette) |
 | Cambiare dove vanno giochi, download, screenshot… | `impostazioni.nix`, sezione `posti`. Le cartelle nuove si creano da sole; i file già salvati vanno spostati a mano |
+| Cambiare o aggiungere un monitor | collegalo: funziona subito, alla risoluzione più alta. Poi `hyprctl monitors`, copia la riga `description` (modello e numero di serie) nell'elenco `monitor` di `impostazioni.nix`, al suo posto da sinistra a destra (un monitor sostituito: al posto del vecchio) → `applica`. Così ha i suoi workspace. La posizione si sistema col mouse con `nwg-displays` |
+| Aggiungere un disco | collegalo: compare da solo nel file manager, come una chiavetta. Per averlo sempre aperto in una cartella fissa (e usarlo nei `posti`): con GParted dagli un'etichetta, poi in `sistema/hdd.nix` copia il blocco `fileSystems` cambiando etichetta e cartella → `applica` |
+| Sostituire un disco | nuovo disco per Windows o nuovo HDD: scrivi il suo numero di serie (`lsblk -o NAME,SIZE,MODEL,SERIAL`) in `impostazioni.nix`, sezione Dischi. Nuovo SSD per NixOS: si reinstalla (passi dell'installazione) |
 | Cambiare i tempi di salvaschermo, blocco, spegnimento | `impostazioni.nix`, sezione `schermo` |
 | Cambiare lo sfondo | SUPER + Spazio → "Sfondo"; i valori fissi in `impostazioni.nix`, sezione `sfondo` |
 | Un ambiente di sviluppo in un progetto | nella cartella del progetto crea `.envrc` con `use flake ~/nixos-desktop#node` (o `rust`, `android`, `go`, `python`, `flutter`, `laravel`) e lancia una volta `direnv allow` |
@@ -193,7 +196,7 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | SUPER + SHIFT + C | Prendi un colore dallo schermo (codice negli appunti) |
 | Play, Avanti, Indietro | Musica e video (Spotify, Chrome, VLC...) |
 | SUPER + L | Blocca lo schermo |
-| SUPER + 1…8 | Vai al workspace (1-4 monitor sinistro, 5-8 destro) |
+| SUPER + 1…8 | Vai al workspace (1-4 monitor sinistro, 5-8 destro: `monitor` in `impostazioni.nix`) |
 | SUPER + trascina | Sposta (sinistro) o ridimensiona (destro) la finestra |
 | Stamp o SUPER + SHIFT + S | Screenshot: trascina per un'area o clicca su una finestra, poi editor (frecce, testo, sfocatura) |
 | SUPER + Stamp | Screenshot di tutto il monitor, con editor |

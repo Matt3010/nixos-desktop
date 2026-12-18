@@ -38,6 +38,23 @@ rec {
     cartella = "/mnt/dati";
   };
 
+  # --- Monitor ---
+  # Si riconoscono da modello e numero di serie, che non cambiano nemmeno
+  # spostando i cavi (li vedi con:  hyprctl monitors , riga "description").
+  # Risoluzione e frequenza si scelgono da sole (le più alte); la posizione
+  # si sistema col mouse con nwg-displays (README).
+  monitor = {
+    # da sinistra a destra: il primo ha i workspace 1-4, il secondo 5-8...
+    elenco = [
+      "Acer Technologies KB272HL H TNEEE0013W01"
+      "Acer Technologies QG271 E 8413095B23W01"
+    ];
+    workspace = 4; # quanti per monitor (SUPER + 1…9 arriva fino al 9)
+    # quello principale (1 = il primo dell'elenco): i temi dello sfondo con
+    # un centro (vortice, tunnel...) stanno qui, non a cavallo tra i monitor
+    principale = 2;
+  };
+
   # Sfondo animato a puntini (desktop/sfondo): tema e stile di partenza (poi si
   # cambiano dalla ricerca, "Sfondo: ..."), e i valori fissi
   sfondo = {
@@ -49,9 +66,6 @@ rec {
     durata = 600; # casuale: secondi di ogni tema (600 = 10 minuti)
     transizione = 8; # casuale: secondi del passaggio da un tema all'altro
     fps = 30; # fotogrammi al secondo: bastano per un movimento lento
-    # i temi con un centro (vortice, tunnel, pianeta...) stanno al centro di
-    # questo monitor, non a cavallo tra i due (nomi: hyprctl monitors)
-    monitor = "HDMI-A-2";
   };
 
   # --- Posti: dove finisce ogni cosa ---

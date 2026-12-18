@@ -18,6 +18,14 @@ in
     options = [ "nofail" ];
   };
 
+  # Un altro disco, sempre aperto in una cartella: togli i # davanti alle
+  # righe qui sotto e cambia etichetta (data con GParted) e cartella.
+  # fileSystems."/mnt/archivio" = {
+  #   device = "/dev/disk/by-label/archivio";
+  #   fsType = "ext4";
+  #   options = [ "nofail" ];
+  # };
+
   # Cartelle sulla parte Linux, di proprietà del tuo utente
   # (dove: impostazioni.nix, posti; in Steam la libreria va scelta una volta,
   # Impostazioni → Archiviazione → aggiungi la cartella dei giochi)

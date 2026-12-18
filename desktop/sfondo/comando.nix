@@ -80,12 +80,12 @@ pkgs.writeShellApplication {
     # monitori: una riga per monitor, "nome x y L A cx cy l a":
     # x e y del monitor nel desktop (dal basso a sinistra, come lo shader),
     # L e A la grandezza di tutto il desktop, cx cy il centro del monitor
-    # principale (${s.monitor}, o il primo se manca), l e a la sua
+    # principale (impostazioni.nix, monitor; o il primo se manca), l e a la sua
     # grandezza. Così i monitor disegnano pezzi di un unico sfondo.
     monitori() {
-      hyprctl monitors -j | jq -r --arg p "${s.monitor}" '(map(.x) | min) as $x0 | (map(.y) | min) as $y0
+      hyprctl monitors -j | jq -r --arg p "${builtins.elemAt imp.monitor.elenco (imp.monitor.principale - 1)}" '(map(.x) | min) as $x0 | (map(.y) | min) as $y0
         | (map(.x + .width) | max) as $x1 | (map(.y + .height) | max) as $y1
-        | ((map(select(.name == $p)) | first) // .[0]) as $m
+        | ((map(select(.description == $p)) | first) // .[0]) as $m
         | ((($m.x - $x0) + $m.width / 2) | floor) as $cx | (($y1 - $m.y - $m.height / 2) | floor) as $cy
         | .[] | "\(.name) \(.x - $x0) \($y1 - .y - .height) \($x1 - $x0) \($y1 - $y0) \($cx) \($cy) \($m.width) \($m.height)"'
     }

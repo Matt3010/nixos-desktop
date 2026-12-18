@@ -30,14 +30,17 @@ hl.window_rule({
 })
 
 ---------------------------------------------------------------
--- Workspace: 8 in tutto, 4 per monitor (come nella barra):
--- 1-4 sul monitor sinistro (KB272HL), 5-8 su quello destro (QG271).
--- All'accesso il sinistro parte dall'1, il destro dal 5.
+-- Workspace: 4 per monitor (impostazioni.nix, monitor): 1-4 sul primo
+-- dell'elenco, 5-8 sul secondo... All'accesso ognuno parte dal suo primo.
+-- Un monitor che non è nell'elenco funziona lo stesso, senza workspace suoi.
 ---------------------------------------------------------------
-for i = 1, 8 do
-  hl.workspace_rule({
-    workspace = tostring(i),
-    monitor = (i <= 4) and "HDMI-A-1" or "HDMI-A-2",
-    default = (i == 1 or i == 5),
-  })
+local n = imp.monitor.workspace
+for m, desc in ipairs(imp.monitor.elenco) do
+  for j = 1, n do
+    hl.workspace_rule({
+      workspace = tostring((m - 1) * n + j),
+      monitor = "desc:" .. desc,
+      default = (j == 1),
+    })
+  end
 end
