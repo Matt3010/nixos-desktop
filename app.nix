@@ -60,7 +60,6 @@ in
 
       # --- Sviluppo ---
       vscode
-      sublime-merge # client Git, il più simile a Fork (che non esiste per Linux)
       android-tools # adb: Fire Stick ed emulatori
       unstable.claude-code # da unstable: resta sempre aggiornato
 
