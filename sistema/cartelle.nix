@@ -18,6 +18,7 @@ in
     pictures = p.immagini;
     videos = p.video;
     music = p.musica;
+    projects = p.progetti;
     desktop = null; # Hyprland non ha icone sul desktop
     templates = null;
     publicShare = null;
