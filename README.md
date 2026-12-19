@@ -196,5 +196,6 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | CTRL + ALT + Invio / C | Tutto lo spazio libero / al centro |
 | SUPER + SHIFT + C | Prendi un colore dallo schermo (codice negli appunti) |
 | Play, Avanti, Indietro | Musica e video (Spotify, Chrome, VLC...) |
+| Tasti della luminosità | Luminosità di tutti e due i monitor insieme |
 | SUPER + L | Blocca lo schermo |
 | ALT + SHIFT + 2 | Screenshot: trascina per una sezione o clicca su una finestra, finisce negli appunti |
