@@ -18,10 +18,7 @@ in
         message = "impostazioni.nix: schedaVideo deve essere nvidia-gtx10, nvidia, amd o intel (ora è \"${scheda}\")";
       }];
 
-      hardware.graphics = {
-        enable = true;
-        enable32Bit = true; # serve ai giochi e ai programmi a 32 bit
-      };
+      hardware.graphics.enable = true;
     }
 
     (lib.mkIf nvidia {

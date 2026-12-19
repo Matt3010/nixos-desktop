@@ -19,7 +19,6 @@
 #    salute-dischi.nix  avviso se un disco si sta rompendo
 #    portachiavi.nix  password salvate
 #    flatpak.nix  appimage.nix   app da fuori (la lista è in app.nix)
-#    giochi.nix      GameMode, per i giochi
 # ===================================================================
 {
   # parte di sistema
@@ -43,7 +42,6 @@
     ./portachiavi.nix
     ./flatpak.nix
     ./appimage.nix
-    ./giochi.nix
   ];
 
   # parte del tuo utente

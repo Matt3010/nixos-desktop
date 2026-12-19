@@ -9,7 +9,7 @@
 #   sfondo riposo | sveglia    salvaschermo: lo sfondo copre barra e
 #                              finestre, e poi le scopre (salvaschermo.nix)
 #   sfondo pausa | riprendi    ferma e riprende l'animazione (blocco,
-#                              monitor spenti, GameMode)
+#                              monitor spenti)
 #   sfondo finestre            ferma lo sfondo dei monitor coperti dalle
 #                              finestre, fa ripartire gli altri
 #                              (hyprland/30-avvio.lua, quando cambiano)

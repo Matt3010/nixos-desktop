@@ -16,16 +16,15 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
 | Luminosità | Icona 󰖨 nella barra: rotella per cambiarla, clic per portare tutti e due i monitor a 30, 60 o 100% (ddcutil) |
 | LED RGB | Sempre spenti (OpenRGB, all'avvio e dopo la sospensione) |
-| Salvaschermo | Dopo 5 minuti barra e finestre spariscono e resta lo sfondo animato; blocco dopo 30, monitor spenti dopo 45; niente salvaschermo con un video o un gioco a schermo intero |
+| Salvaschermo | Dopo 5 minuti barra e finestre spariscono e resta lo sfondo animato; blocco dopo 30, monitor spenti dopo 45; niente salvaschermo con un video a schermo intero |
 | Blocco schermo | hyprlock con orologio, sopra l'ultimo fotogramma dello sfondo |
-| Sfondo | Animato a puntini, senza immagini (glpaper): 16 temi astratti o "casuale" che passa da uno all'altro; un unico sfondo su tutti e due i monitor, che combacia al bordo; si ferma quando le finestre coprono tutti e due i monitor, mentre giochi, a schermo bloccato o spento |
+| Sfondo | Animato a puntini, senza immagini (glpaper): 16 temi astratti o "casuale" che passa da uno all'altro; un unico sfondo su tutti e due i monitor, che combacia al bordo; si ferma quando le finestre coprono tutti e due i monitor, a schermo bloccato o spento |
 | Tema | Stile terminale: palette Monocromo (o Catppuccin), angoli di 6 px e font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
 | Avvio | GRUB con NixOS e Windows |
 | Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio; priorità automatica ai programmi (ananicy-cpp) |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
 | Sviluppo | VS Code, Claude Code, Sublime Merge, Bruno, adb, Docker; ambienti node, rust, android, go, python, flutter, laravel che si accendono da soli nei progetti (direnv) |
 | Terminale | Kitty con prompt Starship, fzf e zoxide |
-| Giochi | GameMode |
 | App | Chrome, Discord, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
 | Dischi | Parte ext4 dell'HDD montata all'avvio in `/mnt/dati` (Docker, download, emulatori Android: `posti` in `impostazioni.nix`); chiavette montate in automatico (udiskie); dischi di Windows nascosti, nessun disco condiviso |

@@ -24,7 +24,3 @@ if f then
 end
 pcall(require, "monitors")
 
--- Niente Adaptive Sync (FreeSync/G-Sync): i monitor sono in HDMI e su Linux
--- la GTX 1060 lo fa solo in DisplayPort. Con un cavo DisplayPort si può
--- attivare nei giochi a schermo intero con:
---   hl.config({ misc = { vrr = 3 } })

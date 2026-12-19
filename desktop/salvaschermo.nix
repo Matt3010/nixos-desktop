@@ -10,7 +10,7 @@
 # (desktop/sfondo) e riparte piano quando si scoprono.
 # Con lo schermo bloccato o spento lo sfondo si ferma (non consuma la
 # scheda video); dopo la sospensione riparte da capo.
-# Non scatta mentre guardi un video o un gioco è a schermo intero
+# Non scatta mentre guardi un video a schermo intero
 # (regola "idle_inhibit" in hyprland/60-regole.lua).
 let
   # percorso completo: hypridle gira come servizio e non ha nel PATH i

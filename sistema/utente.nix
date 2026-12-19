@@ -11,6 +11,10 @@
     extraGroups = [ "wheel" "networkmanager" "video" "docker" ];
   };
 
+  # pkexec: le app grafiche (es. GParted) chiedono la password in una
+  # finestra invece che nel terminale (desktop/permessi.nix)
+  security.polkit.enablePkexecWrapper = true;
+
   # Versione con cui è stata installata la configurazione: si imposta in
   # impostazioni.nix e non si cambia dopo l'installazione
   system.stateVersion = imp.stateVersion;

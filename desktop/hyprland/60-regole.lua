@@ -20,8 +20,7 @@ hl.window_rule({
 })
 
 ---------------------------------------------------------------
--- Niente salvaschermo né blocco mentre un video o un gioco è a schermo
--- intero (anche giocando solo col controller)
+-- Niente salvaschermo né blocco mentre un video è a schermo intero
 ---------------------------------------------------------------
 hl.window_rule({
   name = "niente-riposo-a-schermo-intero",
