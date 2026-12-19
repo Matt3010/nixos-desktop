@@ -10,6 +10,8 @@ let
   # adatta-flottante: se la finestra attiva è flottante e non sta nello
   # spazio libero del suo monitor (sotto la barra), la rimpicciolisce
   # all'80% se serve e la centra. Lanciato da 30-avvio.lua.
+  # adatta-flottante libera (SUPER + SHIFT + V): anche se sta nello spazio
+  # ma lo occupa quasi tutto, così si vede che è diventata libera.
   adattaFlottante = pkgs.writeShellApplication {
     name = "adatta-flottante";
     runtimeInputs = [ pkgs.jq ];
@@ -23,7 +25,11 @@ let
         '.[] | select(.id == $id) | "\(.x) \(.y) \(.width) \(.height) \(.reserved[0]) \(.reserved[1]) \(.reserved[2]) \(.reserved[3])"')
       # spazio libero: il monitor meno la barra e la barra del titolo (24 px)
       lx=$((mx + rl)); ly=$((my + rt + 24)); lw=$((mw - rl - rr)); lh=$((mh - rt - rb - 24))
-      if [ "$x" -ge "$lx" ] && [ "$y" -ge "$ly" ] \
+      grande=no
+      if [ "''${1:-}" = libera ] && { [ "$w" -gt $((lw * 9 / 10)) ] || [ "$h" -gt $((lh * 9 / 10)) ]; }; then
+        grande=si
+      fi
+      if [ "$grande" = no ] && [ "$x" -ge "$lx" ] && [ "$y" -ge "$ly" ] \
         && [ $((x + w)) -le $((lx + lw)) ] && [ $((y + h)) -le $((ly + lh)) ]; then
         exit 0
       fi

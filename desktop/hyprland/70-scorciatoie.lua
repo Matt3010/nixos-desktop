@@ -27,7 +27,7 @@ hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd("vicinae cmd launch core:search-emoj
 hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-windows"))
 -- finestra libera / affiancata; resa libera, se serve si adatta allo spazio
 hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd(
-  "hyprctl dispatch 'hl.dsp.window.float({ action = \"toggle\" })'; sleep 0.1; adatta-flottante"))
+  "hyprctl dispatch 'hl.dsp.window.float({ action = \"toggle\" })'; sleep 0.1; adatta-flottante libera"))
 -- Come Rectangle sul Mac (CTRL + ALT + ...): la finestra diventa libera e
 -- va in una metà, un quarto, tutto lo schermo o al centro (posiziona, in
 -- hyprland/default.nix). Sinistra/destra due volte: al monitor accanto.
