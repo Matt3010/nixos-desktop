@@ -36,8 +36,17 @@ let
   #   sotto le finestre si ferma così e riparte da dove era, senza salti
   # - nel salvaschermo prende mouse e tastiera, così il tasto o il clic che
   #   lo fa sparire non arriva alla finestra nascosta sotto
+  # - se Hyprland gli toglie la superficie (es. il monitor si riconfigura
+  #   all'avvio), glpaper si chiude invece di restare acceso senza disegnare
+  #   (monitor nero): così "sfondo controlla" se ne accorge e lo fa ripartire
   glpaper = pkgs.glpaper.overrideAttrs (vecchio: {
     patches = (vecchio.patches or [ ]) ++ [ ./glpaper.patch ];
+    postPatch = (vecchio.postPatch or "") + ''
+      substituteInPlace src/paper.c \
+        --replace-fail "static void nop() {}" "static void nop() {}
+      static void superficie_chiusa() { fprintf(stderr, \"glpaper: superficie chiusa, esco\\n\"); exit(0); }" \
+        --replace-fail ".closed = nop," ".closed = superficie_chiusa,"
+    '';
   });
   c = imp.colori;
   # numeri con la virgola per lo shader: 4 → 4.000000

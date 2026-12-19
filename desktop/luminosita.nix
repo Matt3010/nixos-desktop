@@ -38,9 +38,17 @@ let
           echo "$ora" > "$run/luminosita.livello"
           valore=("$ora") ;;
         # clic: tutti i monitor allo stesso livello, a giro 30 → 60 → 100
+        # (dopo un riavvio il livello salvato non c'è: si legge quello del
+        # monitor, così il primo clic cambia davvero qualcosa)
         giro)
-          livello=$(cat "$run/luminosita.livello" 2>/dev/null || echo 100)
-          case "$livello" in 30) livello=60 ;; 60) livello=100 ;; *) livello=30 ;; esac
+          livello=$(cat "$run/luminosita.livello" 2>/dev/null \
+            || ddcutil --bus "$(head -1 "$elenco")" getvcp 10 --brief 2>/dev/null | awk '{print $4}' || true)
+          livello=''${livello:-100}
+          # il primo dei tre più alto di quello di ora; dopo il 100 si torna al 30
+          if [ "$livello" -lt 30 ]; then livello=30
+          elif [ "$livello" -lt 60 ]; then livello=60
+          elif [ "$livello" -lt 100 ]; then livello=100
+          else livello=30; fi
           echo "$livello" > "$run/luminosita.livello"
           valore=("$livello") ;;
         *) echo "uso: luminosita + | - | giro" >&2; exit 1 ;;

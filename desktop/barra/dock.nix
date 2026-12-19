@@ -102,7 +102,7 @@ let
           if [ "$azione" = ridotte ]; then
             # nessuna: testo vuoto, l'icona sparisce
             jq -c 'if length == 0 then {text: ""} else
-              {text: "󰖰 \(length)", tooltip: ("Finestre ridotte a icona\n" + (map(.title) | join("\n")))} end' <<<"$altre"
+              {text: "󰖰 \(length)", tooltip: ("Finestre ridotte a icona\n" + (map(.title | @html) | join("\n")))} end' <<<"$altre"
           else
             a=$(jq -r '.[0].address // ""' <<<"$altre")
             [ -z "$a" ] || riporta "$a"

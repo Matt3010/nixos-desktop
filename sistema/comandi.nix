@@ -26,6 +26,7 @@ let
       # i file nuovi vanno aggiunti a git: altrimenti per NixOS non esistono
       git add -A
       echo "Installazione delle modifiche (è richiesta la password)…"
+      prima=$(readlink -f /run/current-system)
       if sudo nixos-rebuild switch --flake "${cartella}#${imp.hostname}" 2>&1 | tee "$log"; then
         # se l'installazione ha riavviato polkit, l'agente delle password
         # resta collegato a quello vecchio: si ricollega
@@ -33,6 +34,14 @@ let
         echo
         echo "Modifiche installate."
         echo "Per salvarle su GitHub:  salva-config \"cosa hai cambiato\""
+      elif [ "$(readlink -f /run/current-system)" != "$prima" ]; then
+        # il sistema nuovo è attivo (e sarà quello al prossimo avvio), ma
+        # qualche servizio non è ripartito
+        systemctl --user restart hyprpolkitagent 2>/dev/null || true
+        echo
+        giallo "Modifiche installate, ma alcuni servizi non sono ripartiti."
+        giallo "Quali: le righe \"Failed\" o \"failed\" qui sopra; dopo un riavvio del PC di solito si sistemano."
+        exit 1
       else
         echo
         giallo "Modifiche non installate: il sistema in uso è quello di prima."
