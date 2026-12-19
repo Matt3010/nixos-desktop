@@ -193,7 +193,7 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | ALT + SHIFT + 1 | Finestra affiancata → libera (due terzi dello schermo, al centro), libera → affiancata |
 | CTRL + ALT + frecce | Come Rectangle: la finestra diventa libera e va nella metà sinistra, destra, alta o bassa; sinistra o destra due volte la porta sul monitor accanto |
 | CTRL + ALT + U / I / J / K | Quarto in alto a sinistra / alto a destra / basso a sinistra / basso a destra |
-| CTRL + ALT + Invio / C | Tutto lo spazio libero / al centro |
+| CTRL + ALT + C | Al centro |
 | SUPER + SHIFT + C | Prendi un colore dallo schermo (codice negli appunti) |
 | Play, Avanti, Indietro | Musica e video (Spotify, Chrome, VLC...) |
 | Tasti della luminosità | Luminosità di tutti e due i monitor insieme |

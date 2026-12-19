@@ -40,7 +40,6 @@ let
   #   sinistra destra alto basso         metà
   #   alto-sinistra alto-destra
   #   basso-sinistra basso-destra        quarti
-  #   grande                             tutto lo spazio libero
   #   centro                             stessa grandezza, al centro
   #   alterna                            affiancata → libera (due terzi, al
   #                                      centro), libera → affiancata
@@ -103,13 +102,12 @@ let
           alto-destra)    echo "$((L + mw + g)) $T $((W - mw - g)) $mh" ;;
           basso-sinistra) echo "$L $((T + mh + g)) $mw $((H - mh - g))" ;;
           basso-destra)   echo "$((L + mw + g)) $((T + mh + g)) $((W - mw - g)) $((H - mh - g))" ;;
-          grande)         echo "$L $T $W $H" ;;
           libera)         echo "$((L + W / 6)) $((T + H / 6)) $((W * 2 / 3)) $((H * 2 / 3))" ;;
           centro)
             w=$(( aw + 2*b )); h=$(( ah + t + 2*b ))
             [ "$w" -le "$W" ] || w=$W; [ "$h" -le "$H" ] || h=$H
             echo "$((L + (W - w) / 2)) $((T + (H - h) / 2)) $w $h" ;;
-          *) echo "uso: posiziona sinistra|destra|alto|basso|alto-sinistra|alto-destra|basso-sinistra|basso-destra|grande|centro|alterna" >&2; exit 1 ;;
+          *) echo "uso: posiziona sinistra|destra|alto|basso|alto-sinistra|alto-destra|basso-sinistra|basso-destra|centro|alterna" >&2; exit 1 ;;
         esac
       }
       read -r x y w h < <(parte "$dove")

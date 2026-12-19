@@ -26,7 +26,7 @@ hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-window
 -- finestra affiancata → libera (due terzi dello spazio, al centro) e viceversa
 hl.bind("ALT + SHIFT + 1", hl.dsp.exec_cmd("posiziona alterna"))
 -- Come Rectangle sul Mac (CTRL + ALT + ...): la finestra diventa libera e
--- va in una metà, un quarto, tutto lo schermo o al centro (posiziona, in
+-- va in una metà, un quarto o al centro (posiziona, in
 -- hyprland/default.nix). Sinistra/destra due volte: al monitor accanto.
 local function posiziona(tasto, dove)
   hl.bind("CTRL + ALT + " .. tasto, hl.dsp.exec_cmd("posiziona " .. dove))
@@ -35,14 +35,14 @@ posiziona("left", "sinistra")    posiziona("right", "destra")
 posiziona("up", "alto")          posiziona("down", "basso")
 posiziona("U", "alto-sinistra")  posiziona("I", "alto-destra")
 posiziona("J", "basso-sinistra") posiziona("K", "basso-destra")
-posiziona("RETURN", "grande")    posiziona("C", "centro")
+posiziona("C", "centro")
 -- trascinando una finestra libera, si aggancia ai bordi dello schermo e
 -- alle altre finestre
 hl.config({ general = { snap = { enabled = true } } })
 hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
 -- Screenshot (desktop/screenshot.nix)
-hl.bind("ALT + SHIFT + 2",         hl.dsp.exec_cmd("screenshot"))  -- area o finestra, subito negli appunti (come ⌘⇧2 sul Mac)
+hl.bind("ALT + SHIFT + 2",         hl.dsp.exec_cmd("screenshot"))  -- trascina per una sezione, negli appunti (come ⌘⇧2 sul Mac)
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
