@@ -49,10 +49,6 @@ hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
-for i = 1, math.min(9, #imp.monitor.elenco * imp.monitor.workspace) do -- i workspace, come nella barra
-  hl.bind(mod .. " + " .. i,         hl.dsp.focus({ workspace = i }))
-  hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
-end
 
 -- SUPER + rotella: cambia workspace
 hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

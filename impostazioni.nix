@@ -57,7 +57,7 @@ rec {
       "Acer Technologies KB272HL H TNEEE0013W01"
       "Acer Technologies QG271 E 8413095B23W01"
     ];
-    workspace = 4; # quanti per monitor (SUPER + 1…9 arriva fino al 9)
+    workspace = 4; # quanti per monitor
     # quello principale (1 = il primo dell'elenco): i temi dello sfondo con
     # un centro (vortice, tunnel...) stanno qui, non a cavallo tra i monitor
     principale = 2;
