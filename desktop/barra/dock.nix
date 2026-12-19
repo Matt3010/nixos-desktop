@@ -1,9 +1,9 @@
 { pkgs, lib, osConfig, ... }:
 
 # Dock a caratteri al centro della barra, in stile terminale.
-# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, giallo (come il
-# pallino riduci) se tutte le sue finestre sono ridotte,
-# col colore d'accento se è la finestra attiva.
+# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, col colore
+# d'accento se è la finestra attiva. Puntino a destra se è aperta (anche
+# se tutte le sue finestre sono ridotte: allora resta grigia).
 # Clic: apre l'app; se è aperta passa alla sua finestra; se è ridotta la
 # riporta dov'era, come su Windows. Clic destro: apre sempre una finestra
 # nuova (es. un altro terminale).
@@ -68,10 +68,14 @@ let
           elif [ "$visibili" -gt 0 ]; then
             stato="aperta"
           elif [ "$ridotte" -gt 0 ]; then
-            # tutte ridotte: del colore del pallino riduci
+            # tutte ridotte: grigia come chiusa, ma col puntino
             stato="ridotta"; tip="$5 (ridotta a icona)"
           fi
-          jq -cn --arg t "$3" --arg c "$stato" --arg tip "$tip" '{text: $t, class: ["dock", $c], tooltip: $tip}' ;;
+          # puntino a destra se l'app è aperta; da chiusa è trasparente,
+          # così le icone non si spostano
+          punto='<span size="50%"> </span>•'
+          [ -n "$stato" ] || punto='<span size="50%"> </span><span alpha="1%">•</span>'
+          jq -cn --arg t "$3$punto" --arg c "$stato" --arg tip "$tip" '{text: $t, class: ["dock", $c], tooltip: $tip}' ;;
         apri)
           tutte=$(finestre | jq -c --arg c "$c" '[.[] | select((.class | ascii_downcase) == $c)]')
           visibile=$(jq -r 'map(select(.workspace.name | startswith("special:") | not)) | sort_by(.focusHistoryID) | .[0].address // ""' <<<"$tutte")

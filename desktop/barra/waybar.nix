@@ -38,7 +38,13 @@ in
       };
 
       "hyprland/workspaces" = {
-        format = "{name}";
+        # puntino a destra se ci sono finestre (come nel Dock del Mac); da
+        # vuoto è trasparente, così il numero non si sposta
+        format = "{name}<span size=\"50%\"> </span>{icon}";
+        format-icons = {
+          default = "•";
+          empty = "<span alpha=\"1%\">•</span>";
+        };
         # 4 workspace per monitor: 1-4 a sinistra, 5-8 a destra (impostazioni.nix,
         # monitor; legati ai monitor in hyprland/60-regole.lua). Acceso quello del
         # monitor col mouse, più chiaro quello visibile sull'altro.
