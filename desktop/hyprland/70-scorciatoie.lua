@@ -36,7 +36,7 @@ posiziona("up", "alto")          posiziona("down", "basso")
 -- trascinando una finestra libera, si aggancia ai bordi dello schermo e
 -- alle altre finestre
 hl.config({ general = { snap = { enabled = true } } })
-hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
+hl.bind("ALT + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
 -- Screenshot (desktop/screenshot.nix)
 hl.bind("ALT + SHIFT + 2",         hl.dsp.exec_cmd("screenshot"))  -- trascina per una sezione, negli appunti (come ⌘⇧2 sul Mac)
