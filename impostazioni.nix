@@ -130,7 +130,6 @@ rec {
 
   # --- Schermo: minuti senza usare il PC prima di... ---
   schermo = {
-    salvaschermo = 5; # resta solo lo sfondo che si muove
     blocco = 30; # schermo bloccato
     spegnimento = 45; # monitor spenti
   };

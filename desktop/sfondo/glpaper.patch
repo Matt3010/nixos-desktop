@@ -117,20 +117,7 @@ index ae99857..92b937c 100644
  			.done = nop,
  			.geometry = nop,
  			.mode = get_res,
-@@ -249,6 +307,12 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
- 	}
- 	struct zwlr_layer_surface_v1* surface = zwlr_layer_shell_v1_get_layer_surface(shell, wl_surface, output->output, layer, "glpaper");
- 	zwlr_layer_surface_v1_set_exclusive_zone(surface, -1);
-+	/* nel salvaschermo (overlay) prende mouse e tastiera: il tasto che lo
-+	   fa sparire non arriva alla finestra nascosta sotto */
-+	if(layer == ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY) {
-+		wl_surface_set_input_region(wl_surface, NULL);
-+		zwlr_layer_surface_v1_set_keyboard_interactivity(surface, 1);
-+	}
- 	zwlr_layer_surface_v1_set_size(surface, output->width, output->height);
- 	struct zwlr_layer_surface_v1_listener surface_listener = {
- 		.closed = nop,
-@@ -410,6 +474,16 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
+@@ -410,6 +468,16 @@ void paper_init(char* _monitor, char* frag_path, uint16_t fps, char* layer_name,
  
  	while(true) {
  		frame_start = utils_get_time_millis();

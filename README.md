@@ -1,6 +1,6 @@
 # nixos-desktop
 
-Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Full HD, tastiera US, dual boot con Windows. Desktop minimale in stile terminale e usabile col mouse, con dock in alto e uno sfondo animato a puntini che fa anche da salvaschermo e da sfondo del login.
+Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Full HD, tastiera US, dual boot con Windows. Desktop minimale in stile terminale e usabile col mouse, con dock in alto e uno sfondo animato a puntini che fa anche da sfondo del login.
 
 ## Cosa c'è
 
@@ -16,7 +16,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
 | Luminosità | Icona 󰖨 nella barra: rotella per cambiarla, clic per portare tutti e due i monitor a 30, 60 o 100% (ddcutil) |
 | LED RGB | Sempre spenti (OpenRGB, all'avvio e dopo la sospensione) |
-| Salvaschermo | Dopo 5 minuti barra e finestre spariscono e resta lo sfondo animato; blocco dopo 30, monitor spenti dopo 45; niente salvaschermo con un video a schermo intero |
+| Blocco e spegnimento | Schermo bloccato dopo 30 minuti senza usare il PC, monitor spenti dopo 45; non succede con un video a schermo intero |
 | Blocco schermo | hyprlock con orologio, sopra l'ultimo fotogramma dello sfondo |
 | Sfondo | Animato a puntini, senza immagini (glpaper): 16 temi astratti o "casuale" che passa da uno all'altro; un unico sfondo su tutti e due i monitor, che combacia al bordo; si ferma quando le finestre coprono tutti e due i monitor, a schermo bloccato o spento |
 | Tema | Stile terminale: palette Monocromo (o Catppuccin), angoli di 6 px e font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
@@ -71,7 +71,7 @@ Dopo ogni modifica lancia **`applica`** nel terminale (o SUPER + Spazio → "App
 | Cambiare processore o scheda madre | `impostazioni.nix`, `processore` → `applica`; poi, col pezzo nuovo montato, rigenera il file dell'hardware: `sudo nixos-generate-config --show-hardware-config > ~/nixos-desktop/pc/hardware-configuration.nix` → `applica` |
 | Aggiungere un disco | collegalo: compare da solo nel file manager, come una chiavetta. Per averlo sempre aperto in una cartella fissa (e usarlo nei `posti`): con GParted dagli un'etichetta, poi in `sistema/hdd.nix` copia il blocco `fileSystems` cambiando etichetta e cartella → `applica` |
 | Sostituire un disco | nuovo disco per Windows o nuovo HDD: scrivi il suo numero di serie (`lsblk -o NAME,SIZE,MODEL,SERIAL`) in `impostazioni.nix`, sezione Dischi. Nuovo SSD per NixOS: si reinstalla (passi dell'installazione) |
-| Cambiare i tempi di salvaschermo, blocco, spegnimento | `impostazioni.nix`, sezione `schermo` |
+| Cambiare i tempi di blocco e spegnimento | `impostazioni.nix`, sezione `schermo` |
 | Cambiare lo sfondo | SUPER + Spazio → "Sfondo"; i valori fissi in `impostazioni.nix`, sezione `sfondo` |
 | Un ambiente di sviluppo in un progetto | nella cartella del progetto crea `.envrc` con `use flake ~/nixos-desktop#node` (o `rust`, `android`, `go`, `python`, `flutter`, `laravel`) e lancia una volta `direnv allow` |
 | Annullare modifiche non ancora salvate | `git -C ~/nixos-desktop stash -u` e poi `applica`. Le modifiche messe da parte si recuperano con `git -C ~/nixos-desktop stash pop` |

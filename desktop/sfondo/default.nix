@@ -5,8 +5,8 @@
 # uno all'altro. Si sceglie dalla ricerca (SUPER + Spazio → "Sfondo"):
 # "Sfondo: Onde", "Sfondo: Casuale", "Sfondo: Grana"... La scelta resta salvata.
 # Grandezza dei puntini, velocità, contrasto e durata dei temi:
-# impostazioni.nix, sezione "sfondo". Lo stesso sfondo fa da salvaschermo
-# (salvaschermo.nix) e da sfondo del login (desktop/login.nix).
+# impostazioni.nix, sezione "sfondo". Lo stesso sfondo fa anche da sfondo
+# del login (desktop/login.nix).
 let
   sfondo = import ./comando.nix { inherit pkgs imp; };
 

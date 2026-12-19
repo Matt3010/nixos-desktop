@@ -6,8 +6,6 @@
 #   sfondo onde|nuvole|…|casuale   cambia tema (resta salvato)
 #   sfondo temi                elenca i temi (temi.nix)
 #   sfondo grana|ordinato      cambia stile dei puntini (resta salvato)
-#   sfondo riposo | sveglia    salvaschermo: lo sfondo copre barra e
-#                              finestre, e poi le scopre (salvaschermo.nix)
 #   sfondo pausa | riprendi    ferma e riprende l'animazione (blocco,
 #                              monitor spenti)
 #   sfondo finestre            ferma lo sfondo dei monitor coperti dalle
@@ -30,12 +28,11 @@ let
     then builtins.elemAt m.elenco (m.principale - 1)
     else throw "impostazioni.nix: monitor.principale è ${toString m.principale}, ma nell'elenco ci sono ${toString (lib.length m.elenco)} monitor. Metti un numero da 1 a ${toString (lib.length m.elenco)}.";
 
-  # glpaper con due modifiche (glpaper.patch):
+  # glpaper con due modifiche:
   # - l'animazione conta il tempo solo mentre disegna, e con i segnali
   #   USR1/USR2 rallenta fino a fermarsi e riparte piano (2 secondi):
   #   sotto le finestre si ferma così e riparte da dove era, senza salti
-  # - nel salvaschermo prende mouse e tastiera, così il tasto o il clic che
-  #   lo fa sparire non arriva alla finestra nascosta sotto
+  #   (glpaper.patch)
   # - se Hyprland gli toglie la superficie (es. il monitor si riconfigura
   #   all'avvio), glpaper si chiude invece di restare acceso senza disegnare
   #   (monitor nero): così "sfondo controlla" se ne accorge e lo fa ripartire
@@ -116,9 +113,8 @@ pkgs.writeShellApplication {
     # affiancata (o a schermo intero) nel workspace visibile: non si vede;
     # altrimenti lo fa ripartire piano. Tutti i monitor insieme, così i
     # pezzi dello sfondo restano allo stesso punto e combaciano. Non fa
-    # niente durante il salvaschermo o la pausa.
+    # niente durante la pausa.
     finestre() {
-      pgrep -f "glpaper .*$run/riposo" >/dev/null && return 0
       [ -e "$run/fermo" ] && return 0
       local segnale=USR1
       if hyprctl -j monitors | jq -r --argjson c "$(hyprctl -j clients)" -f ${./coperti.jq} | grep -q '^USR2'; then
@@ -153,10 +149,9 @@ pkgs.writeShellApplication {
     # "finestre"). Allora riparte tutto, al massimo una volta ogni 10
     # minuti: se il guasto resta non riparte all'infinito. Altrimenti
     # ridà il segnale giusto (riparti o fermati), se uno si fosse perso.
-    # Non durante pausa e riposo.
+    # Non durante la pausa (schermo bloccato o spento).
     if [ "$azione" = controlla ]; then
       [ -e "$run/fermo" ] && exit 0
-      pgrep -f "glpaper .*$run/riposo" >/dev/null && exit 0
       massimo=$(cat "$run"/sfondo-*.tempo 2>/dev/null | grep -Ex '[0-9]+\.[0-9]+' | sort -g | tail -n1 || true)
       visibili=$(hyprctl -j monitors | jq -r --argjson c "$(hyprctl -j clients)" -f ${./coperti.jq} | awk '$1 == "USR2" { print $2 }')
       guasto=""
@@ -205,27 +200,6 @@ pkgs.writeShellApplication {
         else
           finestre
         fi ;;
-      riposo)
-        pgrep -f "glpaper .*$run/riposo" >/dev/null && exit 0
-        # schermo bloccato: il salvaschermo non si vedrebbe, sotto la
-        # schermata della password
-        [ -e "$run/fermo" ] && exit 0
-        # riparte dal punto in cui è lo sfondo (glpaper lo scrive nel file
-        # .tempo; i monitor sono allo stesso punto), così il passaggio non
-        # si vede
-        trascorsi=$(cat "$run"/sfondo-*.tempo 2>/dev/null | grep -Ex '[0-9]+\.[0-9]+' | sort -g | tail -n1 || true)
-        monitori | while read -r m posto; do
-          shader "$tema" "$stile" "''${trascorsi:-0.0}" "$(cat "$run/primo")" "$posto" > "$run/riposo-$m.frag"
-          disegna overlay "$m" "$run/riposo-$m.frag"
-        done
-        # lo sfondo sotto non si vede: si ferma finché non torni
-        pkill -STOP -f "glpaper .*$run/sfondo-" || true ;;
-      sveglia)
-        chiudi "$run/riposo"
-        # schermo bloccato: lo sfondo resta fermo, riparte allo sblocco
-        [ -e "$run/fermo" ] && exit 0
-        pkill -CONT -f "glpaper .*$run/sfondo-" || true
-        finestre ;;
       pausa) touch "$run/fermo"; pkill -STOP -x glpaper || true ;;
       riprendi)
         rm -f "$run/fermo"

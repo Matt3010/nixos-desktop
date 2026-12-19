@@ -13,7 +13,7 @@
 #    sfondo/         lo sfondo animato a puntini
 #    login.nix       la schermata di accesso
 #    blocco.nix      la schermata di blocco
-#    salvaschermo.nix  dopo quanto si blocca e si spegne (minuti: impostazioni.nix)
+#    inattivita.nix  dopo quanto si blocca e si spegne (minuti: impostazioni.nix)
 #    notifiche.nix   le notifiche in alto a destra
 #    ricerca.nix     la ricerca (SUPER + Spazio)
 #    screenshot.nix  gli screenshot (ALT + SHIFT + 2)
@@ -46,7 +46,7 @@
     ./ricerca.nix
     ./notifiche.nix
     ./blocco.nix
-    ./salvaschermo.nix
+    ./inattivita.nix
     ./screenshot.nix
     ./luce-notturna.nix
     ./luminosita.nix

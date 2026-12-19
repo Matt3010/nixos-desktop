@@ -1,9 +1,6 @@
 { config, imp, ... }:
 
 # Senza usare il PC (minuti in impostazioni.nix, schermo):
-#    5 min → salvaschermo: barra e finestre spariscono, resta solo lo
-#            sfondo che si muove (desktop/sfondo); torna tutto appena muovi
-#            il mouse o premi un tasto
 #   30 min → blocco schermo
 #   45 min → monitor spenti
 # Lo sfondo si ferma piano anche sui monitor coperti dalle finestre
@@ -32,11 +29,6 @@ in
         after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'; ${sfondo}";
       };
       listener = [
-        {
-          timeout = imp.schermo.salvaschermo * 60;
-          on-timeout = "${sfondo} riposo";
-          on-resume = "${sfondo} sveglia";
-        }
         {
           timeout = imp.schermo.blocco * 60;
           on-timeout = "loginctl lock-session";
