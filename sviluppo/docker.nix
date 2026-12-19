@@ -1,8 +1,7 @@
 { imp, ... }:
 
 {
-  # Docker (l'utente è già nel gruppo "docker", niente sudo).
-  # Include già "docker compose".
+  # Docker senza sudo: l'utente è nel gruppo "docker" (sistema/utente.nix)
   virtualisation.docker = {
     enable = true;
     # Immagini e volumi sull'HDD, non sull'SSD (impostazioni.nix, posti.docker)

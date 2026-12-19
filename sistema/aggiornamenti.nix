@@ -1,15 +1,7 @@
 { pkgs, imp, ... }:
 
-# Aggiornamenti a mano: SUPER + Spazio → "Aggiorna il sistema", quando vuoi.
-# In un terminale:
-#   1. se su GitHub ci sono modifiche nuove alla configurazione te le
-#      mostra e chiede se applicarle
-#   2. scarica le versioni nuove dei pacchetti e prepara il sistema nuovo,
-#      senza installarlo: ti mostra quali programmi cambiano e chiede
-#   3. installa (chiede la password) e salva flake.lock su GitHub
-# Se qualcosa non va il sistema resta com'era. Se cambia il kernel o il
-# driver ti dice di riavviare.
-# Se non aggiorni da 2 settimane compare un promemoria (impostazioni.nix).
+# Aggiornamenti a mano (SUPER + Spazio → "Aggiorna il sistema") e il
+# promemoria quando non aggiorni da un po' (impostazioni.nix).
 let
   cartella = "$HOME/nixos-desktop";
   # quando è stato fatto l'ultimo aggiornamento (per il promemoria)
@@ -119,8 +111,7 @@ let
         fine "Installazione non riuscita (vedere l'errore sopra). Il sistema precedente è ancora in uso."
       fi
       riuscito=1
-      # se l'installazione ha riavviato polkit, l'agente delle password resta
-      # collegato a quello vecchio e la finestra della password non compare più
+      # polkit riavviato: vedi applica (sistema/comandi.nix)
       systemctl --user restart hyprpolkitagent 2>/dev/null || true
       segna
       salva
@@ -158,7 +149,6 @@ in
 {
   home.packages = [ aggiornaSistema promemoria ];
 
-  # Promemoria: controlla un quarto d'ora dopo l'accesso e poi ogni giorno
   systemd.user.services.promemoria-aggiornamenti = {
     Unit.Description = "Promemoria degli aggiornamenti";
     Unit.X-RestartIfChanged = false;
@@ -176,7 +166,6 @@ in
     Install.WantedBy = [ "timers.target" ];
   };
 
-  # "Aggiorna il sistema" nella ricerca (SUPER + Spazio)
   xdg.desktopEntries.aggiorna-sistema = {
     name = "Aggiorna il sistema";
     comment = "Scarica e installa gli aggiornamenti del sistema";

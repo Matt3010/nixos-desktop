@@ -1,5 +1,4 @@
-# Palette di colori del desktop. Quella in uso si sceglie in
-# impostazioni.nix (palette = "...").
+# Palette di colori del desktop; quella in uso si sceglie in impostazioni.nix.
 # Per crearne una nuova copia un blocco, cambia nome e valori (esadecimali
 # senza #).
 {

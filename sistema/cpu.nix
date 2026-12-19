@@ -1,13 +1,9 @@
 { lib, imp, ... }:
 
-# Processore (impostazioni.nix, processore): oggi un Ryzen 7 5800X
-# - amd-pstate "active" (solo AMD): è la CPU stessa a scegliere la
-#   frequenza, più in fretta del metodo classico; sale subito quando serve
-#   e scende a riposo (serve "CPPC" attivo nel BIOS, di solito lo è già).
-#   Sui processori Intel lo fa già da solo il kernel (intel_pstate).
-# - power-profiles-daemon: profili Bilanciato / Prestazioni / Risparmio,
-#   cambiabili con  powerprofilesctl set performance  (predefinito: bilanciato)
-# - microcodice aggiornato: correzioni di stabilità e sicurezza della CPU
+# Processore (impostazioni.nix, processore).
+# amd-pstate "active": la CPU sceglie da sola la frequenza (serve "CPPC"
+# attivo nel BIOS); su Intel il kernel lo fa già da solo (intel_pstate).
+# Profilo energetico:  powerprofilesctl set performance  (predefinito: bilanciato)
 let
   amd = imp.processore == "amd";
 in

@@ -1,10 +1,6 @@
 { pkgs, imp, ... }:
 
-# Salute dei dischi (smartd): legge i dati SMART di SSD e HDD (settori
-# danneggiati, errori, temperatura) e fa da solo i test:
-#   breve   ogni giorno alle 13
-#   lungo   ogni sabato alle 14 (sull'HDD dura qualche ora, in background)
-# Se un disco peggiora compare una notifica in alto a destra.
+# Salute dei dischi (smartd): se un disco peggiora compare una notifica.
 # Per guardare i dati a mano:  sudo smartctl -a /dev/sda
 let
   notifica = pkgs.writeShellScript "notifica-disco" ''
@@ -30,7 +26,8 @@ in
     };
     # -a tutti i controlli · -n standby,24,q non sveglia l'HDD fermo
     # (ma dopo 24 controlli saltati lo controlla comunque)
-    # -s orari dei test · -W avvisa sopra i 50 °C e a 60 °C
+    # -s test breve ogni giorno alle 13, lungo il sabato alle 14
+    # -W avvisa sopra i 50 °C e a 60 °C
     defaults.autodetected =
       "-a -o on -S on -n standby,24,q -s (S/../.././13|L/../../6/14) -W 4,50,60 -m <nomailer> -M exec ${notifica}";
     # ricorda quando ha fatto i test: quelli saltati a PC spento li fa

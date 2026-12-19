@@ -1,11 +1,7 @@
 { pkgs, lib, imp, ... }:
 
-# Sfondo animato a puntini, senza immagini: si disegna da solo (glpaper +
-# lo shader puntini.frag). Sedici temi astratti (elenco in temi.nix), o "casuale" che passa da
-# uno all'altro. Si sceglie dalla ricerca (SUPER + Spazio → "Sfondo"):
-# "Sfondo: Onde", "Sfondo: Casuale", "Sfondo: Grana"... La scelta resta salvata.
-# Grandezza dei puntini, velocità, contrasto e durata dei temi:
-# impostazioni.nix, sezione "sfondo".
+# Sfondo animato a puntini (glpaper + lo shader puntini.frag; temi in
+# temi.nix). Si sceglie dalla ricerca: "Sfondo: Onde", "Sfondo: Grana"...
 let
   sfondo = import ./comando.nix { inherit pkgs imp; };
 

@@ -9,8 +9,6 @@ let
 in
 
 {
-  # Barra unica in alto: app, workspace e statistiche (statistiche.nix) a
-  # sinistra, dock al centro, icone e orologio a destra
   programs.waybar = {
     enable = true;
     systemd.enable = true; # si avvia da sola con Hyprland
@@ -45,9 +43,7 @@ in
           default = "<span size=\"50%\"> </span>•";
           empty = "";
         };
-        # 4 workspace per monitor: 1-4 a sinistra, 5-8 a destra (impostazioni.nix,
-        # monitor; legati ai monitor in hyprland/60-regole.lua). Acceso quello del
-        # monitor col mouse, più chiaro quello visibile sull'altro.
+        # legati ai monitor in hyprland/60-regole.lua
         persistent-workspaces."*" = imp.monitor.workspace;
         on-scroll-up = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'";
         on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";

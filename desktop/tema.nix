@@ -1,7 +1,6 @@
 { pkgs, imp, ... }:
 
 {
-  # Tema scuro per tutte le app, icone Papirus, cursore Bibata, font monospace
   gtk = {
     enable = true;
     theme = {

@@ -1,9 +1,7 @@
 { pkgs, imp, ... }:
 
-# Luce notturna sempre accesa: schermo più caldo, meno luce blu.
-# Pulsante 󰖔 nella barra (grigio quando è spenta) per spegnerla al volo (es. per valutare i
-# colori di un sito); al prossimo login torna accesa.
-# L'intensità si cambia in impostazioni.nix (temperaturaLuceNotturna).
+# Luce notturna sempre accesa (intensità: impostazioni.nix). Il pulsante 󰖔
+# nella barra la spegne al volo; al prossimo login torna accesa.
 let
   temperatura = imp.temperaturaLuceNotturna;
 

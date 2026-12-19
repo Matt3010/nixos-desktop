@@ -1,12 +1,8 @@
 { config, imp, ... }:
 
-# Senza usare il PC (minuti in impostazioni.nix, schermo):
-#   30 min → blocco schermo
-#   45 min → monitor spenti
-# Lo sfondo si ferma piano anche sui monitor coperti dalle finestre
-# (desktop/sfondo) e riparte piano quando si scoprono.
-# Con lo schermo bloccato o spento lo sfondo si ferma (non consuma la
-# scheda video); dopo la sospensione riparte da capo.
+# Blocco e spegnimento dello schermo quando non usi il PC (minuti in
+# impostazioni.nix, schermo). Con lo schermo bloccato o spento lo sfondo si
+# ferma, per non consumare la scheda video.
 # Non scatta mentre guardi un video a schermo intero
 # (regola "idle_inhibit" in hyprland/60-regole.lua).
 let

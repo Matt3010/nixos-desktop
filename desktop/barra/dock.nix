@@ -1,20 +1,11 @@
 { pkgs, lib, osConfig, ... }:
 
-# Dock a caratteri al centro della barra, in stile terminale.
-# Ogni app è un simbolo: grigio se chiusa, chiaro se aperta, col colore
-# d'accento se è la finestra attiva. Puntino a destra se è aperta (anche
-# se tutte le sue finestre sono ridotte: allora resta grigia).
-# Clic: apre l'app; se è aperta passa alla sua finestra; se è ridotta la
-# riporta dov'era, come su Windows. Clic destro: apre sempre una finestra
-# nuova (es. un altro terminale).
-# Riduci (pallino giallo nella barra del titolo): la finestra si nasconde.
+# Dock al centro della barra; le app si scelgono in app.nix (app.dock).
+# Clic: apre l'app, passa alla sua finestra o la riporta se è ridotta.
+# Clic destro: apre sempre una finestra nuova.
 # Le finestre ridotte di app che non sono nel dock si vedono a sinistra
-# nella barra (󰖰 e il numero), solo quando ce ne sono: clic per riportarle.
-# Le app del dock si scelgono in app.nix (app.dock). Un'app che non è
-# installata non compare.
+# nella barra (󰖰 e il numero), solo quando ce ne sono.
 # Colori e spaziature: sezione "dock" in stile.css.
-# Le icone si aggiornano solo quando apri, chiudi o cambi finestra:
-# Hyprland avvisa la barra con il segnale 10 (hyprland/30-avvio.lua).
 let
   # le app di app.nix, numerate; la classe, se manca, è il comando
   app = lib.imap1 (i: a: a // { id = toString i; classe = a.classe or a.comando; }) osConfig.app.dock;

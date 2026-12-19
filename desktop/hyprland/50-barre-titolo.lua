@@ -1,6 +1,5 @@
 ---------------------------------------------------------------
 -- Barre del titolo (plugin hyprbars)
--- Pulsanti della barra del titolo (da destra): chiudi, ingrandisci, riduci
 -- Trascina la barra per spostare la finestra, doppio clic per ingrandirla
 ---------------------------------------------------------------
 hl.config({

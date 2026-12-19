@@ -3,7 +3,6 @@
 -- aprirsi ingrandite che fanno alcune app (es. il secondo terminale), che
 -- coprirebbe le altre. Ingrandire resta possibile: pallino verde, doppio
 -- clic sulla barra del titolo (comandi di Hyprland, non dell'app).
--- È la regola della configurazione d'esempio di Hyprland.
 ---------------------------------------------------------------
 hl.window_rule({
   name = "niente-ingrandite-all-apertura",
@@ -42,8 +41,8 @@ hl.window_rule({
 })
 
 ---------------------------------------------------------------
--- Workspace: 4 per monitor (impostazioni.nix, monitor): 1-4 sul primo
--- dell'elenco, 5-8 sul secondo... All'accesso ognuno parte dal suo primo.
+-- Workspace di ogni monitor (impostazioni.nix, monitor). All'accesso
+-- ognuno parte dal suo primo.
 -- Un monitor che non è nell'elenco funziona lo stesso, senza workspace suoi.
 ---------------------------------------------------------------
 local n = imp.monitor.workspace

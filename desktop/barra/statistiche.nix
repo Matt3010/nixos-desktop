@@ -1,11 +1,7 @@
 { pkgs, ... }:
 
-# Statistiche nella barra, a sinistra dopo i workspace: un solo blocco
-# "cpu 3%  ram 7%". Passandoci sopra col mouse: CPU, temperature di CPU e
-# GPU e RAM. Le temperature compaiono nella barra solo quando sono
-# critiche (CPU da 90 °C, GPU da 85 °C), in rosso; CPU o RAM sopra il 90%
-# in giallo. Il disco si vede in btop.
-# Clic: apre btop con tutti i dettagli.
+# Statistiche nella barra ("cpu 3%  ram 7%"): le temperature compaiono
+# solo quando sono critiche. Clic: apre btop.
 let
   sistema = pkgs.writeShellApplication {
     name = "statistiche";
@@ -16,7 +12,6 @@ let
       read -r t1 i1 < <(cpu); sleep 1; read -r t2 i2 < <(cpu)
       uso=$(( t2 > t1 ? 100 * ((t2 - t1) - (i2 - i1)) / (t2 - t1) : 0 ))
 
-      # RAM
       read -r ram usata totale < <(awk '/^MemTotal/ { t = $2 } /^MemAvailable/ { a = $2 }
         END { printf "%d %.1f %.1f\n", 100 * (t - a) / t, (t - a) / 1048576, t / 1048576 }' /proc/meminfo)
 

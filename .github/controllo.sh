@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Controllo della configurazione, usato da GitHub (controllo.yml): verifica che il sistema e gli ambienti di sviluppo si
-# valutino senza errori e che i file Lua di Hyprland siano scritti bene.
+# Controllo della configurazione, usato da GitHub (controllo.yml) e lanciabile
+# a mano: valuta sistema e ambienti, e prova Lua, shader e script.
 set -euo pipefail
 
 host=$(nix eval --raw --impure --expr '(import ./impostazioni.nix).hostname')

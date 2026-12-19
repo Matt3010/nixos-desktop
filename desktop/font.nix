@@ -9,10 +9,8 @@
     noto-fonts-color-emoji
   ];
 
-  # Font usati dai siti e dalle app che non ne indicano uno:
-  # testo normale in Inter, codice in JetBrains Mono.
-  # (Il monospace dell'interfaccia è in desktop/tema.nix; i siti che hanno
-  # un font proprio continuano a usare quello.)
+  # Font per siti e app che non ne indicano uno (quello dell'interfaccia è
+  # in desktop/tema.nix)
   fonts.fontconfig.defaultFonts = {
     sansSerif = [ imp.font.testo "Noto Sans" ];
     serif = [ "Noto Serif" ];

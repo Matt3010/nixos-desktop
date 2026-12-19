@@ -1,10 +1,7 @@
 { lib, ... }:
 
-# Portachiavi: custodisce le password e gli accessi delle app
-# (VS Code con GitHub e Settings Sync, password salvate in Chrome).
-# Si sblocca da solo con la tua password, quando la scrivi nella schermata
-# di accesso (che è quella di blocco, desktop/login.nix).
-# "Password e chiavi" (Seahorse) (SUPER + Spazio) per vederlo.
+# Portachiavi: le password e gli accessi delle app (VS Code, Chrome).
+# Per vederlo: "Password e chiavi" (Seahorse) dalla ricerca.
 {
   services.gnome.gnome-keyring.enable = true;
   # le chiavi SSH le tiene ssh-agent (sviluppo/git.nix): un agente solo

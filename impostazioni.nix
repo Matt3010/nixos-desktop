@@ -18,23 +18,14 @@ rec {
   # file dell'hardware (README, "Come fare per…").
 
   # --- Dischi ---
-  # Il PC ha tre dischi:
-  #
-  #   SSD Crucial 240 GB   NixOS: sistema, programmi, la tua home
-  #                        (pc/hardware-configuration.nix, scritto
-  #                        dall'installazione: non si tocca)
+  #   SSD Crucial 240 GB   NixOS (pc/hardware-configuration.nix)
   #   SSD Kingston 480 GB  Windows (C:): tutto il disco
-  #   HDD WD 2 TB          963 GB per Windows (A:, NTFS)
-  #                        900 GB per NixOS: la partizione "dati" (ext4),
-  #                        aperta in /mnt/dati, per le cose grandi (posti)
+  #   HDD WD 2 TB          963 GB per Windows (A:, NTFS) + la partizione
+  #                        "dati" di NixOS (ext4), per le cose grandi (posti)
   #
-  # Avvio: il menu all'accensione fa scegliere tra NixOS e Windows
-  # (sistema/avvio.nix); Windows lo trova da solo, non serve scrivere nulla.
-  #
-  # Le parti di Windows sono nascoste: NixOS non le mostra e non le apre
-  # mai, così non le può rovinare (sistema/windows.nix). Si riconoscono dal
-  # numero di serie del disco, che non cambia mai, nemmeno spostando i
-  # cavi (lo vedi con:  lsblk -o NAME,SIZE,MODEL,SERIAL ).
+  # Le parti di Windows sono nascoste a NixOS, così non le può rovinare
+  # (sistema/windows.nix). Si riconoscono dal numero di serie del disco,
+  # che non cambia spostando i cavi (lsblk -o NAME,SIZE,MODEL,SERIAL).
   # Se cambi un disco, scrivi qui il numero di serie di quello nuovo.
   discoWindows = "50026B7782FD7C96"; # Kingston: tutto il disco
   discoHdd = "WD-WCC4M4LR9625"; # HDD: tutto tranne la partizione dati
@@ -64,7 +55,7 @@ rec {
   };
 
   # Sfondo animato a puntini (desktop/sfondo): tema e stile di partenza (poi si
-  # cambiano dalla ricerca, "Sfondo: ..."), e i valori fissi
+  # cambiano dalla ricerca, "Sfondo: ...")
   sfondo = {
     tema = "casuale"; # un nome da desktop/sfondo/temi.nix (onde, nuvole...) o casuale
     stile = "grana"; # grana (puntini sparsi) o ordinato (griglia)
@@ -77,11 +68,8 @@ rec {
   };
 
   # --- Posti: dove finisce ogni cosa ---
-  # Le cose grandi sull'HDD, il resto sull'SSD (nella tua home, veloce).
   # Cambi un percorso, lanci  applica , e tutto segue: le cartelle nuove si
   # creano da sole, ma i file già salvati non si spostano (spostali tu).
-  # I dati dei programmi (impostazioni, chat, cache) restano in ~/.config,
-  # ~/.local/share e ~/.cache: sono piccoli e sull'SSD le app sono veloci.
   posti = {
     # sull'HDD
     docker = "${hdd.cartella}/docker"; # immagini e volumi di Docker

@@ -25,7 +25,7 @@ hl.bind(mod .. " + V",      hl.dsp.exec_cmd("vicinae cmd launch clipboard:histor
 hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
 hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-windows"))
 -- finestra affiancata → libera (al centro, con la grandezza che aveva) e
--- viceversa: comandi di Hyprland
+-- viceversa; una funzione perché va centrata solo quando diventa libera
 hl.bind("ALT + SHIFT + 1", function()
   hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
   local finestra = hl.get_active_window()

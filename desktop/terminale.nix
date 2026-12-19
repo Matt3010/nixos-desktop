@@ -11,7 +11,6 @@ in
       name = imp.font.mono;
       size = imp.font.dimensioneTerminale;
     };
-    # colori da colori.nix
     settings = {
       background = "#${c.sfondo}";
       foreground = "#${c.testo}";

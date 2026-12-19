@@ -1,28 +1,19 @@
 { pkgs, lib, unstable, imp, ... }:
 
-# ===================================================================
-#  I PROGRAMMI
-# ===================================================================
+# I programmi installati.
 #  Aggiungere un programma:
 #    1. trova il suo nome esatto:   cerca-app gimp
 #    2. scrivilo in una delle liste qui sotto (una riga, dove vuoi)
 #    3. installa:                   applica
 #  Togliere un programma: cancella la sua riga e lancia  applica.
-#
-#  Se cerca-app non lo trova tra i pacchetti ma su Flathub, va nella lista
-#  "flathub" in fondo. Le AppImage invece si scaricano e si aprono e basta
-#  (README, "Come fare per").
-#
-#  Icona nel dock:          lista "dock", qui in fondo
+#  Se cerca-app lo trova solo su Flathub, va nella lista "flathub" in fondo.
 #  Scorciatoia da tastiera: desktop/hyprland/70-scorciatoie.lua
-# ===================================================================
 
 let
   nvidia = lib.hasPrefix "nvidia" imp.schedaVideo;
 
   # Chrome: usa il portachiavi per le password salvate, e decodifica i
-  # video con la scheda video (impostazioni.nix, schedaVideo; con NVIDIA
-  # tramite nvidia-vaapi-driver; la GTX 1060 non fa AV1)
+  # video con la scheda video (con NVIDIA tramite nvidia-vaapi-driver)
   chrome = (pkgs.google-chrome.override {
     commandLineArgs = lib.concatStringsSep " " [
       "--password-store=gnome-libsecret"
@@ -101,8 +92,7 @@ in
     };
   };
 
-  # --- Programmi che hanno anche una parte di sistema ---
-  # Docker: sviluppo/docker.nix
+  # Docker non è qui: ha anche una parte di sistema (sviluppo/docker.nix)
 
   # --- Il dock (al centro della barra), da sinistra a destra ---
   # nome:    quello che compare passando col mouse

@@ -1,11 +1,7 @@
 { lib, imp, ... }:
 
-# Parte ext4 dell'HDD da 2 TB (solo NixOS), montata all'avvio in
-# /mnt/dati (impostazioni.nix, hdd.cartella): Docker
-# (docker, sviluppo/docker.nix), download (Scaricati, sistema/cartelle.nix) ed
-# emulatori Android (Android/avd, ambienti.nix): le cose grandi, non sull'SSD.
-# La parte NTFS è di Windows e resta nascosta (sistema/windows.nix).
-# L'etichetta è in impostazioni.nix (hdd).
+# La partizione dati dell'HDD (impostazioni.nix, hdd), montata all'avvio:
+# le cose grandi, non sull'SSD (impostazioni.nix, posti).
 # "nofail": se l'HDD manca il PC si avvia lo stesso, senza aspettarlo.
 let
   hdd = imp.hdd.cartella;
@@ -28,8 +24,7 @@ in
   #   options = [ "nofail" ];
   # };
 
-  # Cartelle sulla parte Linux, di proprietà del tuo utente
-  # (dove: impostazioni.nix, posti)
+  # Cartelle sull'HDD, di proprietà del tuo utente
   systemd.services.cartelle-hdd = {
     description = "Cartelle dell'utente sull'HDD";
     wantedBy = [ "multi-user.target" ];

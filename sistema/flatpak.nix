@@ -1,10 +1,8 @@
 { config, lib, pkgs, ... }:
 
-# Flatpak: app da Flathub, per i programmi che non sono tra i pacchetti.
-# Si scelgono in app.nix (lista "flathub"): si installano da sole all'avvio
-# e a ogni  applica , così dopo una reinstallazione tornano.
-# Quelle installate a mano (GNOME Software o  flatpak install flathub <nome>)
-# funzionano lo stesso, ma non sono salvate da nessuna parte.
+# Flatpak: le app della lista "flathub" di app.nix si installano da sole
+# all'avvio e a ogni  applica , così dopo una reinstallazione tornano.
+# Quelle installate a mano funzionano lo stesso, ma non sono salvate.
 {
   options.app.flathub = lib.mkOption {
     type = lib.types.listOf lib.types.str;
@@ -15,8 +13,6 @@
   config = {
     services.flatpak.enable = true;
 
-    # Aggiunge Flathub e installa le app della lista che mancano.
-    # Non aspetta: il login parte subito, le app arrivano appena c'è la rete.
     systemd.services.flathub = {
       description = "Flathub e app scelte in app.nix";
       wantedBy = [ "multi-user.target" ];
@@ -39,7 +35,6 @@
       };
     };
 
-    # Negozio grafico
     environment.systemPackages = [ pkgs.gnome-software ];
   };
 }

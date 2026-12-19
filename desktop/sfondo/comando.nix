@@ -3,19 +3,13 @@
 # Il comando "sfondo": prepara lo shader con le scelte e lo fa disegnare da
 # glpaper su ogni monitor.
 #   sfondo                     avvia lo sfondo (all'accesso, 30-avvio.lua)
-#   sfondo onde|nuvole|…|casuale   cambia tema (resta salvato)
-#   sfondo temi                elenca i temi (temi.nix)
+#   sfondo onde|…|casuale      cambia tema (resta salvato)
 #   sfondo grana|ordinato      cambia stile dei puntini (resta salvato)
-#   sfondo pausa | riprendi    ferma e riprende l'animazione (blocco,
-#                              monitor spenti)
+#   sfondo pausa | riprendi    ferma e riprende l'animazione
 #   sfondo finestre            ferma lo sfondo dei monitor coperti dalle
-#                              finestre, fa ripartire gli altri
-#                              (hyprland/30-avvio.lua, quando cambiano)
-#   sfondo controlla           lo fa ripartire se su un monitor non c'è o
-#                              è rimasto nero (ogni minuto, default.nix)
-#   sfondo shader <tema> <stile> [posto]  stampa lo shader (login e controllo)
-#   sfondo monitori                una riga per monitor: nome e posto nello sfondo
-# Valori fissi (grandezza, velocità...): impostazioni.nix, sezione "sfondo".
+#                              finestre (hyprland/30-avvio.lua)
+#   sfondo controlla           lo fa ripartire se si è bloccato (default.nix)
+#   sfondo temi | monitori | shader <tema> <stile> [posto]   per i controlli
 let
   inherit (pkgs) lib;
   s = imp.sfondo;
@@ -109,11 +103,9 @@ pkgs.writeShellApplication {
     disegna() {
       hyprctl dispatch "hl.dsp.exec_cmd(\"${glpaper}/bin/glpaper -f ${toString s.fps} -l $1 $2 $3\")" >/dev/null
     }
-    # Ferma piano lo sfondo quando tutti i monitor hanno almeno una finestra
-    # affiancata (o a schermo intero) nel workspace visibile: non si vede;
-    # altrimenti lo fa ripartire piano. Tutti i monitor insieme, così i
-    # pezzi dello sfondo restano allo stesso punto e combaciano. Non fa
-    # niente durante la pausa.
+    # Ferma piano lo sfondo solo quando è coperto su tutti i monitor
+    # (coperti.jq): tutti insieme, così i pezzi dello sfondo restano allo
+    # stesso punto e combaciano. Non fa niente durante la pausa.
     finestre() {
       [ -e "$run/fermo" ] && return 0
       local segnale=USR1
@@ -143,13 +135,11 @@ pkgs.writeShellApplication {
     exec 9>"$run/blocco"
     flock -w 5 9 || { echo "sfondo: un altro comando è bloccato" >&2; exit 1; }
 
-    # controlla: su un monitor manca glpaper, oppure è rimasto indietro di
-    # più di 10 secondi (bloccato: i monitor vanno sempre insieme) e lì lo
-    # sfondo si vede (nessuna finestra affiancata sopra, come per
-    # "finestre"). Allora riparte tutto, al massimo una volta ogni 10
-    # minuti: se il guasto resta non riparte all'infinito. Altrimenti
-    # ridà il segnale giusto (riparti o fermati), se uno si fosse perso.
-    # Non durante la pausa (schermo bloccato o spento).
+    # controlla: su un monitor manca glpaper, oppure dove lo sfondo si vede
+    # è rimasto indietro di più di 10 secondi (bloccato: i monitor vanno
+    # sempre insieme). Allora riparte tutto, al massimo una volta ogni 10
+    # minuti, così un guasto che resta non lo fa ripartire all'infinito.
+    # Altrimenti ridà il segnale giusto, se uno si fosse perso.
     if [ "$azione" = controlla ]; then
       [ -e "$run/fermo" ] && exit 0
       massimo=$(cat "$run"/sfondo-*.tempo 2>/dev/null | grep -Ex '[0-9]+\.[0-9]+' | sort -g | tail -n1 || true)

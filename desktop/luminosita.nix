@@ -1,9 +1,7 @@
 { pkgs, imp, ... }:
 
-# Luminosità dei monitor dalla barra: clic sull'icona 󰖨 per portarli tutti
-# allo stesso livello (30, 60, 100% a giro), rotella per cambiarla di
-# un passo (10%, impostazioni.nix) su tutti e due i monitor insieme (via DDC/CI, il cavo
-# del monitor: ci mette circa un secondo).
+# Luminosità dei monitor dalla barra (icona 󰖨: clic e rotella), via DDC/CI,
+# il cavo del monitor: ci mette circa un secondo.
 # Se non funziona (col driver NVIDIA a volte DDC/CI non risponde), in
 # sistema/scheda-video.nix aggiungere:
 #   boot.extraModprobeConfig = "options nvidia NVreg_RegistryDwords=RMUseSwI2c=0x01;RMI2cSpeed=100";

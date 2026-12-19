@@ -1,10 +1,7 @@
 { config, lib, pkgs, imp, ... }:
 
 # Scheda video: il driver giusto per quella scritta in impostazioni.nix
-# (schedaVideo). Oggi una GTX 1060.
-#   nvidia-gtx10  GTX 9xx e 10xx: driver NVIDIA del ramo 580, l'ultimo per loro
-#   nvidia        RTX 20xx e successive: driver NVIDIA attuale, moduli "open"
-#   amd / intel   driver già nel kernel, non serve installare nulla
+# (schedaVideo). AMD e Intel hanno il driver già nel kernel.
 let
   scheda = imp.schedaVideo;
   nvidia = lib.hasPrefix "nvidia" scheda;

@@ -1,13 +1,11 @@
 ---------------------------------------------------------------
--- Monitor: due Full HD affiancati in automatico, ognuno alla sua
--- risoluzione più alta e, a parità, alla frequenza più alta ("highres":
--- oggi 1920x1080 a 75 e 100 Hz, domani 144 Hz senza cambiare niente).
+-- Monitor: affiancati in automatico, ognuno alla risoluzione più alta e, a
+-- parità, alla frequenza più alta ("highres").
 -- Non "highrr": sceglie la frequenza prima della risoluzione e sull'Acer
 -- KB272HL prendeva 1024x768 a 75,03 Hz invece di 1920x1080 a 75,00 Hz.
--- Per sceglierne posizione e risoluzione col mouse usa nwg-displays:
--- salva ~/.config/hypr/monitors.conf nel vecchio formato di Hyprland
--- (monitor=NOME,MODO,POSIZIONE,SCALA), letto qui sotto riga per riga.
--- Un ~/.config/hypr/monitors.lua scritto a mano vale anche lui.
+-- nwg-displays salva ~/.config/hypr/monitors.conf nel vecchio formato di
+-- Hyprland (monitor=NOME,MODO,POSIZIONE,SCALA), letto qui sotto riga per
+-- riga. Un ~/.config/hypr/monitors.lua scritto a mano vale anche lui.
 ---------------------------------------------------------------
 hl.monitor({ output = "", mode = "highres", position = "auto", scale = 1 })
 

@@ -26,9 +26,8 @@ in
     # Un file Lua per sezione, caricati in ordine di numero
     # (finiscono in ~/.config/hypr/ accanto a hyprland.lua)
     extraLuaFiles = {
-      # Valori da impostazioni.nix e colori.nix, usati dagli altri file
-      # come imp.colori.accento, imp.aspetto.bordo, ecc.
-      # (tutti i colori della palette, tranne quelli del terminale)
+      # Valori da impostazioni.nix, usati dagli altri file come
+      # imp.colori.accento, imp.aspetto.bordo...
       "00-impostazioni" = "imp = " + lib.generators.toLua { } {
         inherit (imp) tastiera aspetto monitor;
         font = imp.font.mono;

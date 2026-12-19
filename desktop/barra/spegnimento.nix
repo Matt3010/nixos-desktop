@@ -14,8 +14,6 @@ in
       { label = "reboot"; action = "systemctl reboot"; text = "Riavvia"; keybind = "r"; }
       { label = "shutdown"; action = "systemctl poweroff"; text = "Spegni"; keybind = "s"; }
     ];
-    # Pulsanti compatti al centro: icona sopra e nome sotto, centrati,
-    # monospace. Si evidenzia solo quello sotto il mouse; Esc chiude.
     # Le icone sono quelle "symbolic" del tema (Papirus): GTK le colora
     # col colore del testo, così diventano dell'accento insieme al nome
     style = ''

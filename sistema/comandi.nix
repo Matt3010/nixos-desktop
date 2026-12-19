@@ -29,7 +29,8 @@ let
       prima=$(readlink -f /run/current-system)
       if sudo nixos-rebuild switch --flake "${cartella}#${imp.hostname}" 2>&1 | tee "$log"; then
         # se l'installazione ha riavviato polkit, l'agente delle password
-        # resta collegato a quello vecchio: si ricollega
+        # resta collegato a quello vecchio e la finestra della password non
+        # compare più: si ricollega
         systemctl --user restart hyprpolkitagent 2>/dev/null || true
         echo
         echo "Modifiche installate."
@@ -49,7 +50,6 @@ let
         dove=$(grep -oE "at ${cartella}/[^:]+:[0-9]+" "$log" | tail -1 \
           | sed -E "s|^at ${cartella}/||; s|:([0-9]+)$|, riga \1|" || true)
         [ -z "$dove" ] || giallo "Errore in: $dove"
-        # i casi più comuni, spiegati
         if grep -q "undefined variable" "$log"; then
           giallo "Un nome non esiste: se è un programma, controlla il nome esatto con  cerca-app"
         elif grep -q "syntax error" "$log"; then
@@ -125,7 +125,6 @@ in
 {
   home.packages = [ applica cercaApp salvaConfig ];
 
-  # "Applica le modifiche" nella ricerca (SUPER + Spazio)
   xdg.desktopEntries.applica = {
     name = "Applica le modifiche";
     comment = "Installa le modifiche fatte alla configurazione";

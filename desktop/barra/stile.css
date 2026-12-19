@@ -1,7 +1,5 @@
-/* Barra in stile terminale: un'unica striscia, font monospace.
-   I colori (@sfondo, @accento, ...) vengono da colori.nix; font e
-   arrotondamento da impostazioni.nix, inseriti da waybar.nix al posto
-   dei segnaposto tra chiocciole. */
+/* Stile della barra. I colori (@sfondo, @accento...) e i segnaposto tra
+   chiocciole li inserisce waybar.nix da impostazioni.nix. */
 * {
   font-family: "@FONT@";
   font-size: 13px;

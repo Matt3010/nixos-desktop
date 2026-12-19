@@ -4,7 +4,6 @@
 ---------------------------------------------------------------
 hl.config({
   general = {
-    -- valori in impostazioni.nix / colori.nix
     gaps_in = imp.aspetto.spazioTraFinestre,
     gaps_out = imp.aspetto.spazioDalBordo,
     border_size = imp.aspetto.bordo,

@@ -1,10 +1,8 @@
 { imp, lib, ... }:
 
-# Barra di ricerca stile Spotlight (Vicinae): SUPER + Spazio
-# App, calcolatrice, file, emoji, comandi di sistema.
-# Gira in background per aprirsi all'istante; le sue impostazioni
-# si possono cambiare anche dalla sua finestra (restano salvate).
-# Colori, font e arrotondamento vengono da impostazioni.nix / colori.nix.
+# Barra di ricerca stile Spotlight (Vicinae): SUPER + Spazio.
+# Le sue impostazioni si possono cambiare anche dalla sua finestra (restano
+# salvate).
 let
   c = imp.colori;
 in
@@ -14,7 +12,6 @@ in
     systemd.enable = true;
     mutableSettings = true;
 
-    # Tema generato dalla palette del desktop
     themes.desktop = {
       meta = {
         version = 1;

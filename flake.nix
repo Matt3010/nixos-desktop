@@ -16,11 +16,9 @@
 
   outputs = { nixpkgs, home-manager, ... }@inputs:
   let
-    # Impostazioni condivise (utente, colori, font...): vedi impostazioni.nix
     imp = import ./impostazioni.nix;
     system = "x86_64-linux";
 
-    # App prese dalla versione unstable (vedi app.nix, es. Claude Code)
     unstable = import inputs.nixpkgs-unstable {
       inherit system;
       config.allowUnfree = true;
@@ -38,8 +36,6 @@
   in {
     nixosConfigurations.${imp.hostname} = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs imp unstable; };
-      # Le parti della configurazione (ogni cartella ha un default.nix che
-      # spiega cosa contiene)
       modules = [
         ./pc/hardware-configuration.nix # generato dall'installazione: non si tocca
         ./sistema

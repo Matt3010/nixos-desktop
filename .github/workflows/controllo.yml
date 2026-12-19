@@ -1,8 +1,5 @@
-# Controllo automatico: a ogni push verifica che la configurazione e gli
-# ambienti di sviluppo si valutino senza errori e che i file Lua di Hyprland
-# siano scritti correttamente (script in .github/controllo.sh).
-# Il risultato si vede nella scheda "Actions" del repository (e con una
-# spunta verde o una X rossa accanto a ogni commit).
+# Controllo automatico a ogni push (script in .github/controllo.sh): il
+# risultato è nella scheda "Actions" e accanto a ogni commit.
 name: Controllo configurazione
 
 on:
