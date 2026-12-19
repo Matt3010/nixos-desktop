@@ -193,6 +193,10 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | SUPER + . | Emoji |
 | ALT + Tab | Elenco delle finestre aperte, per passare da una all'altra |
 | SUPER + SHIFT + V | Finestra libera / affiancata |
+| CTRL + ALT + frecce | Come Rectangle: la finestra diventa libera e va nella metà sinistra, destra, alta o bassa; sinistra o destra due volte la porta sul monitor accanto |
+| CTRL + ALT + U / I / J / K | Quarto in alto a sinistra / alto a destra / basso a sinistra / basso a destra |
+| CTRL + ALT + Invio / C | Tutto lo spazio libero / al centro |
+| CTRL + ALT + Backspace | Torna affiancata |
 | SUPER + SHIFT + C | Prendi un colore dallo schermo (codice negli appunti) |
 | Play, Avanti, Indietro | Musica e video (Spotify, Chrome, VLC...) |
 | SUPER + L | Blocca lo schermo |

@@ -10,6 +10,9 @@ hl.config({
   -- il cursore lo muovi solo tu: non salta nella finestra attivata dal
   -- dock, da ALT + Tab o dalle scorciatoie
   cursor = { no_warps = true },
+  -- trascinando una finestra affiancata resta sotto il cursore nel punto
+  -- in cui l'hai presa (di serie Hyprland la centra sul cursore)
+  binds = { drag_center_window = false },
 })
 
 local mod = "SUPER"
@@ -25,7 +28,23 @@ hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-window
 -- finestra libera / affiancata; resa libera, se serve si adatta allo spazio
 hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd(
   "hyprctl dispatch 'hl.dsp.window.float({ action = \"toggle\" })'; sleep 0.1; adatta-flottante"))
-hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
+-- Come Rectangle sul Mac (CTRL + ALT + ...): la finestra diventa libera e
+-- va in una metà, un quarto, tutto lo schermo o al centro (posiziona, in
+-- hyprland/default.nix). Sinistra/destra due volte: al monitor accanto.
+local function posiziona(tasto, dove)
+  hl.bind("CTRL + ALT + " .. tasto, hl.dsp.exec_cmd("posiziona " .. dove))
+end
+posiziona("left", "sinistra")    posiziona("right", "destra")
+posiziona("up", "alto")          posiziona("down", "basso")
+posiziona("U", "alto-sinistra")  posiziona("I", "alto-destra")
+posiziona("J", "basso-sinistra") posiziona("K", "basso-destra")
+posiziona("RETURN", "grande")    posiziona("C", "centro")
+-- e torna affiancata
+hl.bind("CTRL + ALT + BACKSPACE", hl.dsp.window.float({ action = "disable" }))
+-- trascinando una finestra libera, si aggancia ai bordi dello schermo e
+-- alle altre finestre
+hl.config({ general = { snap = { enabled = true } } })
+hl.bind(mod .. " + SHIFT + C",hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
 -- Screenshot (desktop/screenshot.nix): trascina per un'area o clicca su una finestra
 hl.bind("Print",                   hl.dsp.exec_cmd("screenshot"))          -- area o finestra, con editor

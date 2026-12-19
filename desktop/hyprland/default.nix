@@ -33,10 +33,104 @@ let
       hyprctl dispatch "hl.dsp.window.center({ window = \"address:$a\" })" >/dev/null
     '';
   };
+
+  # posiziona <dove>: come Rectangle sul Mac. Rende libera la finestra
+  # attiva e la mette in una parte del monitor, con gli stessi bordi e
+  # spazi delle finestre affiancate (impostazioni.nix, aspetto).
+  #   sinistra destra alto basso         metà
+  #   alto-sinistra alto-destra
+  #   basso-sinistra basso-destra        quarti
+  #   grande                             tutto lo spazio libero
+  #   centro                             stessa grandezza, al centro
+  # Senza indirizzo vale per la finestra attiva.
+  # Sinistra o destra due volte di fila: passa al monitor accanto.
+  # Scorciatoie in 70-scorciatoie.lua (CTRL + ALT + ...).
+  posiziona = pkgs.writeShellApplication {
+    name = "posiziona";
+    runtimeInputs = [ pkgs.jq ];
+    text = ''
+      dove="''${1:-}"
+      # la finestra attiva, o quella indicata: posiziona <dove> <indirizzo>
+      if [ -n "''${2:-}" ]; then
+        f=$(hyprctl clients -j | jq -c --arg a "$2" '.[] | select(.address == $a)')
+      else
+        f=$(hyprctl activewindow -j)
+      fi
+      a=$(jq -r '.address // ""' <<<"$f")
+      [ -n "$a" ] || exit 0
+      # schermo intero (SUPER + F): niente; ingrandita (pallino verde): torna normale
+      case "$(jq -r '.fullscreen // 0' <<<"$f")" in
+        0) ;;
+        1) hyprctl dispatch "hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"unset\", window = \"address:$a\" })" >/dev/null ;;
+        *) exit 0 ;;
+      esac
+      if [ "$(jq -r '.floating' <<<"$f")" != true ]; then
+        hyprctl dispatch "hl.dsp.window.float({ action = \"enable\", window = \"address:$a\" })" >/dev/null
+      fi
+      read -r ax ay aw ah mon < <(jq -r '"\(.at[0]) \(.at[1]) \(.size[0]) \(.size[1]) \(.monitor)"' <<<"$f")
+
+      out=${toString imp.aspetto.spazioDalBordo}   # dal bordo dello schermo
+      g=$(( 2 * ${toString imp.aspetto.spazioTraFinestre} ))  # tra due finestre
+      b=${toString imp.aspetto.bordo}   # bordo della finestra
+      t=24   # barra del titolo (50-barre-titolo.lua)
+
+      # spazio libero di un monitor (senza la barra in alto): L T W H
+      spazio() {
+        hyprctl monitors -j | jq -r --argjson id "$1" --argjson o "$out" \
+          '.[] | select(.id == $id) | "\(.x + .reserved[0] + $o) \(.y + .reserved[1] + $o) \(.width - .reserved[0] - .reserved[2] - 2*$o) \(.height - .reserved[1] - .reserved[3] - 2*$o)"'
+      }
+      read -r L T W H < <(spazio "$mon")
+      mw=$(( (W - g) / 2 )); mh=$(( (H - g) / 2 ))
+
+      # parte del monitor (barra del titolo compresa): x y w h
+      parte() {
+        case "$1" in
+          sinistra)       echo "$L $T $mw $H" ;;
+          destra)         echo "$((L + mw + g)) $T $((W - mw - g)) $H" ;;
+          alto)           echo "$L $T $W $mh" ;;
+          basso)          echo "$L $((T + mh + g)) $W $((H - mh - g))" ;;
+          alto-sinistra)  echo "$L $T $mw $mh" ;;
+          alto-destra)    echo "$((L + mw + g)) $T $((W - mw - g)) $mh" ;;
+          basso-sinistra) echo "$L $((T + mh + g)) $mw $((H - mh - g))" ;;
+          basso-destra)   echo "$((L + mw + g)) $((T + mh + g)) $((W - mw - g)) $((H - mh - g))" ;;
+          grande)         echo "$L $T $W $H" ;;
+          centro)
+            w=$(( aw + 2*b )); h=$(( ah + t + 2*b ))
+            [ "$w" -le "$W" ] || w=$W; [ "$h" -le "$H" ] || h=$H
+            echo "$((L + (W - w) / 2)) $((T + (H - h) / 2)) $w $h" ;;
+          *) echo "uso: posiziona sinistra|destra|alto|basso|alto-sinistra|alto-destra|basso-sinistra|basso-destra|grande|centro" >&2; exit 1 ;;
+        esac
+      }
+      read -r x y w h < <(parte "$dove")
+
+      # già lì (sinistra o destra): passa al monitor accanto, dalla parte
+      # che lo tocca, come Rectangle
+      if [ "$dove" = sinistra ] || [ "$dove" = destra ]; then
+        if [ $((ax - b)) -eq "$x" ] && [ $((ay - t - b)) -eq "$y" ] && [ $((aw + 2*b)) -eq "$w" ]; then
+          read -r mx < <(hyprctl monitors -j | jq -r --argjson id "$mon" '.[] | select(.id == $id) | .x')
+          if [ "$dove" = sinistra ]; then
+            altro=$(hyprctl monitors -j | jq -r --argjson x "$mx" '[.[] | select(.x + .width <= $x)] | max_by(.x) | .id // empty')
+            nuovo=destra
+          else
+            altro=$(hyprctl monitors -j | jq -r --argjson x "$mx" '[.[] | select(.x > $x)] | min_by(.x) | .id // empty')
+            nuovo=sinistra
+          fi
+          if [ -n "$altro" ]; then
+            read -r L T W H < <(spazio "$altro")
+            mw=$(( (W - g) / 2 )); mh=$(( (H - g) / 2 ))
+            read -r x y w h < <(parte "$nuovo")
+          fi
+        fi
+      fi
+
+      hyprctl dispatch "hl.dsp.window.resize({ x = $((w - 2*b)), y = $((h - t - 2*b)), window = \"address:$a\" })" >/dev/null
+      hyprctl dispatch "hl.dsp.window.move({ x = $((x + b)), y = $((y + t + b)), window = \"address:$a\" })" >/dev/null
+    '';
+  };
 in
 
 {
-  home.packages = [ apri adattaFlottante pkgs.playerctl pkgs.hyprpicker ];
+  home.packages = [ apri adattaFlottante posiziona pkgs.playerctl pkgs.hyprpicker ];
 
   wayland.windowManager.hyprland = {
     enable = true;
