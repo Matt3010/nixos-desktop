@@ -187,6 +187,7 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | CTRL + R (nel terminale) | Cerca tra i comandi già usati |
 | SUPER + Q | Chiudi finestra |
 | SUPER + F | Schermo intero |
+| SUPER + E | Nuovo terminale |
 | SUPER + V | Cronologia degli appunti (come su Windows) |
 | SUPER + . | Emoji |
 | ALT + Tab | Elenco delle finestre aperte, per passare da una all'altra |

@@ -7,7 +7,10 @@ local avviato = false
 hl.on("hyprland.start", function()
   avviato = true
   -- prima di tutto la schermata di blocco: è anche la schermata di accesso
-  -- (desktop/login.nix), così il desktop dietro non si vede mai
+  -- (desktop/login.nix), così il desktop dietro non si vede mai. Prima
+  -- ancora parte il portachiavi, così la password lo sblocca
+  -- (sistema/portachiavi.nix)
+  hl.exec_cmd("busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus StartServiceByName su org.freedesktop.secrets 0")
   hl.exec_cmd("hyprlock")
   hl.exec_cmd("sfondo")
 end)
