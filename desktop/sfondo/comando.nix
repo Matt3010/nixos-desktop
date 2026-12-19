@@ -13,6 +13,8 @@
 #   sfondo finestre            ferma lo sfondo dei monitor coperti dalle
 #                              finestre, fa ripartire gli altri
 #                              (hyprland/30-avvio.lua, quando cambiano)
+#   sfondo controlla           lo fa ripartire se su un monitor non c'è o
+#                              è rimasto nero (ogni minuto, default.nix)
 #   sfondo shader <tema> <stile> [posto]  stampa lo shader (login e controllo)
 #   sfondo monitori                una riga per monitor: nome e posto nello sfondo
 # Valori fissi (grandezza, velocità...): impostazioni.nix, sezione "sfondo".
@@ -129,6 +131,31 @@ pkgs.writeShellApplication {
     exec 9>"$run/blocco"
     flock -w 5 9 || { echo "sfondo: un altro comando è bloccato" >&2; exit 1; }
 
+    # controlla: su un monitor manca glpaper, oppure è rimasto indietro di
+    # più di 10 secondi (bloccato: i monitor vanno sempre insieme), e lì lo sfondo si vede
+    # (workspace vuoto). Allora riparte tutto. Non durante pausa e riposo.
+    if [ "$azione" = controlla ]; then
+      [ -e "$run/fermo" ] && exit 0
+      pgrep -f "glpaper .*$run/riposo" >/dev/null && exit 0
+      clienti=$(hyprctl -j clients)
+      massimo=$(cat "$run"/sfondo-*.tempo 2>/dev/null | grep -Ex '[0-9]+\.[0-9]+' | sort -g | tail -n1 || true)
+      guasto=""
+      while read -r m _; do
+        if ! pgrep -f "glpaper .*$run/sfondo-$m.frag" >/dev/null; then
+          guasto="$m: glpaper non c'è"; break
+        fi
+        t=$(cat "$run/sfondo-$m.frag.$m.tempo" 2>/dev/null || echo 0)
+        aperte=$(hyprctl -j monitors | jq --arg m "$m" --argjson c "$clienti" \
+          '(.[] | select(.name == $m) | .activeWorkspace.id) as $w | [$c[] | select(.workspace.id == $w)] | length')
+        if [ "$aperte" = 0 ] && awk -v t="$t" -v x="''${massimo:-0}" 'BEGIN { exit !(x - t > 10) }'; then
+          guasto="$m: fermo a $t secondi, l'altro a $massimo"; break
+        fi
+      done < <(monitori)
+      [ -z "$guasto" ] && exit 0
+      echo "sfondo: riparte ($guasto)" >&2
+      azione=avvia
+    fi
+
     if numero "$azione" >/dev/null; then
       mkdir -p "$stato"; echo "$azione" > "$stato/tema"; tema="$azione"; azione=avvia
     elif [ "$azione" = grana ] || [ "$azione" = ordinato ]; then
@@ -174,7 +201,7 @@ pkgs.writeShellApplication {
         pkill -CONT -x glpaper || true
         finestre ;;
       finestre) finestre ;;
-      *) echo "uso: sfondo [${lib.concatStringsSep "|" temi}|casuale|grana|ordinato|temi|finestre]" >&2; exit 1 ;;
+      *) echo "uso: sfondo [${lib.concatStringsSep "|" temi}|casuale|grana|ordinato|temi|finestre|controlla]" >&2; exit 1 ;;
     esac
   '';
 }

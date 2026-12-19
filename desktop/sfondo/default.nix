@@ -23,4 +23,22 @@ in
   home.packages = [ sfondo ];
 
   xdg.desktopEntries = lib.listToAttrs (map voce (temi ++ [ "grana" "ordinato" ]));
+
+  # ogni minuto: se su un monitor lo sfondo non c'è o è rimasto nero, riparte
+  # (sfondo controlla, in comando.nix). Cosa ha fatto: journalctl --user -u sfondo-controllo
+  systemd.user.services.sfondo-controllo = {
+    Unit.Description = "Fa ripartire lo sfondo se si è bloccato";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${sfondo}/bin/sfondo controlla";
+    };
+  };
+  systemd.user.timers.sfondo-controllo = {
+    Unit.Description = "Controlla lo sfondo ogni minuto";
+    Timer = {
+      OnActiveSec = "2min";
+      OnUnitActiveSec = "1min";
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
 }
