@@ -7,7 +7,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Parte | Programma |
 | --- | --- |
 | Desktop | Hyprland 0.57 (configurazione in Lua) |
-| Barra in alto | Waybar: app, workspace, finestre ridotte di app fuori dal dock (solo se ce ne sono), statistiche (CPU e RAM; temperature passando col mouse, nella barra solo se critiche; clic per btop), icone, volume, orologio, spegnimento |
+| Barra in alto | Waybar: app, workspace, finestre ridotte di app fuori dal dock (solo se ce ne sono), statistiche (CPU e RAM; clic per btop), icone, volume, orologio, spegnimento |
 | Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, col colore d'accento attiva; clic apre o passa all'app, clic destro apre una finestra nuova |
 | Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
 | Barre del titolo | hyprbars: riduci (come su Windows: la finestra torna col clic sulla sua app nel dock), ingrandisci, chiudi; trascina per spostare. Su tutte le finestre: le app GNOME, Chrome e VS Code non mostrano i loro pulsanti (desktop/pulsanti-app.nix) |
@@ -21,15 +21,15 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Sfondo | Animato a puntini, senza immagini (glpaper): 16 temi astratti o "casuale" che passa da uno all'altro; un unico sfondo su tutti e due i monitor, che combacia al bordo; si ferma quando le finestre coprono tutti e due i monitor, a schermo bloccato o spento |
 | Tema | Stile terminale: palette Monocromo (o Catppuccin), angoli di 6 px e font JetBrains Mono ovunque, adw-gtk3 scuro, icone Papirus, cursore Bibata |
 | Avvio | GRUB con NixOS e Windows |
-| Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio; priorità automatica ai programmi (ananicy-cpp) |
+| Processore | Ryzen 7 5800X con amd-pstate e profili Bilanciato / Prestazioni / Risparmio |
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
 | Sviluppo | VS Code, Claude Code, adb, Docker; ambienti node, rust, android, go, python, flutter, laravel che si accendono da soli nei progetti (direnv) |
 | Terminale | Kitty con prompt Starship, fzf e zoxide |
 | App | Chrome, Discord, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
-| Dischi | Parte ext4 dell'HDD montata all'avvio in `/mnt/dati` (Docker, download, emulatori Android: `posti` in `impostazioni.nix`); chiavette montate in automatico (udiskie); dischi di Windows nascosti, nessun disco condiviso |
+| Dischi | Parte ext4 dell'HDD montata all'avvio in `/mnt/dati` (Docker, download, emulatori Android: `posti` in `impostazioni.nix`); chiavette dal file manager; dischi di Windows nascosti, nessun disco condiviso |
 | Salute dei dischi | smartd controlla SSD e HDD, test brevi ogni giorno e lunghi ogni settimana, notifica se un disco peggiora |
-| Aggiornamenti | A mano, quando vuoi: "Aggiorna il sistema" ti mostra prima le modifiche nuove su GitHub e i programmi che cambiano versione, e installa solo se confermi; se qualcosa va storto il sistema resta com'era. Promemoria dopo 2 settimane senza aggiornare |
+| Aggiornamenti | A mano, quando vuoi: "Aggiorna il sistema" scarica le versioni nuove dei pacchetti, le installa con `applica` e le salva su GitHub; se l'installazione non riesce il sistema resta com'era. Promemoria dopo 2 settimane senza aggiornare |
 | Ordine | Progetti in `~/Progetti`; ogni settimana si cancellano le versioni del sistema oltre le ultime 5 e le immagini Docker inutili; le cache non usate da 30 giorni si cancellano da sole |
 | Aprire i file | Loupe (immagini), Papers (PDF), File Roller (archivi) |
 | Programmi esterni | AppImage (per la Craft App Suite) e Flathub, scelti in `app.nix` |
@@ -165,7 +165,7 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | Applicare una modifica | `applica` (o SUPER + Spazio → "Applica le modifiche") |
 | Salvare le modifiche su GitHub | `salva-config "cosa hai cambiato"` |
 | Cercare un programma da installare | `cerca-app nome` |
-| Aggiornare tutto | SUPER + Spazio → "Aggiorna il sistema" (o clic sul promemoria): mostra cosa cambia e chiede prima di installare |
+| Aggiornare tutto | SUPER + Spazio → "Aggiorna il sistema" (o clic sul promemoria) |
 | Tornare alla versione precedente | vedi "Se il PC non parte dopo un aggiornamento" qui sotto |
 
 ## Se il PC non parte dopo un aggiornamento

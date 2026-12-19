@@ -78,7 +78,6 @@ window#waybar {
 }
 #custom-statistiche:hover { background: @superficie; }
 #custom-statistiche.warning { color: @giallo; }
-#custom-statistiche.critical { color: @rosso; }
 
 /* dock (desktop/barra/dock.nix): spenta chiusa o ridotta, tenue aperta, accento attiva */
 .dock { padding: 0 9px; color: @spento; }

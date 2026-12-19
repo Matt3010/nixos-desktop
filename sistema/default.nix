@@ -13,7 +13,6 @@
     ./scheda-video.nix
     ./cpu.nix
     ./memoria.nix
-    ./priorita.nix
     ./audio.nix
     ./bluetooth.nix
     ./mouse.nix
@@ -31,6 +30,5 @@
     ./aggiornamenti.nix
     ./comandi.nix
     ./cartelle.nix
-    ./chiavette.nix
   ];
 }

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
-# Statistiche nella barra ("cpu 3%  ram 7%"): le temperature compaiono
-# solo quando sono critiche. Clic: apre btop.
+# Statistiche nella barra ("cpu 3%  ram 7%"), in giallo sopra il 90%.
+# Clic: apre btop con tutti i dettagli.
 let
   sistema = pkgs.writeShellApplication {
     name = "statistiche";
@@ -11,34 +11,11 @@ let
       cpu() { awk '/^cpu / { print $2+$3+$4+$5+$6+$7+$8+$9, $5+$6 }' /proc/stat; }
       read -r t1 i1 < <(cpu); sleep 1; read -r t2 i2 < <(cpu)
       uso=$(( t2 > t1 ? 100 * ((t2 - t1) - (i2 - i1)) / (t2 - t1) : 0 ))
+      ram=$(awk '/^MemTotal/ { t = $2 } /^MemAvailable/ { a = $2 } END { printf "%d", 100 * (t - a) / t }' /proc/meminfo)
 
-      read -r ram usata totale < <(awk '/^MemTotal/ { t = $2 } /^MemAvailable/ { a = $2 }
-        END { printf "%d %.1f %.1f\n", 100 * (t - a) / t, (t - a) / 1048576, t / 1048576 }' /proc/meminfo)
-
-      # temperature dai sensori: CPU (k10temp sui Ryzen, coretemp sugli
-      # Intel) e scheda video AMD (amdgpu); NVIDIA con nvidia-smi
-      tcpu="" tgpu=""
-      for h in /sys/class/hwmon/hwmon*; do
-        case "$(cat "$h/name" 2>/dev/null)" in
-          k10temp|coretemp) [ -n "$tcpu" ] || tcpu=$(( $(cat "$h/temp1_input") / 1000 )) ;;
-          amdgpu) [ -n "$tgpu" ] || tgpu=$(( $(cat "$h/temp1_input") / 1000 )) ;;
-        esac
-      done
-      if [ -z "$tgpu" ] && [ -x /run/current-system/sw/bin/nvidia-smi ]; then
-        tgpu=$(/run/current-system/sw/bin/nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 || true)
-      fi
-
-      testo="cpu $uso%  ram $ram%"
       classe=""
       if [ "$uso" -ge 90 ] || [ "$ram" -ge 90 ]; then classe="warning"; fi
-      if [ -n "$tcpu" ] && [ "$tcpu" -ge 90 ]; then testo="$testo  cpu $tcpu°"; classe="critical"; fi
-      if [ -n "$tgpu" ] && [ "$tgpu" -ge 85 ]; then testo="$testo  gpu $tgpu°"; classe="critical"; fi
-
-      jq -cn --arg testo "$testo" --arg classe "$classe" \
-        --arg tip "Processore: $uso% · ''${tcpu:-–} °C
-      Scheda video: ''${tgpu:-–} °C
-      Memoria: $usata GB di $totale GB" \
-        '{text: $testo, class: $classe, tooltip: ($tip | gsub("\n +"; "\n"))}'
+      jq -cn --arg testo "cpu $uso%  ram $ram%" --arg classe "$classe" '{text: $testo, class: $classe}'
     '';
   };
 in
@@ -55,6 +32,7 @@ in
       exec = "statistiche";
       return-type = "json";
       interval = 3;
+      tooltip = false;
       on-click = "apri kitty -e btop";
     };
   };

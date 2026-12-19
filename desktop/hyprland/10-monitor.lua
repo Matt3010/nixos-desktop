@@ -5,7 +5,7 @@
 -- KB272HL prendeva 1024x768 a 75,03 Hz invece di 1920x1080 a 75,00 Hz.
 -- nwg-displays salva ~/.config/hypr/monitors.conf nel vecchio formato di
 -- Hyprland (monitor=NOME,MODO,POSIZIONE,SCALA), letto qui sotto riga per
--- riga. Un ~/.config/hypr/monitors.lua scritto a mano vale anche lui.
+-- riga.
 ---------------------------------------------------------------
 hl.monitor({ output = "", mode = "highres", position = "auto", scale = 1 })
 
@@ -20,5 +20,3 @@ if f then
   end
   f:close()
 end
-pcall(require, "monitors")
-
