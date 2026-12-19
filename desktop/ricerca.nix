@@ -44,7 +44,17 @@ in
 
     settings = {
       font.normal.family = imp.font.mono;
-      launcher_window.rounding = imp.aspetto.arrotondamento;
+      launcher_window = {
+        rounding = imp.aspetto.arrotondamento;
+        # finestra piena: di serie è semitrasparente e dietro si legge il
+        # testo delle altre finestre
+        opacity = 1.0;
+        material = "none";
+        # clic fuori dalla ricerca: si chiude (serve che possa perdere il
+        # focus: di serie tiene la tastiera tutta per sé)
+        layer_shell.keyboard_interactivity = "on_demand";
+      };
+      close_on_focus_loss = true;
       tray.enabled = false; # niente icona nel tray: si apre dalla lente nella barra
       # Niente comandi che con un Invio di troppo spengono il PC o
       # cancellano qualcosa: spegnere e riavviare si fa dal pulsante ⏻
