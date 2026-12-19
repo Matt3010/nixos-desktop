@@ -9,19 +9,30 @@ in
   programs.wlogout = {
     enable = true;
     layout = [
-      { label = "lock"; action = "loginctl lock-session"; text = "󰌾  Blocca"; keybind = "l"; }
-      { label = "logout"; action = "hyprctl dispatch 'hl.dsp.exit()'"; text = "󰍃  Esci"; keybind = "e"; }
-      { label = "reboot"; action = "systemctl reboot"; text = "󰜉  Riavvia"; keybind = "r"; }
-      { label = "shutdown"; action = "systemctl poweroff"; text = "󰐥  Spegni"; keybind = "s"; }
+      { label = "lock"; action = "loginctl lock-session"; text = "Blocca"; keybind = "l"; }
+      { label = "logout"; action = "hyprctl dispatch 'hl.dsp.exit()'"; text = "Esci"; keybind = "e"; }
+      { label = "reboot"; action = "systemctl reboot"; text = "Riavvia"; keybind = "r"; }
+      { label = "shutdown"; action = "systemctl poweroff"; text = "Spegni"; keybind = "s"; }
     ];
-    # Pulsanti compatti al centro: icona e nome, monospace. Si evidenzia
-    # solo quello sotto il mouse; Esc chiude
+    # Pulsanti compatti al centro: icona sopra e nome sotto, centrati,
+    # monospace. Si evidenzia solo quello sotto il mouse; Esc chiude.
+    # Le icone sono quelle "symbolic" del tema (Papirus): GTK le colora
+    # col colore del testo, così diventano dell'accento insieme al nome
     style = ''
       * {
         font-family: "${imp.font.mono}";
         background-image: none;
         box-shadow: none;
       }
+      button {
+        background-repeat: no-repeat;
+        background-position: center 38%;
+        background-size: 44px;
+      }
+      #lock { background-image: -gtk-icontheme("system-lock-screen-symbolic"); }
+      #logout { background-image: -gtk-icontheme("system-log-out-symbolic"); }
+      #reboot { background-image: -gtk-icontheme("system-reboot-symbolic"); }
+      #shutdown { background-image: -gtk-icontheme("system-shutdown-symbolic"); }
       window { background-color: alpha(#${c.sfondoScuro}, 0.92); }
       button {
         margin: 12px;
