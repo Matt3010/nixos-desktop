@@ -26,7 +26,7 @@ hl.bind(mod .. " + V",      hl.dsp.exec_cmd("vicinae cmd launch clipboard:histor
 hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
 hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-windows"))
 -- finestra affiancata → libera (due terzi dello spazio, al centro) e viceversa
-hl.bind("CTRL + SHIFT + 1", hl.dsp.exec_cmd("posiziona alterna"))
+hl.bind("ALT + SHIFT + 1", hl.dsp.exec_cmd("posiziona alterna"))
 -- Come Rectangle sul Mac (CTRL + ALT + ...): la finestra diventa libera e
 -- va in una metà, un quarto, tutto lo schermo o al centro (posiziona, in
 -- hyprland/default.nix). Sinistra/destra due volte: al monitor accanto.
