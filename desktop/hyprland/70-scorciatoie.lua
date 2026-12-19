@@ -24,16 +24,20 @@ hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("kitty"))  -- nuovo terminale
 hl.bind(mod .. " + V",      hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
 hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
 hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-windows"))
--- finestra affiancata → libera (due terzi dello spazio, al centro) e viceversa
-hl.bind("ALT + SHIFT + 1", hl.dsp.exec_cmd("posiziona alterna"))
--- Come Rectangle sul Mac (CTRL + ALT + ...): la finestra diventa libera e
--- va in una metà (posiziona, in
--- hyprland/default.nix). Sinistra/destra due volte: al monitor accanto.
-local function posiziona(tasto, dove)
-  hl.bind("CTRL + ALT + " .. tasto, hl.dsp.exec_cmd("posiziona " .. dove))
+-- finestra affiancata → libera (al centro, con la grandezza che aveva) e
+-- viceversa: comandi di Hyprland
+hl.bind("ALT + SHIFT + 1", function()
+  hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+  local finestra = hl.get_active_window()
+  if finestra and finestra.floating then
+    hl.dispatch(hl.dsp.window.center())
+  end
+end)
+-- CTRL + ALT + frecce: sposta la finestra nella griglia da quella parte
+-- (si scambia di posto con le altre); già al bordo, passa al monitor accanto
+for tasto, verso in pairs({ left = "left", right = "right", up = "up", down = "down" }) do
+  hl.bind("CTRL + ALT + " .. tasto, hl.dsp.window.move({ direction = verso }))
 end
-posiziona("left", "sinistra")    posiziona("right", "destra")
-posiziona("up", "alto")          posiziona("down", "basso")
 -- trascinando una finestra libera, si aggancia ai bordi dello schermo e
 -- alle altre finestre
 hl.config({ general = { snap = { enabled = true } } })

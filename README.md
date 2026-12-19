@@ -191,8 +191,8 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | SUPER + V | Cronologia degli appunti (come su Windows) |
 | SUPER + . | Emoji |
 | ALT + Tab | Elenco delle finestre aperte, per passare da una all'altra |
-| ALT + SHIFT + 1 | Finestra affiancata → libera (due terzi dello schermo, al centro), libera → affiancata |
-| CTRL + ALT + frecce | Come Rectangle: la finestra diventa libera e va nella metà sinistra, destra, alta o bassa; sinistra o destra due volte la porta sul monitor accanto |
+| ALT + SHIFT + 1 | Finestra affiancata → libera (al centro), libera → affiancata |
+| CTRL + ALT + frecce | Sposta la finestra nella griglia da quella parte (si scambia con le altre); già al bordo, la porta sul monitor accanto |
 | ALT + SHIFT + C | Prendi un colore dallo schermo (codice negli appunti) |
 | Tasti del volume | Alza, abbassa (fino al 100%), muto |
 | Play, Avanti, Indietro | Musica e video (Spotify, Chrome, VLC...) |
