@@ -50,6 +50,7 @@ hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind("Print",                   hl.dsp.exec_cmd("screenshot"))          -- area o finestra, con editor
 hl.bind(mod .. " + SHIFT + S",     hl.dsp.exec_cmd("screenshot"))          -- lo stesso, come su Windows
 hl.bind("SHIFT + Print",           hl.dsp.exec_cmd("screenshot appunti"))  -- area o finestra, subito negli appunti
+hl.bind("ALT + SHIFT + 2",         hl.dsp.exec_cmd("screenshot appunti"))  -- lo stesso, con le dita del Mac (⌘⇧2)
 hl.bind(mod .. " + Print",         hl.dsp.exec_cmd("screenshot schermo"))  -- tutto il monitor, con editor
 
 hl.bind(mod .. " + left",  hl.dsp.focus({ direction = "left" }))
