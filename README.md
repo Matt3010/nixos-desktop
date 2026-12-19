@@ -198,5 +198,4 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | Play, Avanti, Indietro | Musica e video (Spotify, Chrome, VLC...) |
 | SUPER + L | Blocca lo schermo |
 | SUPER + 1…8 | Vai al workspace (1-4 monitor sinistro, 5-8 destro: `monitor` in `impostazioni.nix`) |
-| SUPER + trascina | Sposta (sinistro) o ridimensiona (destro) la finestra |
 | ALT + SHIFT + 2 | Screenshot: trascina per una sezione o clicca su una finestra, finisce negli appunti |

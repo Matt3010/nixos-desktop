@@ -54,9 +54,6 @@ for i = 1, math.min(9, #imp.monitor.elenco * imp.monitor.workspace) do -- i work
   hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
--- SUPER + trascina: sposta / ridimensiona da qualsiasi punto della finestra
-hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
-hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 -- SUPER + rotella: cambia workspace
 hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
