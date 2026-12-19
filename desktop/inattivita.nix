@@ -9,25 +9,25 @@ let
   # percorso completo: hypridle gira come servizio e non ha nel PATH i
   # comandi dell'utente ("sfondo: comando non trovato")
   sfondo = "${config.home.profileDirectory}/bin/sfondo";
+  blocca = "${config.home.profileDirectory}/bin/blocca";
 in
 {
   services.hypridle = {
     enable = true;
     settings = {
       general = {
-        # il blocco parte subito; lo sfondo intanto si ferma (dietro il
-        # blocco non si vede) e riparte allo sblocco
-        lock_cmd = "pidof hyprlock || { ${sfondo} pausa & hyprlock; ${sfondo} riprendi; }";
+        # blocco dello schermo (desktop/blocco.nix), che ferma anche lo sfondo
+        lock_cmd = blocca;
         # prima della sospensione aspetta che lo schermo sia bloccato
         inhibit_sleep = 3;
-        before_sleep_cmd = "loginctl lock-session";
+        before_sleep_cmd = blocca;
         # "sfondo" riparte: dopo giorni di fila l'animazione andrebbe a scatti
         after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'; ${sfondo}";
       };
       listener = [
         {
           timeout = imp.schermo.blocco * 60;
-          on-timeout = "loginctl lock-session";
+          on-timeout = blocca;
         }
         {
           timeout = imp.schermo.spegnimento * 60;

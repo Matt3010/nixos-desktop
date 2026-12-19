@@ -11,7 +11,7 @@ hl.on("hyprland.start", function()
   -- ancora parte il portachiavi, così la password lo sblocca
   -- (sistema/portachiavi.nix)
   hl.exec_cmd("busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus StartServiceByName su org.freedesktop.secrets 0")
-  hl.exec_cmd("hyprlock")
+  hl.exec_cmd("blocca --accesso")
   hl.exec_cmd("sfondo")
 end)
 -- monitor riacceso o collegato dopo l'avvio, o cambiati risoluzione e

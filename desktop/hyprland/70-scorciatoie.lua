@@ -39,7 +39,7 @@ for tasto, verso in pairs({ left = "left", right = "right", up = "up", down = "d
   hl.bind(mod .. " + SHIFT + " .. tasto, hl.dsp.window.move({ direction = verso }))
 end
 hl.bind("ALT + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
-hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(mod .. " + L",      hl.dsp.exec_cmd("blocca"))
 -- Screenshot (desktop/screenshot.nix)
 hl.bind("ALT + SHIFT + 2",         hl.dsp.exec_cmd("screenshot"))  -- trascina per una sezione, negli appunti (come ⌘⇧2 sul Mac)
 
