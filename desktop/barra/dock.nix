@@ -71,11 +71,11 @@ let
             # tutte ridotte: grigia come chiusa, ma col puntino
             stato="ridotta"; tip="$5 (ridotta a icona)"
           fi
-          # puntino a destra se l'app è aperta; da chiusa è trasparente,
-          # così le icone non si spostano. Le icone sono alzate di 2 px (rise):
+          # puntino a destra se l'app è aperta; da chiusa niente puntino e
+          # niente spazio. Le icone sono alzate di 2 px (rise):
           # il font dei simboli le disegna più in basso del centro della barra
           punto='<span size="50%"> </span>•'
-          [ -n "$stato" ] || punto='<span size="50%"> </span><span alpha="1%">•</span>'
+          [ -n "$stato" ] || punto=""
           jq -cn --arg t "<span rise=\"1536\">$3</span>$punto" --arg c "$stato" --arg tip "$tip" '{text: $t, class: ["dock", $c], tooltip: $tip}' ;;
         apri)
           tutte=$(finestre | jq -c --arg c "$c" '[.[] | select((.class | ascii_downcase) == $c)]')
