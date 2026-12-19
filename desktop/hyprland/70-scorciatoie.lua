@@ -38,9 +38,6 @@ end)
 for tasto, verso in pairs({ left = "left", right = "right", up = "up", down = "down" }) do
   hl.bind(mod .. " + SHIFT + " .. tasto, hl.dsp.window.move({ direction = verso }))
 end
--- trascinando una finestra libera, si aggancia ai bordi dello schermo e
--- alle altre finestre
-hl.config({ general = { snap = { enabled = true } } })
 hl.bind("ALT + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
 -- Screenshot (desktop/screenshot.nix)
