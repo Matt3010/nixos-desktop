@@ -66,7 +66,7 @@ Dopo ogni modifica lancia **`applica`** nel terminale (o SUPER + Spazio → "App
 | Una scorciatoia da tastiera | `desktop/hyprland/70-scorciatoie.lua` (le altre righe fanno da esempio) |
 | Cambiare colori, font, angoli, spazi | `impostazioni.nix` (e `colori.nix` per le palette) |
 | Cambiare dove vanno download, Docker… | `impostazioni.nix`, sezione `posti`. Le cartelle nuove si creano da sole; i file già salvati vanno spostati a mano |
-| Cambiare o aggiungere un monitor | collegalo: funziona subito, alla risoluzione più alta. Poi `hyprctl monitors`, copia la riga `description` (modello e numero di serie) nell'elenco `monitor` di `impostazioni.nix`, al suo posto da sinistra a destra (un monitor sostituito: al posto del vecchio) → `applica`. Così ha i suoi workspace. La posizione si sistema col mouse con `nwg-displays` |
+| Cambiare o aggiungere un monitor | collegalo: funziona subito, alla risoluzione più alta. Poi `hyprctl monitors`, copia la riga `description` (modello e numero di serie) nell'elenco `monitor` di `impostazioni.nix`, al suo posto da sinistra a destra (un monitor sostituito: al posto del vecchio). Se ne togli uno, controlla `principale` (il numero del monitor principale nell'elenco) → `applica`. Così ha i suoi workspace. La posizione si sistema col mouse con `nwg-displays` |
 | Cambiare scheda video | `impostazioni.nix`, `schedaVideo` (es. `nvidia` per una RTX, `amd` per una Radeon) → `applica` **prima** di spegnere e montarla. Se dopo il cambio il desktop non parte: menu di avvio → versione di prima |
 | Cambiare processore o scheda madre | `impostazioni.nix`, `processore` → `applica`; poi, col pezzo nuovo montato, rigenera il file dell'hardware: `sudo nixos-generate-config --show-hardware-config > ~/nixos-desktop/pc/hardware-configuration.nix` → `applica` |
 | Aggiungere un disco | collegalo: compare da solo nel file manager, come una chiavetta. Per averlo sempre aperto in una cartella fissa (e usarlo nei `posti`): con GParted dagli un'etichetta, poi in `sistema/hdd.nix` copia il blocco `fileSystems` cambiando etichetta e cartella → `applica` |
@@ -74,7 +74,7 @@ Dopo ogni modifica lancia **`applica`** nel terminale (o SUPER + Spazio → "App
 | Cambiare i tempi di salvaschermo, blocco, spegnimento | `impostazioni.nix`, sezione `schermo` |
 | Cambiare lo sfondo | SUPER + Spazio → "Sfondo"; i valori fissi in `impostazioni.nix`, sezione `sfondo` |
 | Un ambiente di sviluppo in un progetto | nella cartella del progetto crea `.envrc` con `use flake ~/nixos-desktop#node` (o `rust`, `android`, `go`, `python`, `flutter`, `laravel`) e lancia una volta `direnv allow` |
-| Annullare modifiche non ancora salvate | `git -C ~/nixos-desktop restore .` e poi `applica` |
+| Annullare modifiche non ancora salvate | `git -C ~/nixos-desktop stash -u` e poi `applica`. Le modifiche messe da parte si recuperano con `git -C ~/nixos-desktop stash pop` |
 | Trovare un file della configurazione | il file ha il nome della cosa (`notifiche.nix`, `audio.nix`…); altrimenti `grep -ril parola ~/nixos-desktop` |
 
 **Dove finiscono le cose**: i programmi in `/nix/store` (sull'SSD, gestito da NixOS: non si tocca a mano); i loro dati e impostazioni in `~/.config`, `~/.local/share` e `~/.cache` (sull'SSD, veloce); le cose grandi sull'HDD in `/mnt/dati` (Docker, download, emulatori Android). Tutti i percorsi sono in `impostazioni.nix` → `posti`.
@@ -121,7 +121,7 @@ Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi
 ## Primo avvio
 
 1. Accedi con `matteo` e la tua password.
-2. Apri il terminale (icona  nel dock, o SUPER + Spazio → "Terminale") e controlla il driver NVIDIA: `cat /sys/module/nvidia_drm/parameters/modeset` deve rispondere `Y`.
+2. Apri il terminale (icona 󰆍 nel dock, o SUPER + Spazio → "Terminale") e controlla il driver NVIDIA: `cat /sys/module/nvidia_drm/parameters/modeset` deve rispondere `Y`.
 3. **Chiave SSH per GitHub** (serve per salvare le modifiche; scaricare funziona anche senza, il repo è pubblico):
    ```
    ssh-keygen -t ed25519
@@ -193,6 +193,7 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | ALT + SHIFT + 1 | Finestra affiancata → libera (due terzi dello schermo, al centro), libera → affiancata |
 | CTRL + ALT + frecce | Come Rectangle: la finestra diventa libera e va nella metà sinistra, destra, alta o bassa; sinistra o destra due volte la porta sul monitor accanto |
 | ALT + SHIFT + C | Prendi un colore dallo schermo (codice negli appunti) |
+| Tasti del volume | Alza, abbassa (fino al 100%), muto |
 | Play, Avanti, Indietro | Musica e video (Spotify, Chrome, VLC...) |
 | Tasti della luminosità | Luminosità di tutti e due i monitor insieme |
 | SUPER + L | Blocca lo schermo |

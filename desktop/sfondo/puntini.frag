@@ -19,7 +19,7 @@ uniform vec2 resolution;
 #define TOT resolution
 #endif
 #define R TOT
-// CEN: centro del monitor principale (impostazioni.nix, sfondo.monitor), nelle
+// CEN: centro del monitor principale (impostazioni.nix, monitor.principale), nelle
 // unita' di asp(); MA: sua larghezza / altezza. I temi con un centro
 // (vortice, tunnel...) stanno li', non a cavallo tra due monitor.
 #ifndef CEN

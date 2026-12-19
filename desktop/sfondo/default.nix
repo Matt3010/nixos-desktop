@@ -31,6 +31,7 @@ in
     Service = {
       Type = "oneshot";
       ExecStart = "${sfondo}/bin/sfondo controlla";
+      TimeoutStartSec = 30; # se si blocca non tiene fermi gli altri comandi "sfondo"
     };
   };
   systemd.user.timers.sfondo-controllo = {
@@ -38,6 +39,7 @@ in
     Timer = {
       OnActiveSec = "2min";
       OnUnitActiveSec = "1min";
+      AccuracySec = "5s"; # di serie systemd lo farebbe ogni 1-2 minuti
     };
     Install.WantedBy = [ "timers.target" ];
   };

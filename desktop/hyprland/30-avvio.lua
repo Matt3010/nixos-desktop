@@ -22,8 +22,8 @@ end
 -- hyprland/default.nix).
 -- Non sull'evento "diventata flottante": scatta anche mentre trascini una
 -- finestra affiancata, e la sposterebbe sotto il cursore.
-hl.on("window.open", function()
-  hl.exec_cmd("sleep 0.2; adatta-flottante")
+hl.on("window.open", function(finestra)
+  hl.exec_cmd("sleep 0.2; adatta-flottante " .. finestra.address)
 end)
 
 local function finestreCambiate()
@@ -34,7 +34,8 @@ for _, evento in ipairs({ "window.open", "window.active", "window.fullscreen",
     "workspace.active", "workspace.special_active" }) do
   hl.on(evento, finestreCambiate)
 end
--- alla chiusura la finestra sparisce dall'elenco un attimo dopo
+-- alla chiusura la finestra sparisce dall'elenco un attimo dopo: si aspetta,
+-- se no il dock la vedrebbe ancora aperta
 hl.on("window.close", function()
-  hl.exec_cmd("pkill -RTMIN+10 waybar; sleep 0.3; sfondo finestre")
+  hl.exec_cmd("sleep 0.3; pkill -RTMIN+10 waybar; sfondo finestre")
 end)

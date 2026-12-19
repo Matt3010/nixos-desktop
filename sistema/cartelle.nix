@@ -10,8 +10,10 @@ let
   p = imp.posti;
 in
 {
-  home.activation.cartellaProgetti = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p "${p.progetti}"
+  # le cartelle della home (posti in impostazioni.nix) si creano da sole;
+  # quelle sull'HDD le crea sistema/hdd.nix
+  home.activation.cartelleHome = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "${p.progetti}" "${p.documenti}" "${p.immagini}" "${p.video}" "${p.musica}"
   '';
 
   # cartelle dell'utente (file manager, finestre "Salva"): in italiano

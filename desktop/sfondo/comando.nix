@@ -22,6 +22,13 @@ let
   inherit (pkgs) lib;
   s = imp.sfondo;
   temi = import ./temi.nix;
+  # il monitor principale (impostazioni.nix, monitor), con un errore chiaro
+  # se il numero non c'è nell'elenco (es. tolto un monitor)
+  m = imp.monitor;
+  principale =
+    if m.principale >= 1 && m.principale <= lib.length m.elenco
+    then builtins.elemAt m.elenco (m.principale - 1)
+    else throw "impostazioni.nix: monitor.principale è ${toString m.principale}, ma nell'elenco ci sono ${toString (lib.length m.elenco)} monitor. Metti un numero da 1 a ${toString (lib.length m.elenco)}.";
 
   # glpaper con due modifiche (glpaper.patch):
   # - l'animazione conta il tempo solo mentre disegna, e con i segnali
@@ -85,7 +92,7 @@ pkgs.writeShellApplication {
     # principale (impostazioni.nix, monitor; o il primo se manca), l e a la sua
     # grandezza. Così i monitor disegnano pezzi di un unico sfondo.
     monitori() {
-      hyprctl monitors -j | jq -r --arg p "${builtins.elemAt imp.monitor.elenco (imp.monitor.principale - 1)}" '(map(.x) | min) as $x0 | (map(.y) | min) as $y0
+      hyprctl monitors -j | jq -r --arg p "${principale}" '(map(.x) | min) as $x0 | (map(.y) | min) as $y0
         | (map(.x + .width) | max) as $x1 | (map(.y + .height) | max) as $y1
         | ((map(select(.description == $p)) | first) // .[0]) as $m
         | ((($m.x - $x0) + $m.width / 2) | floor) as $cx | (($y1 - $m.y - $m.height / 2) | floor) as $cy
@@ -132,27 +139,37 @@ pkgs.writeShellApplication {
     flock -w 5 9 || { echo "sfondo: un altro comando è bloccato" >&2; exit 1; }
 
     # controlla: su un monitor manca glpaper, oppure è rimasto indietro di
-    # più di 10 secondi (bloccato: i monitor vanno sempre insieme), e lì lo sfondo si vede
-    # (workspace vuoto). Allora riparte tutto. Non durante pausa e riposo.
+    # più di 10 secondi (bloccato: i monitor vanno sempre insieme) e lì lo
+    # sfondo si vede (nessuna finestra affiancata sopra, come per
+    # "finestre"). Allora riparte tutto, al massimo una volta ogni 10
+    # minuti: se il guasto resta non riparte all'infinito. Altrimenti
+    # ridà il segnale giusto (riparti o fermati), se uno si fosse perso.
+    # Non durante pausa e riposo.
     if [ "$azione" = controlla ]; then
       [ -e "$run/fermo" ] && exit 0
       pgrep -f "glpaper .*$run/riposo" >/dev/null && exit 0
-      clienti=$(hyprctl -j clients)
       massimo=$(cat "$run"/sfondo-*.tempo 2>/dev/null | grep -Ex '[0-9]+\.[0-9]+' | sort -g | tail -n1 || true)
+      visibili=$(hyprctl -j monitors | jq -r --argjson c "$(hyprctl -j clients)" -f ${./coperti.jq} | awk '$1 == "USR2" { print $2 }')
       guasto=""
       while read -r m _; do
         if ! pgrep -f "glpaper .*$run/sfondo-$m.frag" >/dev/null; then
           guasto="$m: glpaper non c'è"; break
         fi
+        grep -qx "$m" <<<"$visibili" || continue
         t=$(cat "$run/sfondo-$m.frag.$m.tempo" 2>/dev/null || echo 0)
-        aperte=$(hyprctl -j monitors | jq --arg m "$m" --argjson c "$clienti" \
-          '(.[] | select(.name == $m) | .activeWorkspace.id) as $w | [$c[] | select(.workspace.id == $w)] | length')
-        if [ "$aperte" = 0 ] && awk -v t="$t" -v x="''${massimo:-0}" 'BEGIN { exit !(x - t > 10) }'; then
+        if awk -v t="''${t:-0}" -v x="''${massimo:-0}" 'BEGIN { exit !(x - t > 10) }'; then
           guasto="$m: fermo a $t secondi, l'altro a $massimo"; break
         fi
       done < <(monitori)
-      [ -z "$guasto" ] && exit 0
+      if [ -z "$guasto" ]; then
+        finestre; exit 0
+      fi
+      if [ -n "$(find "$run/ripartito" -mmin -10 2>/dev/null)" ]; then
+        echo "sfondo: guasto ($guasto), ma è già ripartito da poco: aspetto" >&2
+        exit 0
+      fi
       echo "sfondo: riparte ($guasto)" >&2
+      touch "$run/ripartito"
       azione=avvia
     fi
 
@@ -181,6 +198,9 @@ pkgs.writeShellApplication {
         fi ;;
       riposo)
         pgrep -f "glpaper .*$run/riposo" >/dev/null && exit 0
+        # schermo bloccato: il salvaschermo non si vedrebbe, sotto la
+        # schermata della password
+        [ -e "$run/fermo" ] && exit 0
         # riparte dal punto in cui è lo sfondo (glpaper lo scrive nel file
         # .tempo; i monitor sono allo stesso punto), così il passaggio non
         # si vede
@@ -193,6 +213,8 @@ pkgs.writeShellApplication {
         pkill -STOP -f "glpaper .*$run/sfondo-" || true ;;
       sveglia)
         chiudi "$run/riposo"
+        # schermo bloccato: lo sfondo resta fermo, riparte allo sblocco
+        [ -e "$run/fermo" ] && exit 0
         pkill -CONT -f "glpaper .*$run/sfondo-" || true
         finestre ;;
       pausa) touch "$run/fermo"; pkill -STOP -x glpaper || true ;;

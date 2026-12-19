@@ -7,14 +7,18 @@ let
     exec hyprctl dispatch "hl.dsp.exec_cmd(\"$*\")" >/dev/null
   '';
 
-  # adatta-flottante: se la finestra attiva è flottante e non sta nello
-  # spazio libero del suo monitor (sotto la barra), la rimpicciolisce
-  # all'80% se serve e la centra. Lanciato da 30-avvio.lua.
+  # adatta-flottante <indirizzo>: se la finestra appena aperta è flottante e
+  # non sta nello spazio libero del suo monitor (sotto la barra), la
+  # rimpicciolisce all'80% se serve e la centra. Lanciato da 30-avvio.lua
+  # con l'indirizzo della finestra nuova (non quella attiva: una finestra
+  # che si apre senza prendere il focus non toccherebbe le altre).
   adattaFlottante = pkgs.writeShellApplication {
     name = "adatta-flottante";
     runtimeInputs = [ pkgs.jq ];
     text = ''
-      f=$(hyprctl activewindow -j)
+      [ -n "''${1:-}" ] || { echo "uso: adatta-flottante <indirizzo>" >&2; exit 1; }
+      f=$(hyprctl clients -j | jq -c --arg a "$1" '.[] | select(.address == $a)')
+      [ -n "$f" ] || exit 0
       [ "$(jq -r '.floating // false' <<<"$f")" = true ] || exit 0
       [ "$(jq -r '.fullscreen // 0' <<<"$f")" = 0 ] || exit 0
       read -r a x y w h mon < <(jq -r '"\(.address) \(.at[0]) \(.at[1]) \(.size[0]) \(.size[1]) \(.monitor)"' <<<"$f")
@@ -70,7 +74,14 @@ let
         fi
         dove=libera
       fi
-      if [ "$(jq -r '.floating' <<<"$f")" != true ]; then
+      case "$dove" in
+        sinistra|destra|alto|basso|libera) ;;
+        *) echo "uso: posiziona sinistra|destra|alto|basso|alterna [indirizzo]" >&2; exit 1 ;;
+      esac
+      # era già libera? Solo allora "già lì" vale: una finestra affiancata
+      # ha esattamente la misura della metà, e passerebbe subito di monitor
+      libera=$(jq -r '.floating' <<<"$f")
+      if [ "$libera" != true ]; then
         hyprctl dispatch "hl.dsp.window.float({ action = \"enable\", window = \"address:$a\" })" >/dev/null
       fi
       read -r ax ay aw mon < <(jq -r '"\(.at[0]) \(.at[1]) \(.size[0]) \(.monitor)"' <<<"$f")
@@ -104,7 +115,7 @@ let
       # già lì (sinistra o destra): passa al monitor accanto, dalla parte
       # che lo tocca, come Rectangle
       if [ "$dove" = sinistra ] || [ "$dove" = destra ]; then
-        if [ $((ax - b)) -eq "$x" ] && [ $((ay - t - b)) -eq "$y" ] && [ $((aw + 2*b)) -eq "$w" ]; then
+        if [ "$libera" = true ] && [ $((ax - b)) -eq "$x" ] && [ $((ay - t - b)) -eq "$y" ] && [ $((aw + 2*b)) -eq "$w" ]; then
           read -r mx < <(hyprctl monitors -j | jq -r --argjson id "$mon" '.[] | select(.id == $id) | .x')
           if [ "$dove" = sinistra ]; then
             altro=$(hyprctl monitors -j | jq -r --argjson x "$mx" '[.[] | select(.x + .width <= $x)] | max_by(.x) | .id // empty')
@@ -114,6 +125,10 @@ let
             nuovo=sinistra
           fi
           if [ -n "$altro" ]; then
+            # prima la si porta nel workspace visibile dell'altro monitor:
+            # spostarla soltanto la lascerebbe nel workspace di prima
+            nome=$(hyprctl monitors -j | jq -r --argjson id "$altro" '.[] | select(.id == $id) | .name')
+            hyprctl dispatch "hl.dsp.window.move({ monitor = \"$nome\", window = \"address:$a\" })" >/dev/null
             read -r L T W H < <(spazio "$altro")
             mw=$(( (W - g) / 2 )); mh=$(( (H - g) / 2 ))
             read -r x y w h < <(parte "$nuovo")

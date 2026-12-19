@@ -18,11 +18,13 @@ let
       # finestra non si chiude prima che tu abbia letto)
       # shellcheck disable=SC2329 # la chiama trap, qui sotto
       attendi() { if [ "''${1:-}" = --attendi ]; then echo; read -rp "Premere Invio per chiudere." _ || true; fi; }
+      log=$(mktemp)
+      # prima di tutto: anche se qui sotto qualcosa va storto, la finestra
+      # aspetta che tu legga
+      trap 'rm -f "$log"; attendi "$@"' EXIT
       cd "${cartella}"
       # i file nuovi vanno aggiunti a git: altrimenti per NixOS non esistono
       git add -A
-      log=$(mktemp)
-      trap 'rm -f "$log"; attendi "$@"' EXIT
       echo "Installazione delle modifiche (è richiesta la password)…"
       if sudo nixos-rebuild switch --flake "${cartella}#${imp.hostname}" 2>&1 | tee "$log"; then
         # se l'installazione ha riavviato polkit, l'agente delle password
@@ -60,12 +62,29 @@ let
       echo "Ricerca tra i pacchetti (la prima volta può richiedere un minuto)…"
       echo
       giallo "Pacchetti: il nome a sinistra va in una delle liste di app.nix"
+      # in cima il nome esatto, poi quelli che cominciano con la parola
+      # cercata, poi quelli che la contengono, poi il resto (trovati nella
+      # descrizione); a parità, i nomi più corti
+      risultati=$(mktemp)
+      trap 'rm -f "$risultati"' EXIT
       nix search --inputs-from "${cartella}" nixpkgs "$@" --json 2>/dev/null \
-        | jq -r 'to_entries[] | "\(.key | sub("^legacyPackages\\.[^.]+\\."; ""))\t\(.value.description)"' \
-        | head -20 | column -t -s "$(printf '\t')" || true
+        | jq -r --arg q "$(tr '[:upper:]' '[:lower:]' <<<"$1")" '
+            [ to_entries[] | (.key | sub("^legacyPackages\\.[^.]+\\."; "")) as $n
+              | ($n | ascii_downcase) as $l
+              | { n: $n, d: .value.description,
+                  p: (if $l == $q then 0 elif ($l | startswith($q)) then 1
+                      elif ($l | contains($q)) then 2 else 3 end) } ]
+            | sort_by(.p, (.n | length)) | .[] | "\(.n)\t\(.d)"' > "$risultati" || true
+      totale=$(wc -l < "$risultati")
+      if [ "$totale" -eq 0 ]; then
+        echo "Nessun pacchetto trovato."
+      else
+        head -20 "$risultati" | column -t -s "$(printf '\t')"
+        [ "$totale" -le 20 ] || echo "… e altri $((totale - 20)): scrivi un nome più preciso per vederli."
+      fi
       echo
       giallo "Flathub: l'ID va nella lista \"flathub\" di app.nix (solo se non c'è sopra)"
-      flatpak search "$@" --columns=application,description 2>/dev/null | head -10 || true
+      flatpak search "$@" --columns=application,description 2>/dev/null | awk '!visti[$1]++' | head -10 || true
     '';
   };
 
@@ -76,8 +95,21 @@ let
       if [ $# -eq 0 ]; then echo "uso: salva-config \"cosa hai cambiato\""; exit 1; fi
       cd "${cartella}"
       git add -A
-      git commit -m "$*"
-      git push || echo "Salvato sul PC; non inviato a GitHub (rete o chiave SSH): riprova più tardi con  git push"
+      if [ -n "$(git status --porcelain)" ]; then
+        git commit -q -m "$*"
+        echo "Salvato sul PC."
+      else
+        echo "Niente di nuovo da salvare sul PC."
+      fi
+      # invia a GitHub anche i salvataggi di prima rimasti sul PC
+      if errore=$(GIT_TERMINAL_PROMPT=0 git push -q 2>&1); then
+        echo "Inviato a GitHub."
+      else
+        echo "Non inviato a GitHub. Il motivo (in inglese):"
+        echo "$errore"
+        echo "Se è la rete, riprova più tardi con:  git -C ${cartella} push"
+        exit 1
+      fi
     '';
   };
 in

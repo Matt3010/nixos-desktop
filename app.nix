@@ -51,7 +51,7 @@ in
       chrome
 
       # --- Comunicazione ---
-      discord
+      unstable.discord # da unstable: la 1.0.171 della versione normale non parte ("Cannot find module discord_desktop_core"); tornare a "discord" quando nixpkgs la corregge
       zapzap # WhatsApp
 
       # --- Musica e video ---
