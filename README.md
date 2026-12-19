@@ -1,6 +1,6 @@
 # nixos-desktop
 
-Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Full HD, tastiera US, dual boot con Windows. Desktop minimale in stile terminale e usabile col mouse, con dock in alto e uno sfondo animato a puntini che fa anche da sfondo del login.
+Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Full HD, tastiera US, dual boot con Windows. Desktop minimale in stile terminale e usabile col mouse, con dock in alto e uno sfondo animato a puntini.
 
 ## Cosa c'è
 
@@ -11,8 +11,8 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Dock in alto | Simboli a caratteri al centro della barra: grigio chiusa, chiaro aperta, col colore d'accento attiva; clic apre o passa all'app, clic destro apre una finestra nuova |
 | Ricerca stile Spotlight | Vicinae con SUPER + Spazio: app, calcolatrice, file, emoji |
 | Barre del titolo | hyprbars: riduci (come su Windows: la finestra torna col clic sulla sua app nel dock), ingrandisci, chiudi; trascina per spostare. Su tutte le finestre: le app GNOME, Chrome e VS Code non mostrano i loro pulsanti (desktop/pulsanti-app.nix) |
-| Login | ReGreet dentro un piccolo Hyprland, con lo sfondo animato a puntini |
-| Portachiavi | gnome-keyring, sbloccato al login; usato da Chrome e VS Code |
+| Login | Accesso automatico e subito la schermata di blocco: la password si scrive lì |
+| Portachiavi | gnome-keyring, sbloccato dalla password della schermata di accesso; usato da Chrome e VS Code |
 | Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
 | Luminosità | Icona 󰖨 nella barra: rotella per cambiarla, clic per portare tutti e due i monitor a 30, 60 o 100% (ddcutil) |
 | LED RGB | Sempre spenti (OpenRGB, all'avvio e dopo la sospensione) |

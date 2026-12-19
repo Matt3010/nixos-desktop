@@ -6,6 +6,9 @@
 local avviato = false
 hl.on("hyprland.start", function()
   avviato = true
+  -- prima di tutto la schermata di blocco: è anche la schermata di accesso
+  -- (desktop/login.nix), così il desktop dietro non si vede mai
+  hl.exec_cmd("hyprlock")
   hl.exec_cmd("sfondo")
 end)
 -- monitor riacceso o collegato dopo l'avvio, o cambiati risoluzione e
