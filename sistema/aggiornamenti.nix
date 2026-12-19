@@ -20,20 +20,29 @@ let
       giallo() { printf '\e[33m%s\e[0m\n' "$1"; }
       segna() { mkdir -p "$(dirname "${ultimo}")"; date +%s > "${ultimo}"; }
 
+      # modifiche ai file non ancora salvate: verrebbero installate insieme
+      # all'aggiornamento, e un loro errore sembrerebbe colpa sua
+      if [ -n "$(git status --porcelain -- . ':!flake.lock')" ]; then
+        git status --short -- . ':!flake.lock'
+        fine "Ci sono modifiche ai file non ancora salvate (qui sopra). Prima installale e salvale (applica, poi salva-config), o annullale; poi riprova."
+      fi
+
       echo "Download delle nuove versioni dei pacchetti…"
       nix flake update || fine "Impossibile scaricare le nuove versioni. Il sistema non è stato modificato."
-      if git diff --quiet -- flake.lock; then
+      # confronto con l'ultimo salvataggio: dopo un aggiornamento interrotto
+      # flake.lock nuovo può essere già "aggiunto" a git ma non salvato
+      if git diff --quiet HEAD -- flake.lock; then
         segna; fine "Il sistema è già aggiornato."
       fi
       prima=$(readlink -f /run/current-system)
       if ! applica && [ "$(readlink -f /run/current-system)" = "$prima" ]; then
-        git restore --staged --worktree flake.lock
+        git restore --source=HEAD --staged --worktree flake.lock
         fine "Aggiornamento non riuscito: le versioni dei pacchetti tornano quelle di prima."
       fi
       segna
       git commit -qm "Aggiornamento pacchetti $(date +%F)" -- flake.lock
       git push -q 2>/dev/null \
-        || giallo "Impossibile inviare flake.lock a GitHub: lo salverà il prossimo salva-config."
+        || giallo "Impossibile inviare l'aggiornamento a GitHub: salvato solo sul PC. Riprova più tardi con  salva-config \"aggiornamento\"."
 
       # kernel o driver nuovi: valgono solo dopo il riavvio
       for f in kernel kernel-modules; do
@@ -50,11 +59,12 @@ let
     name = "promemoria-aggiornamenti";
     runtimeInputs = with pkgs; [ libnotify coreutils ];
     text = ''
-      # la prima volta parte il conto da adesso
-      if [ ! -f "${ultimo}" ]; then
-        mkdir -p "$(dirname "${ultimo}")"; date +%s > "${ultimo}"; exit 0
-      fi
-      giorni=$(( ($(date +%s) - $(cat "${ultimo}")) / 86400 ))
+      # la prima volta (o se il file è rovinato) parte il conto da adesso
+      u=$(cat "${ultimo}" 2>/dev/null || true)
+      case "$u" in
+        "" | *[!0-9]*) mkdir -p "$(dirname "${ultimo}")"; date +%s > "${ultimo}"; exit 0 ;;
+      esac
+      giorni=$(( ($(date +%s) - u) / 86400 ))
       [ "$giorni" -ge ${toString imp.aggiornamenti.promemoria} ] || exit 0
       # il clic sulla notifica esegue l'azione "default" (mako)
       scelta=$(timeout 6h notify-send -a "Aggiornamenti" -t 0 -A default="Aggiorna" \

@@ -12,8 +12,13 @@
 #   sfondo temi | monitori | shader <tema> <stile> [posto]   per i controlli
 let
   inherit (pkgs) lib;
-  s = imp.sfondo;
   temi = import ./temi.nix;
+  # il tema di impostazioni.nix deve esistere: altrimenti diventerebbe
+  # "onde" senza avvisare
+  s =
+    if lib.elem imp.sfondo.tema (temi ++ [ "casuale" ])
+    then imp.sfondo
+    else throw "impostazioni.nix: sfondo.tema \"${imp.sfondo.tema}\" non esiste. Scegli tra: ${lib.concatStringsSep ", " temi}, casuale.";
   # il monitor principale (impostazioni.nix, monitor), con un errore chiaro
   # se il numero non c'è nell'elenco (es. tolto un monitor)
   m = imp.monitor;
@@ -109,7 +114,7 @@ pkgs.writeShellApplication {
     finestre() {
       [ -e "$run/fermo" ] && return 0
       local segnale=USR1
-      if hyprctl -j monitors | jq -r --argjson c "$(hyprctl -j clients)" -f ${./coperti.jq} | grep -q '^USR2'; then
+      if hyprctl -j monitors | jq -r --slurpfile c <(hyprctl -j clients) -f ${./coperti.jq} | grep -q '^USR2'; then
         segnale=USR2
       fi
       pkill -"$segnale" -f "glpaper .*$run/sfondo-" || true
@@ -143,7 +148,7 @@ pkgs.writeShellApplication {
     if [ "$azione" = controlla ]; then
       [ -e "$run/fermo" ] && exit 0
       massimo=$(cat "$run"/sfondo-*.tempo 2>/dev/null | grep -Ex '[0-9]+\.[0-9]+' | sort -g | tail -n1 || true)
-      visibili=$(hyprctl -j monitors | jq -r --argjson c "$(hyprctl -j clients)" -f ${./coperti.jq} | awk '$1 == "USR2" { print $2 }')
+      visibili=$(hyprctl -j monitors | jq -r --slurpfile c <(hyprctl -j clients) -f ${./coperti.jq} | awk '$1 == "USR2" { print $2 }')
       guasto=""
       while read -r m _; do
         if ! pgrep -f "glpaper .*$run/sfondo-$m.frag" >/dev/null; then

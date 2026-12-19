@@ -28,8 +28,11 @@ let
         # rotella: si parte dal primo monitor e si portano tutti allo stesso
         # valore, così restano uguali anche se prima non lo erano
         +|-)
-          ora=$(ddcutil --bus "$(head -1 "$elenco")" getvcp 10 --brief 2>/dev/null | awk '{print $4}')
-          ora=''${ora:-100}
+          # il livello salvato (veloce); se non c'è, quello del monitor. Se il
+          # monitor non risponde la prossima volta si ricercano i monitor
+          ora=$(cat "$run/luminosita.livello" 2>/dev/null \
+            || ddcutil --bus "$(head -1 "$elenco")" getvcp 10 --brief 2>/dev/null | awk '{print $4}' || true)
+          case "$ora" in "" | *[!0-9]*) rm -f "$elenco"; ora=100 ;; esac
           if [ "$1" = + ]; then ora=$((ora + ${toString imp.passoLuminosita})); else ora=$((ora - ${toString imp.passoLuminosita})); fi
           [ "$ora" -gt 100 ] && ora=100
           [ "$ora" -lt 0 ] && ora=0
@@ -41,7 +44,7 @@ let
         giro)
           livello=$(cat "$run/luminosita.livello" 2>/dev/null \
             || ddcutil --bus "$(head -1 "$elenco")" getvcp 10 --brief 2>/dev/null | awk '{print $4}' || true)
-          livello=''${livello:-100}
+          case "$livello" in "" | *[!0-9]*) livello=100 ;; esac
           # il primo dei tre più alto di quello di ora; dopo il 100 si torna al 30
           if [ "$livello" -lt 30 ]; then livello=30
           elif [ "$livello" -lt 60 ]; then livello=60

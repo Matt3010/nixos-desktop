@@ -34,10 +34,12 @@ hl.window_rule({
 ---------------------------------------------------------------
 -- Niente blocco né monitor spenti mentre un video è a schermo intero
 ---------------------------------------------------------------
+-- (solo lo schermo intero vero, stato 2: "fullscreen" conterebbe anche le
+-- finestre ingrandite col pallino verde, e il PC non si bloccherebbe mai)
 hl.window_rule({
   name = "niente-blocco-a-schermo-intero",
-  match = { class = ".*" },
-  idle_inhibit = "fullscreen",
+  match = { class = ".*", fullscreen_state_internal = 2 },
+  idle_inhibit = "always",
 })
 
 ---------------------------------------------------------------

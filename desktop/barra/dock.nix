@@ -18,7 +18,7 @@ let
 
   dock = pkgs.writeShellApplication {
     name = "dock";
-    runtimeInputs = with pkgs; [ jq coreutils gnugrep ];
+    runtimeInputs = with pkgs; [ jq coreutils gnugrep util-linux ];
     text = ''
       # dock stato <classe> <simbolo> <tooltip> <nome> <comando>  → icona (JSON)
       # dock apri  <classe> <comando>         → apre, passa o riporta l'app
@@ -30,6 +30,14 @@ let
       elenco="$run/ridotte"
       azione="$1"; classe="''${2:-}"; c="''${classe,,}"
       finestre() { hyprctl clients -j 2>/dev/null; }
+      # toglie dall'elenco la riga di una finestra (una sola riga per
+      # finestra: Hyprland riusa gli indirizzi delle finestre chiuse)
+      dimentica() {
+        grep -v "^$1 " "$elenco" > "$elenco.nuovo" 2>/dev/null || true
+        mv -f "$elenco.nuovo" "$elenco"
+      }
+      # un comando alla volta sull'elenco (stato e ridotte lo leggono soltanto)
+      case "$azione" in apri|riduci|riporta) exec 8>"$elenco.blocco"; flock -w 2 8 || true ;; esac
 
       # riporta <indirizzo>: la rimette nel workspace di prima e la attiva
       riporta() {
@@ -38,8 +46,7 @@ let
         [ -n "$ws" ] || ws=$(hyprctl activeworkspace -j | jq -r '.id')
         hyprctl dispatch "hl.dsp.window.move({ workspace = \"$ws\", window = \"address:$1\" })" >/dev/null
         hyprctl dispatch "hl.dsp.focus({ window = \"address:$1\" })" >/dev/null
-        grep -v "^$1 " "$elenco" > "$elenco.nuovo" 2>/dev/null || true
-        mv -f "$elenco.nuovo" "$elenco"
+        dimentica "$1"
       }
 
       case "$azione" in
@@ -66,15 +73,18 @@ let
           # il font dei simboli le disegna più in basso del centro della barra
           punto='<span size="50%"> </span>•'
           [ -n "$stato" ] || punto=""
-          jq -cn --arg t "<span rise=\"1536\">$3</span>$punto" --arg c "$stato" --arg tip "$tip" '{text: $t, class: ["dock", $c], tooltip: $tip}' ;;
+          jq -cn --arg t "<span rise=\"1536\">$3</span>$punto" --arg c "$stato" --arg tip "$tip" '{text: $t, class: ["dock", $c], tooltip: ($tip | @html)}' ;;
         apri)
           tutte=$(finestre | jq -c --arg c "$c" '[.[] | select((.class | ascii_downcase) == $c)]')
           visibile=$(jq -r 'map(select(.workspace.name | startswith("special:") | not)) | sort_by(.focusHistoryID) | .[0].address // ""' <<<"$tutte")
           ridotta=$(jq -r 'map(select(.workspace.name == "special:ridotte")) | sort_by(.focusHistoryID) | .[0].address // ""' <<<"$tutte")
-          if [ -n "$visibile" ]; then
-            hyprctl dispatch "hl.dsp.focus({ window = \"address:$visibile\" })" >/dev/null
-          elif [ -n "$ridotta" ]; then
+          attiva=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // "" | ascii_downcase')
+          # l'app è già quella attiva e ha una finestra ridotta: la riporta
+          # (con due terminali, uno ridotto, il secondo clic riprende quello)
+          if [ -n "$ridotta" ] && { [ -z "$visibile" ] || [ "$attiva" = "$c" ]; }; then
             riporta "$ridotta"
+          elif [ -n "$visibile" ]; then
+            hyprctl dispatch "hl.dsp.focus({ window = \"address:$visibile\" })" >/dev/null
           else
             # la apre Hyprland: se la barra si riavvia l'app resta aperta
             apri "$3"
@@ -83,7 +93,11 @@ let
           f=$(hyprctl activewindow -j)
           a=$(jq -r '.address // ""' <<<"$f")
           [ -n "$a" ] || exit 0
-          echo "$a $(jq -r '.workspace.id' <<<"$f")" >> "$elenco"
+          ws=$(jq -r '.workspace.id' <<<"$f")
+          # da un workspace speciale (id negativo) si riporta in quello attivo
+          [ "$ws" -gt 0 ] 2>/dev/null || ws=""
+          dimentica "$a"
+          echo "$a $ws" >> "$elenco"
           hyprctl dispatch "hl.dsp.window.move({ workspace = \"special:ridotte\", window = \"address:$a\", follow = false })" >/dev/null
           pkill -RTMIN+${toString segnale} waybar || true ;;
         ridotte|riporta)

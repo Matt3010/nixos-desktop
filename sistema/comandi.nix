@@ -11,7 +11,7 @@ let
 
   applica = pkgs.writeShellApplication {
     name = "applica";
-    runtimeInputs = with pkgs; [ git coreutils gnugrep gnused ];
+    runtimeInputs = with pkgs; [ git coreutils gnugrep gnused lua5_4 ];
     text = ''
       ${giallo}
       # --attendi: a fine lavoro aspetta Invio (aperto dalla ricerca, la
@@ -25,6 +25,12 @@ let
       cd "${cartella}"
       # i file nuovi vanno aggiunti a git: altrimenti per NixOS non esistono
       git add -A
+      # un errore nei file di Hyprland si vedrebbe solo dopo l'installazione
+      if ! errori=$(luac -p desktop/hyprland/*.lua 2>&1); then
+        giallo "Modifiche non installate: errore di scrittura nei file di Hyprland."
+        echo "''${errori//luac: /}"
+        exit 1
+      fi
       echo "Installazione delle modifiche (è richiesta la password)…"
       prima=$(readlink -f /run/current-system)
       if sudo nixos-rebuild switch --flake "${cartella}#${imp.hostname}" 2>&1 | tee "$log"; then
@@ -64,7 +70,7 @@ let
 
   cercaApp = pkgs.writeShellApplication {
     name = "cerca-app";
-    runtimeInputs = with pkgs; [ jq flatpak coreutils util-linux ];
+    runtimeInputs = with pkgs; [ jq flatpak coreutils util-linux gnused ];
     text = ''
       ${giallo}
       if [ $# -eq 0 ]; then echo "uso: cerca-app <nome>   (es. cerca-app gimp)"; exit 1; fi
@@ -76,11 +82,16 @@ let
       # descrizione); a parità, i nomi più corti
       risultati=$(mktemp)
       trap 'rm -f "$risultati"' EXIT
-      nix search --inputs-from "${cartella}" nixpkgs "$@" --json 2>/dev/null \
+      # nix search vuole espressioni regolari: simboli come in "c++" si
+      # cercano così come sono
+      parole=()
+      # shellcheck disable=SC2001 # i caratteri da proteggere sono tanti: con sed è più chiaro
+      for p in "$@"; do parole+=("$(sed 's/[][\.*^$+?(){}|]/\\&/g' <<<"$p")"); done
+      nix search --inputs-from "${cartella}" nixpkgs "''${parole[@]}" --json 2>/dev/null \
         | jq -r --arg q "$(tr '[:upper:]' '[:lower:]' <<<"$1")" '
             [ to_entries[] | (.key | sub("^legacyPackages\\.[^.]+\\."; "")) as $n
               | ($n | ascii_downcase) as $l
-              | { n: $n, d: .value.description,
+              | { n: $n, d: (.value.description // ""),
                   p: (if $l == $q then 0 elif ($l | startswith($q)) then 1
                       elif ($l | contains($q)) then 2 else 3 end) } ]
             | sort_by(.p, (.n | length)) | .[] | "\(.n)\t\(.d)"' > "$risultati" || true
@@ -99,9 +110,9 @@ let
 
   salvaConfig = pkgs.writeShellApplication {
     name = "salva-config";
-    runtimeInputs = with pkgs; [ git ];
+    runtimeInputs = with pkgs; [ git gnugrep ];
     text = ''
-      if [ $# -eq 0 ]; then echo "uso: salva-config \"cosa hai cambiato\""; exit 1; fi
+      if [ -z "$*" ]; then echo "uso: salva-config \"cosa hai cambiato\""; exit 1; fi
       cd "${cartella}"
       git add -A
       if [ -n "$(git status --porcelain)" ]; then
@@ -116,7 +127,14 @@ let
       else
         echo "Non inviato a GitHub. Il motivo (in inglese):"
         echo "$errore"
-        echo "Se è la rete, riprova più tardi con:  git -C ${cartella} push"
+        if grep -q -E 'rejected|fetch first|non-fast-forward' <<<"$errore"; then
+          # su GitHub c'è un salvataggio che il PC non ha (es. fatto dal sito)
+          echo "Su GitHub ci sono modifiche che il PC non ha: prima prendile con"
+          echo "  git -C ${cartella} pull --rebase"
+          echo "poi rilancia  salva-config"
+        else
+          echo "Se è la rete, riprova più tardi con:  git -C ${cartella} push"
+        fi
         exit 1
       fi
     '';

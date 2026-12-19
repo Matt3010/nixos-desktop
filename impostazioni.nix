@@ -107,7 +107,7 @@ rec {
     bordo = 1; # spessore del bordo delle finestre
     spazioTraFinestre = 4;
     spazioDalBordo = 8; # tra finestre/barra e bordo dello schermo
-    altezzaBarra = 30;
+    altezzaBarra = 31;
   };
 
   # --- Luce notturna: accesa o spenta, e quanto calda (6500 = neutra, 4500 = calda, 3500 = molto calda) ---
