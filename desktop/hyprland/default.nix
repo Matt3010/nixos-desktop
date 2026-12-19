@@ -66,7 +66,7 @@ let
         1) hyprctl dispatch "hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"unset\", window = \"address:$a\" })" >/dev/null ;;
         *) exit 0 ;;
       esac
-      # alterna (SUPER + SHIFT + V): libera → affiancata, affiancata → libera
+      # alterna (CTRL + SHIFT + 1): libera → affiancata, affiancata → libera
       if [ "$dove" = alterna ]; then
         if [ "$(jq -r '.floating' <<<"$f")" = true ]; then
           hyprctl dispatch "hl.dsp.window.float({ action = \"disable\", window = \"address:$a\" })" >/dev/null
