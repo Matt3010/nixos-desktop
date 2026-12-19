@@ -22,7 +22,7 @@ window#waybar {
 /* ogni elemento staccato dai bordi della barra: la casella accesa e
    quella sotto il mouse non toccano il bordo */
 #workspaces button, #custom-launcher, #custom-ridotte, #custom-statistiche,
-#custom-luminosita, #custom-notturna, #tray, #pulseaudio, #clock,
+#custom-luminosita, #tray, #pulseaudio, #clock,
 #custom-power, .dock {
   margin: 4px 1px;
 }
@@ -50,7 +50,6 @@ window#waybar {
 
 #custom-ridotte,
 #custom-luminosita,
-#custom-notturna,
 #tray,
 #pulseaudio,
 #clock {
@@ -58,12 +57,8 @@ window#waybar {
 }
 #custom-ridotte:hover,
 #custom-luminosita:hover,
-#custom-notturna:hover,
 #pulseaudio:hover,
 #custom-power:hover { background: @superficie; }
-
-/* luce notturna spenta: luna grigia */
-#custom-notturna.spenta { color: @spento; }
 
 #custom-power {
   color: @rosso;
@@ -90,7 +85,7 @@ window#waybar {
    stare in una casella). I numeri accanto (es. 󰖰 2) restano nel font
    normale. */
 #custom-launcher, .dock, #custom-ridotte, #custom-luminosita,
-#custom-notturna, #pulseaudio, #custom-power {
+#pulseaudio, #custom-power {
   font-family: "Symbols Nerd Font", "@FONT@";
   font-size: 15px;
   /* i simboli stanno 1 px più in alto del testo: li si abbassa */

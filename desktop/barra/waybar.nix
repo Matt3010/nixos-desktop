@@ -27,7 +27,7 @@ in
         "custom/separatore" "custom/statistiche"
       ];
       # modules-center: il dock, in dock.nix
-      modules-right = [ "tray" "custom/luminosita" "custom/notturna" "pulseaudio" "clock" "custom/power" ];
+      modules-right = [ "tray" "custom/luminosita" "pulseaudio" "clock" "custom/power" ];
 
       "custom/launcher" = {
         format = "󰍉";
@@ -47,14 +47,6 @@ in
         persistent-workspaces."*" = imp.monitor.workspace;
         on-scroll-up = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'";
         on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";
-      };
-
-      "custom/notturna" = {
-        exec = "luce-notturna stato";
-        return-type = "json";
-        signal = 9; # mandato da luce-notturna quando cambia
-        interval = "once";
-        on-click = "luce-notturna";
       };
 
       tray = {

@@ -11,7 +11,6 @@ let
   app = lib.imap1 (i: a: a // { id = toString i; classe = a.classe or a.comando; }) osConfig.app.dock;
 
   # segnale per la barra, mandato da hyprland/30-avvio.lua
-  # (il 9 è della luce notturna)
   segnale = 10;
 
   # le classi del dock, in minuscolo, per riconoscere le altre app

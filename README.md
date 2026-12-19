@@ -13,7 +13,7 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Barre del titolo | hyprbars: riduci (come su Windows: la finestra torna col clic sulla sua app nel dock), ingrandisci, chiudi; trascina per spostare. Su tutte le finestre: le app GNOME, Chrome e VS Code non mostrano i loro pulsanti (desktop/pulsanti-app.nix) |
 | Login | Accesso automatico e subito la schermata di blocco: la password si scrive lì |
 | Portachiavi | gnome-keyring, sbloccato dalla password della schermata di accesso; usato da Chrome e VS Code |
-| Luce notturna | Sempre accesa (hyprsunset, 4500 K), pulsante nella barra per spegnerla |
+| Luce notturna | hyprsunset, 4500 K: accesa o spenta, e quanto calda, in `impostazioni.nix` (`luceNotturna`) |
 | Luminosità | Icona 󰖨 nella barra: rotella per cambiarla, clic per portare tutti e due i monitor a 30, 60 o 100% (ddcutil) |
 | LED RGB | Sempre spenti (OpenRGB, all'avvio e dopo la sospensione) |
 | Blocco e spegnimento | Schermo bloccato dopo 30 minuti senza usare il PC, monitor spenti dopo 45; non succede con un video a schermo intero |

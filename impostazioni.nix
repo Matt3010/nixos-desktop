@@ -110,8 +110,11 @@ rec {
     altezzaBarra = 30;
   };
 
-  # --- Luce notturna (6500 = neutra, 4500 = calda, 3500 = molto calda) ---
-  temperaturaLuceNotturna = 4500;
+  # --- Luce notturna: accesa o spenta, e quanto calda (6500 = neutra, 4500 = calda, 3500 = molto calda) ---
+  luceNotturna = {
+    accesa = true;
+    temperatura = 4500;
+  };
 
   # --- Luminosità dei monitor: quanto cambia a ogni scatto della rotella (%) ---
   passoLuminosita = 10;
