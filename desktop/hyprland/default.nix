@@ -10,8 +10,6 @@ let
   # adatta-flottante: se la finestra attiva è flottante e non sta nello
   # spazio libero del suo monitor (sotto la barra), la rimpicciolisce
   # all'80% se serve e la centra. Lanciato da 30-avvio.lua.
-  # adatta-flottante libera (SUPER + SHIFT + V): anche se sta nello spazio
-  # ma lo occupa quasi tutto, così si vede che è diventata libera.
   adattaFlottante = pkgs.writeShellApplication {
     name = "adatta-flottante";
     runtimeInputs = [ pkgs.jq ];
@@ -25,11 +23,7 @@ let
         '.[] | select(.id == $id) | "\(.x) \(.y) \(.width) \(.height) \(.reserved[0]) \(.reserved[1]) \(.reserved[2]) \(.reserved[3])"')
       # spazio libero: il monitor meno la barra e la barra del titolo (24 px)
       lx=$((mx + rl)); ly=$((my + rt + 24)); lw=$((mw - rl - rr)); lh=$((mh - rt - rb - 24))
-      grande=no
-      if [ "''${1:-}" = libera ] && { [ "$w" -gt $((lw * 9 / 10)) ] || [ "$h" -gt $((lh * 9 / 10)) ]; }; then
-        grande=si
-      fi
-      if [ "$grande" = no ] && [ "$x" -ge "$lx" ] && [ "$y" -ge "$ly" ] \
+      if [ "$x" -ge "$lx" ] && [ "$y" -ge "$ly" ] \
         && [ $((x + w)) -le $((lx + lw)) ] && [ $((y + h)) -le $((ly + lh)) ]; then
         exit 0
       fi
@@ -48,6 +42,8 @@ let
   #   basso-sinistra basso-destra        quarti
   #   grande                             tutto lo spazio libero
   #   centro                             stessa grandezza, al centro
+  #   alterna                            affiancata → libera (due terzi, al
+  #                                      centro), libera → affiancata
   # Senza indirizzo vale per la finestra attiva.
   # Sinistra o destra due volte di fila: passa al monitor accanto.
   # Scorciatoie in 70-scorciatoie.lua (CTRL + ALT + ...).
@@ -70,6 +66,14 @@ let
         1) hyprctl dispatch "hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"unset\", window = \"address:$a\" })" >/dev/null ;;
         *) exit 0 ;;
       esac
+      # alterna (SUPER + SHIFT + V): libera → affiancata, affiancata → libera
+      if [ "$dove" = alterna ]; then
+        if [ "$(jq -r '.floating' <<<"$f")" = true ]; then
+          hyprctl dispatch "hl.dsp.window.float({ action = \"disable\", window = \"address:$a\" })" >/dev/null
+          exit 0
+        fi
+        dove=libera
+      fi
       if [ "$(jq -r '.floating' <<<"$f")" != true ]; then
         hyprctl dispatch "hl.dsp.window.float({ action = \"enable\", window = \"address:$a\" })" >/dev/null
       fi
@@ -100,11 +104,12 @@ let
           basso-sinistra) echo "$L $((T + mh + g)) $mw $((H - mh - g))" ;;
           basso-destra)   echo "$((L + mw + g)) $((T + mh + g)) $((W - mw - g)) $((H - mh - g))" ;;
           grande)         echo "$L $T $W $H" ;;
+          libera)         echo "$((L + W / 6)) $((T + H / 6)) $((W * 2 / 3)) $((H * 2 / 3))" ;;
           centro)
             w=$(( aw + 2*b )); h=$(( ah + t + 2*b ))
             [ "$w" -le "$W" ] || w=$W; [ "$h" -le "$H" ] || h=$H
             echo "$((L + (W - w) / 2)) $((T + (H - h) / 2)) $w $h" ;;
-          *) echo "uso: posiziona sinistra|destra|alto|basso|alto-sinistra|alto-destra|basso-sinistra|basso-destra|grande|centro" >&2; exit 1 ;;
+          *) echo "uso: posiziona sinistra|destra|alto|basso|alto-sinistra|alto-destra|basso-sinistra|basso-destra|grande|centro|alterna" >&2; exit 1 ;;
         esac
       }
       read -r x y w h < <(parte "$dove")

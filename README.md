@@ -65,7 +65,7 @@ Dopo ogni modifica lancia **`applica`** nel terminale (o SUPER + Spazio → "App
 | Un'icona nel dock | una riga nella lista `dock` in fondo ad `app.nix` (le altre righe fanno da esempio). Togliendo un programma, la sua icona sparisce da sola |
 | Una scorciatoia da tastiera | `desktop/hyprland/70-scorciatoie.lua` (le altre righe fanno da esempio) |
 | Cambiare colori, font, angoli, spazi | `impostazioni.nix` (e `colori.nix` per le palette) |
-| Cambiare dove vanno download, screenshot, Docker… | `impostazioni.nix`, sezione `posti`. Le cartelle nuove si creano da sole; i file già salvati vanno spostati a mano |
+| Cambiare dove vanno download, Docker… | `impostazioni.nix`, sezione `posti`. Le cartelle nuove si creano da sole; i file già salvati vanno spostati a mano |
 | Cambiare o aggiungere un monitor | collegalo: funziona subito, alla risoluzione più alta. Poi `hyprctl monitors`, copia la riga `description` (modello e numero di serie) nell'elenco `monitor` di `impostazioni.nix`, al suo posto da sinistra a destra (un monitor sostituito: al posto del vecchio) → `applica`. Così ha i suoi workspace. La posizione si sistema col mouse con `nwg-displays` |
 | Cambiare scheda video | `impostazioni.nix`, `schedaVideo` (es. `nvidia` per una RTX, `amd` per una Radeon) → `applica` **prima** di spegnere e montarla. Se dopo il cambio il desktop non parte: menu di avvio → versione di prima |
 | Cambiare processore o scheda madre | `impostazioni.nix`, `processore` → `applica`; poi, col pezzo nuovo montato, rigenera il file dell'hardware: `sudo nixos-generate-config --show-hardware-config > ~/nixos-desktop/pc/hardware-configuration.nix` → `applica` |
@@ -192,16 +192,13 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | SUPER + V | Cronologia degli appunti (come su Windows) |
 | SUPER + . | Emoji |
 | ALT + Tab | Elenco delle finestre aperte, per passare da una all'altra |
-| SUPER + SHIFT + V | Finestra libera / affiancata |
+| SUPER + SHIFT + V | Finestra affiancata → libera (due terzi dello schermo, al centro), libera → affiancata |
 | CTRL + ALT + frecce | Come Rectangle: la finestra diventa libera e va nella metà sinistra, destra, alta o bassa; sinistra o destra due volte la porta sul monitor accanto |
 | CTRL + ALT + U / I / J / K | Quarto in alto a sinistra / alto a destra / basso a sinistra / basso a destra |
 | CTRL + ALT + Invio / C | Tutto lo spazio libero / al centro |
-| CTRL + ALT + Backspace | Torna affiancata |
 | SUPER + SHIFT + C | Prendi un colore dallo schermo (codice negli appunti) |
 | Play, Avanti, Indietro | Musica e video (Spotify, Chrome, VLC...) |
 | SUPER + L | Blocca lo schermo |
 | SUPER + 1…8 | Vai al workspace (1-4 monitor sinistro, 5-8 destro: `monitor` in `impostazioni.nix`) |
 | SUPER + trascina | Sposta (sinistro) o ridimensiona (destro) la finestra |
-| Stamp o SUPER + SHIFT + S | Screenshot: trascina per un'area o clicca su una finestra, poi editor (frecce, testo, sfocatura) |
-| SUPER + Stamp | Screenshot di tutto il monitor, con editor |
-| SHIFT + Stamp o ALT + SHIFT + 2 | Screenshot di un'area o finestra subito negli appunti |
+| ALT + SHIFT + 2 | Screenshot: trascina per una sezione o clicca su una finestra, finisce negli appunti |

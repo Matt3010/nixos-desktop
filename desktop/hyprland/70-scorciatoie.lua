@@ -25,9 +25,8 @@ hl.bind(mod .. " + F",      hl.dsp.window.fullscreen())
 hl.bind(mod .. " + V",      hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
 hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
 hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-windows"))
--- finestra libera / affiancata; resa libera, se serve si adatta allo spazio
-hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd(
-  "hyprctl dispatch 'hl.dsp.window.float({ action = \"toggle\" })'; sleep 0.1; adatta-flottante libera"))
+-- finestra affiancata → libera (due terzi dello spazio, al centro) e viceversa
+hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd("posiziona alterna"))
 -- Come Rectangle sul Mac (CTRL + ALT + ...): la finestra diventa libera e
 -- va in una metà, un quarto, tutto lo schermo o al centro (posiziona, in
 -- hyprland/default.nix). Sinistra/destra due volte: al monitor accanto.
@@ -39,19 +38,13 @@ posiziona("up", "alto")          posiziona("down", "basso")
 posiziona("U", "alto-sinistra")  posiziona("I", "alto-destra")
 posiziona("J", "basso-sinistra") posiziona("K", "basso-destra")
 posiziona("RETURN", "grande")    posiziona("C", "centro")
--- e torna affiancata
-hl.bind("CTRL + ALT + BACKSPACE", hl.dsp.window.float({ action = "disable" }))
 -- trascinando una finestra libera, si aggancia ai bordi dello schermo e
 -- alle altre finestre
 hl.config({ general = { snap = { enabled = true } } })
 hl.bind(mod .. " + SHIFT + C",hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
--- Screenshot (desktop/screenshot.nix): trascina per un'area o clicca su una finestra
-hl.bind("Print",                   hl.dsp.exec_cmd("screenshot"))          -- area o finestra, con editor
-hl.bind(mod .. " + SHIFT + S",     hl.dsp.exec_cmd("screenshot"))          -- lo stesso, come su Windows
-hl.bind("SHIFT + Print",           hl.dsp.exec_cmd("screenshot appunti"))  -- area o finestra, subito negli appunti
-hl.bind("ALT + SHIFT + 2",         hl.dsp.exec_cmd("screenshot appunti"))  -- lo stesso, con le dita del Mac (⌘⇧2)
-hl.bind(mod .. " + Print",         hl.dsp.exec_cmd("screenshot schermo"))  -- tutto il monitor, con editor
+-- Screenshot (desktop/screenshot.nix)
+hl.bind("ALT + SHIFT + 2",         hl.dsp.exec_cmd("screenshot"))  -- area o finestra, subito negli appunti (come ⌘⇧2 sul Mac)
 
 hl.bind(mod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))

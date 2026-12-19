@@ -16,7 +16,7 @@
 #    salvaschermo.nix  dopo quanto si blocca e si spegne (minuti: impostazioni.nix)
 #    notifiche.nix   le notifiche in alto a destra
 #    ricerca.nix     la ricerca (SUPER + Spazio)
-#    screenshot.nix  gli screenshot (Stamp)
+#    screenshot.nix  gli screenshot (ALT + SHIFT + 2)
 #    luminosita.nix  luce-notturna.nix
 #    tema.nix        tema scuro, icone, cursore e font delle app
 #    font.nix        i font installati

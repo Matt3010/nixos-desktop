@@ -91,7 +91,6 @@ rec {
     progetti = "/home/${utente}/Progetti";
     documenti = "/home/${utente}/Documenti";
     immagini = "/home/${utente}/Immagini";
-    screenshot = "/home/${utente}/Immagini/Screenshot";
     video = "/home/${utente}/Video";
     musica = "/home/${utente}/Musica";
   };
