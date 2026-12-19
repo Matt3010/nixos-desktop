@@ -38,8 +38,6 @@ let
   # attiva e la mette in una parte del monitor, con gli stessi bordi e
   # spazi delle finestre affiancate (impostazioni.nix, aspetto).
   #   sinistra destra alto basso         metà
-  #   alto-sinistra alto-destra
-  #   basso-sinistra basso-destra        quarti
   #   centro                             stessa grandezza, al centro
   #   alterna                            affiancata → libera (due terzi, al
   #                                      centro), libera → affiancata
@@ -98,16 +96,12 @@ let
           destra)         echo "$((L + mw + g)) $T $((W - mw - g)) $H" ;;
           alto)           echo "$L $T $W $mh" ;;
           basso)          echo "$L $((T + mh + g)) $W $((H - mh - g))" ;;
-          alto-sinistra)  echo "$L $T $mw $mh" ;;
-          alto-destra)    echo "$((L + mw + g)) $T $((W - mw - g)) $mh" ;;
-          basso-sinistra) echo "$L $((T + mh + g)) $mw $((H - mh - g))" ;;
-          basso-destra)   echo "$((L + mw + g)) $((T + mh + g)) $((W - mw - g)) $((H - mh - g))" ;;
           libera)         echo "$((L + W / 6)) $((T + H / 6)) $((W * 2 / 3)) $((H * 2 / 3))" ;;
           centro)
             w=$(( aw + 2*b )); h=$(( ah + t + 2*b ))
             [ "$w" -le "$W" ] || w=$W; [ "$h" -le "$H" ] || h=$H
             echo "$((L + (W - w) / 2)) $((T + (H - h) / 2)) $w $h" ;;
-          *) echo "uso: posiziona sinistra|destra|alto|basso|alto-sinistra|alto-destra|basso-sinistra|basso-destra|centro|alterna" >&2; exit 1 ;;
+          *) echo "uso: posiziona sinistra|destra|alto|basso|centro|alterna" >&2; exit 1 ;;
         esac
       }
       read -r x y w h < <(parte "$dove")
