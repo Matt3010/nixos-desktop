@@ -33,10 +33,10 @@ hl.bind("ALT + SHIFT + 1", function()
     hl.dispatch(hl.dsp.window.center())
   end
 end)
--- CTRL + ALT + frecce: sposta la finestra nella griglia da quella parte
+-- SUPER + SHIFT + frecce: sposta la finestra nella griglia da quella parte
 -- (si scambia di posto con le altre); già al bordo, passa al monitor accanto
 for tasto, verso in pairs({ left = "left", right = "right", up = "up", down = "down" }) do
-  hl.bind("CTRL + ALT + " .. tasto, hl.dsp.window.move({ direction = verso }))
+  hl.bind(mod .. " + SHIFT + " .. tasto, hl.dsp.window.move({ direction = verso }))
 end
 -- trascinando una finestra libera, si aggancia ai bordi dello schermo e
 -- alle altre finestre
