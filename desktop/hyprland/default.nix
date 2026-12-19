@@ -73,7 +73,7 @@ let
       if [ "$(jq -r '.floating' <<<"$f")" != true ]; then
         hyprctl dispatch "hl.dsp.window.float({ action = \"enable\", window = \"address:$a\" })" >/dev/null
       fi
-      read -r ax ay aw ah mon < <(jq -r '"\(.at[0]) \(.at[1]) \(.size[0]) \(.size[1]) \(.monitor)"' <<<"$f")
+      read -r ax ay aw mon < <(jq -r '"\(.at[0]) \(.at[1]) \(.size[0]) \(.monitor)"' <<<"$f")
 
       out=${toString imp.aspetto.spazioDalBordo}   # dal bordo dello schermo
       g=$(( 2 * ${toString imp.aspetto.spazioTraFinestre} ))  # tra due finestre
