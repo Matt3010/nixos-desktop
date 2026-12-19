@@ -26,14 +26,13 @@ hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-window
 -- finestra affiancata → libera (due terzi dello spazio, al centro) e viceversa
 hl.bind("ALT + SHIFT + 1", hl.dsp.exec_cmd("posiziona alterna"))
 -- Come Rectangle sul Mac (CTRL + ALT + ...): la finestra diventa libera e
--- va in una metà o al centro (posiziona, in
+-- va in una metà (posiziona, in
 -- hyprland/default.nix). Sinistra/destra due volte: al monitor accanto.
 local function posiziona(tasto, dove)
   hl.bind("CTRL + ALT + " .. tasto, hl.dsp.exec_cmd("posiziona " .. dove))
 end
 posiziona("left", "sinistra")    posiziona("right", "destra")
 posiziona("up", "alto")          posiziona("down", "basso")
-posiziona("C", "centro")
 -- trascinando una finestra libera, si aggancia ai bordi dello schermo e
 -- alle altre finestre
 hl.config({ general = { snap = { enabled = true } } })
