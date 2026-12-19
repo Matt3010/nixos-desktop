@@ -1,7 +1,26 @@
-{ imp, ... }:
+{ config, pkgs, lib, imp, ... }:
 
 let
   c = imp.colori;
+  pulsanti = {
+    lock = "system-lock-screen";
+    logout = "system-log-out";
+    reboot = "system-reboot";
+    shutdown = "system-shutdown";
+  };
+  # Icone del tema (Papirus) ricolorate e convertite in PNG: wlogout non
+  # disegna le SVG né le icone del tema. Due per pulsante: colore del testo
+  # e colore dell'accento (mouse sopra).
+  icone = pkgs.runCommand "icone-menu" { nativeBuildInputs = [ pkgs.librsvg ]; } (
+    lib.concatStrings (lib.mapAttrsToList (nome: icona: ''
+      mkdir -p $out
+      svg=$(find -L ${config.gtk.iconTheme.package}/share/icons -path '*symbolic/actions/${icona}-symbolic.svg' | head -1)
+      sed 's/color:#444444/color:#${c.testo}/' "$svg" > testo.svg
+      sed 's/color:#444444/color:#${c.accento}/' "$svg" > accento.svg
+      rsvg-convert -w 96 -h 96 testo.svg -o $out/${nome}.png
+      rsvg-convert -w 96 -h 96 accento.svg -o $out/${nome}-accento.png
+    '') pulsanti)
+  );
 in
 
 {
@@ -14,29 +33,23 @@ in
       { label = "reboot"; action = "systemctl reboot"; text = "Riavvia"; keybind = "r"; }
       { label = "shutdown"; action = "systemctl poweroff"; text = "Spegni"; keybind = "s"; }
     ];
-    # Le icone sono quelle "symbolic" del tema (Papirus): GTK le colora
-    # col colore del testo, così diventano dell'accento insieme al nome
     style = ''
       * {
         font-family: "${imp.font.mono}";
         background-image: none;
         box-shadow: none;
       }
-      button {
-        background-repeat: no-repeat;
-        background-position: center 38%;
-        background-size: 44px;
-      }
-      #lock { background-image: -gtk-icontheme("system-lock-screen-symbolic"); }
-      #logout { background-image: -gtk-icontheme("system-log-out-symbolic"); }
-      #reboot { background-image: -gtk-icontheme("system-reboot-symbolic"); }
-      #shutdown { background-image: -gtk-icontheme("system-shutdown-symbolic"); }
       window { background-color: alpha(#${c.sfondoScuro}, 0.92); }
       button {
         margin: 12px;
+        /* tutti larghi uguali, qualunque sia la lunghezza del nome */
+        min-width: 150px;
         border: 1px solid #${c.bordo};
         border-radius: ${toString imp.aspetto.arrotondamento}px;
         background-color: #${c.sfondo};
+        background-repeat: no-repeat;
+        background-position: center 38%;
+        background-size: 44px;
         color: #${c.testo};
         font-size: 18px;
       }
@@ -47,6 +60,10 @@ in
         color: #${c.accento};
         background-color: #${c.sfondo};
       }
-    '';
+    ''
+    + lib.concatStrings (lib.mapAttrsToList (nome: _: ''
+      #${nome} { background-image: url("${icone}/${nome}.png"); }
+      #${nome}:hover { background-image: url("${icone}/${nome}-accento.png"); }
+    '') pulsanti);
   };
 }
