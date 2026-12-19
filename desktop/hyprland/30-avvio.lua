@@ -23,15 +23,6 @@ for _, evento in ipairs({ "monitor.added", "monitor.layout_changed" }) do
   end)
 end
 
--- finestra aperta flottante più grande dello spazio libero: rimpicciolita
--- e centrata, così non finisce sotto la barra (adatta-flottante, in
--- hyprland/default.nix).
--- Non sull'evento "diventata flottante": scatta anche mentre trascini una
--- finestra affiancata, e la sposterebbe sotto il cursore.
-hl.on("window.open", function(finestra)
-  hl.exec_cmd("sleep 0.2; adatta-flottante " .. finestra.address)
-end)
-
 local function finestreCambiate()
   hl.exec_cmd("pkill -RTMIN+10 waybar; sfondo finestre")
 end
