@@ -17,12 +17,11 @@ for _, evento in ipairs({ "monitor.added", "monitor.layout_changed" }) do
   end)
 end
 
--- finestra resa flottante (SUPER + SHIFT + V) o aperta flottante più grande dello
--- spazio libero: rimpicciolita e centrata, così non finisce sotto la barra
--- (adatta-flottante, in hyprland/default.nix)
-hl.on("window.update_state", function(_, cambi)
-  if cambi and cambi.float then hl.exec_cmd("sleep 0.1; adatta-flottante") end
-end)
+-- finestra aperta flottante più grande dello spazio libero: rimpicciolita
+-- e centrata, così non finisce sotto la barra (adatta-flottante, in
+-- hyprland/default.nix; per SUPER + SHIFT + V lo lancia la scorciatoia).
+-- Non sull'evento "diventata flottante": scatta anche mentre trascini una
+-- finestra affiancata, e la sposterebbe sotto il cursore.
 hl.on("window.open", function()
   hl.exec_cmd("sleep 0.2; adatta-flottante")
 end)

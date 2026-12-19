@@ -7,6 +7,9 @@ hl.config({
     follow_mouse = 1,
     numlock_by_default = true, -- tastierino numerico acceso, come su Windows
   },
+  -- il cursore lo muovi solo tu: non salta nella finestra attivata dal
+  -- dock, da ALT + Tab o dalle scorciatoie
+  cursor = { no_warps = true },
 })
 
 local mod = "SUPER"
@@ -19,7 +22,9 @@ hl.bind(mod .. " + F",      hl.dsp.window.fullscreen())
 hl.bind(mod .. " + V",      hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
 hl.bind(mod .. " + PERIOD", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
 hl.bind("ALT + TAB",        hl.dsp.exec_cmd("vicinae cmd launch wm:switch-windows"))
-hl.bind(mod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" })) -- finestra libera / affiancata
+-- finestra libera / affiancata; resa libera, se serve si adatta allo spazio
+hl.bind(mod .. " + SHIFT + V", hl.dsp.exec_cmd(
+  "hyprctl dispatch 'hl.dsp.window.float({ action = \"toggle\" })'; sleep 0.1; adatta-flottante"))
 hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))       -- prendi un colore dallo schermo (negli appunti)
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))
 -- Screenshot (desktop/screenshot.nix): trascina per un'area o clicca su una finestra
