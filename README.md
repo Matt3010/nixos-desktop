@@ -186,7 +186,6 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | SUPER + Spazio | Ricerca stile Spotlight (app, calcoli, file) |
 | SUPER + Invio | Terminale |
 | CTRL + R (nel terminale) | Cerca tra i comandi già usati |
-| SUPER + E | File manager |
 | SUPER + Q | Chiudi finestra |
 | SUPER + F | Schermo intero |
 | SUPER + V | Cronologia degli appunti (come su Windows) |
