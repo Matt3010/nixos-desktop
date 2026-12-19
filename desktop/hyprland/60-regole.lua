@@ -1,4 +1,17 @@
 ---------------------------------------------------------------
+-- Le finestre nuove entrano nella griglia: si ignora la richiesta di
+-- aprirsi ingrandite che fanno alcune app (es. il secondo terminale), che
+-- coprirebbe le altre. Ingrandire resta possibile: pallino verde, doppio
+-- clic sulla barra del titolo (comandi di Hyprland, non dell'app).
+-- È la regola della configurazione d'esempio di Hyprland.
+---------------------------------------------------------------
+hl.window_rule({
+  name = "niente-ingrandite-all-apertura",
+  match = { class = ".*" },
+  suppress_event = "maximize",
+})
+
+---------------------------------------------------------------
 -- Finestre di impostazioni sempre flottanti e centrate
 ---------------------------------------------------------------
 hl.window_rule({
