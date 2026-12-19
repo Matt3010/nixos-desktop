@@ -16,7 +16,6 @@ hl.config({
 })
 
 local mod = "SUPER"
-hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + SPACE",  hl.dsp.exec_cmd("vicinae toggle"))  -- barra di ricerca stile Spotlight
 hl.bind(mod .. " + Q",      hl.dsp.window.close())
 hl.bind(mod .. " + F",      hl.dsp.window.fullscreen())

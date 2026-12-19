@@ -121,7 +121,7 @@ Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi
 ## Primo avvio
 
 1. Accedi con `matteo` e la tua password.
-2. Apri il terminale con **SUPER + Invio** e controlla il driver NVIDIA: `cat /sys/module/nvidia_drm/parameters/modeset` deve rispondere `Y`.
+2. Apri il terminale (icona  nel dock, o SUPER + Spazio → "Terminale") e controlla il driver NVIDIA: `cat /sys/module/nvidia_drm/parameters/modeset` deve rispondere `Y`.
 3. **Chiave SSH per GitHub** (serve per salvare le modifiche; scaricare funziona anche senza, il repo è pubblico):
    ```
    ssh-keygen -t ed25519
@@ -184,7 +184,6 @@ A ogni push GitHub verifica che la configurazione e gli ambienti di sviluppo si 
 | Tasti | Azione |
 | --- | --- |
 | SUPER + Spazio | Ricerca stile Spotlight (app, calcoli, file) |
-| SUPER + Invio | Terminale |
 | CTRL + R (nel terminale) | Cerca tra i comandi già usati |
 | SUPER + Q | Chiudi finestra |
 | SUPER + F | Schermo intero |
