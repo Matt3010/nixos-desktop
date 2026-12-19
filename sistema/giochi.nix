@@ -1,8 +1,8 @@
 { pkgs, ... }:
 
-# Giochi: GameMode (Steam si installa in app.nix).
+# Giochi: GameMode.
 {
-  # Ottimizza CPU e GPU mentre giochi (opzione di lancio Steam: gamemoderun %command%)
+  # Ottimizza CPU e GPU mentre giochi (si lancia il gioco con  gamemoderun <gioco>)
   programs.gamemode = {
     enable = true;
     # mentre giochi lo sfondo animato si ferma: la scheda video è tutta per il gioco

@@ -20,7 +20,7 @@ in
 
       hardware.graphics = {
         enable = true;
-        enable32Bit = true; # serve a Steam e ai giochi a 32 bit
+        enable32Bit = true; # serve ai giochi e ai programmi a 32 bit
       };
     }
 

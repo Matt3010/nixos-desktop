@@ -3,7 +3,7 @@
 # Su ogni finestra ci sono i pallini colorati (hyprland/50-barre-titolo.lua):
 # qui si nascondono i pulsanti chiudi / ingrandisci / riduci che alcune app
 # disegnano da sole, così non ce ne sono due.
-# Discord, Steam e Bruno non hanno un'opzione per farlo: tengono i loro.
+# Discord e Bruno non hanno un'opzione per farlo: tengono i loro.
 let
   jq = "${pkgs.jq}/bin/jq";
 in

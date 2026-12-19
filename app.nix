@@ -104,9 +104,6 @@ in
   };
 
   # --- Programmi che hanno anche una parte di sistema ---
-  # Steam: i giochi vanno in impostazioni.nix → posti.giochi (sull'HDD).
-  # GameMode e la pausa dello sfondo mentre giochi: sistema/giochi.nix
-  programs.steam.enable = true;
   # Docker: sviluppo/docker.nix
 
   # --- Il dock (al centro della barra), da sinistra a destra ---
@@ -122,7 +119,6 @@ in
     { nome = "Visual Studio Code"; simbolo = "󰨞"; comando = "code"; }
     { nome = "Discord"; simbolo = "󰙯"; comando = "discord"; }
     { nome = "Spotify"; simbolo = "󰓇"; comando = "spotify"; }
-    { nome = "Steam"; simbolo = "󰓓"; comando = "steam"; }
   ];
 
   # --- Da Flathub (solo se non c'è tra i pacchetti) ---

@@ -84,7 +84,6 @@ rec {
   # ~/.local/share e ~/.cache: sono piccoli e sull'SSD le app sono veloci.
   posti = {
     # sull'HDD
-    giochi = "${hdd.cartella}/Giochi"; # Steam: va scelta una volta in Steam (README)
     docker = "${hdd.cartella}/docker"; # immagini e volumi di Docker
     scaricati = "${hdd.cartella}/Scaricati"; # i download di Chrome e delle altre app
     android = "${hdd.cartella}/Android"; # emulatori Android

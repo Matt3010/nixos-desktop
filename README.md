@@ -25,10 +25,10 @@ Configurazione NixOS + Hyprland del PC fisso di Matteo: GTX 1060, due monitor Fu
 | Scheda video | Driver NVIDIA 580 legacy (ultimo per la serie GTX 10xx) |
 | Sviluppo | VS Code, Claude Code, Sublime Merge, Bruno, adb, Docker; ambienti node, rust, android, go, python, flutter, laravel che si accendono da soli nei progetti (direnv) |
 | Terminale | Kitty con prompt Starship, fzf e zoxide |
-| Giochi | Steam, GameMode |
+| Giochi | GameMode |
 | App | Chrome, Discord, ZapZap (WhatsApp), Spotify, VLC |
 | Mouse G502 | Piper per DPI, tasti e luci |
-| Dischi | Parte ext4 dell'HDD montata all'avvio in `/mnt/dati` (giochi, Docker, download, emulatori Android: `posti` in `impostazioni.nix`); chiavette montate in automatico (udiskie); dischi di Windows nascosti, nessun disco condiviso |
+| Dischi | Parte ext4 dell'HDD montata all'avvio in `/mnt/dati` (Docker, download, emulatori Android: `posti` in `impostazioni.nix`); chiavette montate in automatico (udiskie); dischi di Windows nascosti, nessun disco condiviso |
 | Salute dei dischi | smartd controlla SSD e HDD, test brevi ogni giorno e lunghi ogni settimana, notifica se un disco peggiora |
 | Aggiornamenti | A mano, quando vuoi: "Aggiorna il sistema" ti mostra prima le modifiche nuove su GitHub e i programmi che cambiano versione, e installa solo se confermi; se qualcosa va storto il sistema resta com'era. Promemoria dopo 2 settimane senza aggiornare |
 | Ordine | Progetti in `~/Progetti`; ogni settimana si cancellano le versioni del sistema oltre le ultime 5 e le immagini Docker inutili; le cache non usate da 30 giorni si cancellano da sole |
@@ -41,7 +41,7 @@ Cinque posti, e in ognuno il file `default.nix` spiega cosa c'è dentro:
 
 ```
 impostazioni.nix    valori usati ovunque: utente, colori, font, spazi, sfondo,
-                    tempi dello schermo, posti (dove finiscono giochi, download...)
+                    tempi dello schermo, posti (dove finiscono download, Docker...)
 colori.nix          le palette di colori
 app.nix             TUTTI i programmi installati, anche quelli di Flathub
 desktop/            tutto quello che vedi: finestre, barra e dock, sfondo, login,
@@ -66,7 +66,7 @@ Dopo ogni modifica lancia **`applica`** nel terminale (o SUPER + Spazio → "App
 | Un'icona nel dock | una riga nella lista `dock` in fondo ad `app.nix` (le altre righe fanno da esempio). Togliendo un programma, la sua icona sparisce da sola |
 | Una scorciatoia da tastiera | `desktop/hyprland/70-scorciatoie.lua` (le altre righe fanno da esempio) |
 | Cambiare colori, font, angoli, spazi | `impostazioni.nix` (e `colori.nix` per le palette) |
-| Cambiare dove vanno giochi, download, screenshot… | `impostazioni.nix`, sezione `posti`. Le cartelle nuove si creano da sole; i file già salvati vanno spostati a mano |
+| Cambiare dove vanno download, screenshot, Docker… | `impostazioni.nix`, sezione `posti`. Le cartelle nuove si creano da sole; i file già salvati vanno spostati a mano |
 | Cambiare o aggiungere un monitor | collegalo: funziona subito, alla risoluzione più alta. Poi `hyprctl monitors`, copia la riga `description` (modello e numero di serie) nell'elenco `monitor` di `impostazioni.nix`, al suo posto da sinistra a destra (un monitor sostituito: al posto del vecchio) → `applica`. Così ha i suoi workspace. La posizione si sistema col mouse con `nwg-displays` |
 | Cambiare scheda video | `impostazioni.nix`, `schedaVideo` (es. `nvidia` per una RTX, `amd` per una Radeon) → `applica` **prima** di spegnere e montarla. Se dopo il cambio il desktop non parte: menu di avvio → versione di prima |
 | Cambiare processore o scheda madre | `impostazioni.nix`, `processore` → `applica`; poi, col pezzo nuovo montato, rigenera il file dell'hardware: `sudo nixos-generate-config --show-hardware-config > ~/nixos-desktop/pc/hardware-configuration.nix` → `applica` |
@@ -78,7 +78,7 @@ Dopo ogni modifica lancia **`applica`** nel terminale (o SUPER + Spazio → "App
 | Annullare modifiche non ancora salvate | `git -C ~/nixos-desktop restore .` e poi `applica` |
 | Trovare un file della configurazione | il file ha il nome della cosa (`notifiche.nix`, `audio.nix`…); altrimenti `grep -ril parola ~/nixos-desktop` |
 
-**Dove finiscono le cose**: i programmi in `/nix/store` (sull'SSD, gestito da NixOS: non si tocca a mano); i loro dati e impostazioni in `~/.config`, `~/.local/share` e `~/.cache` (sull'SSD, veloce); le cose grandi sull'HDD in `/mnt/dati` (giochi, Docker, download, emulatori Android). Tutti i percorsi sono in `impostazioni.nix` → `posti`.
+**Dove finiscono le cose**: i programmi in `/nix/store` (sull'SSD, gestito da NixOS: non si tocca a mano); i loro dati e impostazioni in `~/.config`, `~/.local/share` e `~/.cache` (sull'SSD, veloce); le cose grandi sull'HDD in `/mnt/dati` (Docker, download, emulatori Android). Tutti i percorsi sono in `impostazioni.nix` → `posti`.
 
 ## Prima di installare (su Windows)
 
@@ -139,7 +139,6 @@ Il PC ha tre dischi: **Kingston 480 GB** (Windows, C:), **Crucial 240 GB** (oggi
    salva-config "Configurazione hardware"
    ```
    Se un giorno reinstalli, rifai i passi 5-7 dell'installazione: il file nuovo sostituisce questo (i dischi riformattati cambiano identificativi).
-5. **Steam**: aprilo, accedi, poi Impostazioni → Archiviazione → aggiungi la cartella **/mnt/dati/Giochi** e rendila predefinita (⋯ → Rendi predefinita): così i giochi vanno sull'HDD e non riempiono l'SSD.
 
 ## Dopo il primo avvio
 

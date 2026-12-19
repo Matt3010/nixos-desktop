@@ -22,6 +22,6 @@
     ExecStartPost = "/nix/var/nix/profiles/system/bin/switch-to-configuration boot";
   };
 
-  # App non libere (Chrome, Steam, Discord, Spotify, driver NVIDIA...)
+  # App non libere (Chrome, Discord, Spotify, driver NVIDIA...)
   nixpkgs.config.allowUnfree = true;
 }
